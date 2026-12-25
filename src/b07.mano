@@ -1,0 +1,6 @@
+B 0xA000 ===== BANCO 0x07: las casillas de los robots =====
+D 0xA000 0xBC00 casillas_7  448 casillas de 8 x 8 puntos con cuatro colores: los robots (casillas 0 a 0x1BF)
+F 0xA000 16
+D 0xBC00 0xBF80 colores_7  Los cuatro colores de cada una, en dos bytes
+F 0xBC00 16
+D 0xBF80 0xC000 relleno_7  Ceros

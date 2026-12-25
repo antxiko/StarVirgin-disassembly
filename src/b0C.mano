@@ -1,0 +1,32 @@
+B 0xA000 ===== BANCO 0x0C: los mapas =====
+D 0xA000 0xA07C bloques_0  Capa 0: bloques de 2 x 2 casillas
+F 0xA000 4
+D 0xA07C 0xA22C bloques_1  Capa 1: bloques de 2 x 2 casillas
+F 0xA07C 4
+D 0xA22C 0xA2C8 bloques_2  Capa 2: bloques de 2 x 2 casillas
+F 0xA22C 4
+D 0xA2C8 0xA41C bloques_3  Capa 3: bloques de 2 x 2 casillas
+F 0xA2C8 4
+D 0xA41C 0xA524 bloques_4  Capa 4: bloques de 2 x 2 casillas
+F 0xA41C 4
+D 0xA524 0xA56C bloques_5  Capa 5: bloques de 2 x 2 casillas
+F 0xA524 4
+D 0xA56C 0xA6DC bloques_6  Capa 6 y 7: bloques de 2 x 2 casillas
+F 0xA56C 4
+D 0xA6DC 0xA71C mapa_0  Capa 0: 8 columnas de ocho bloques
+F 0xA6DC 8
+D 0xA71C 0xAB1C mapa_1  Capa 1: 128 columnas de ocho bloques
+F 0xA71C 8
+D 0xAB1C 0xAE5C mapa_2  Capa 2: 104 columnas de ocho bloques
+F 0xAB1C 8
+D 0xAE5C 0xB25C mapa_3  Capa 3: 128 columnas de ocho bloques
+F 0xAE5C 8
+D 0xB25C 0xB65C mapa_4  Capa 4: 128 columnas de ocho bloques
+F 0xB25C 8
+D 0xB65C 0xBA5C mapa_5  Capa 5: 128 columnas de ocho bloques
+F 0xB65C 8
+D 0xBA5C 0xBE5C mapa_6  Capa 6: 128 columnas de ocho bloques
+F 0xBA5C 8
+D 0xBE5C 0xBFDC mapa_7  Capa 7: 48 columnas de ocho bloques
+F 0xBE5C 8
+D 0xBFDC 0xC000 relleno_C  Bytes FFh hasta el final

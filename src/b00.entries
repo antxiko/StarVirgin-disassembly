@@ -1,0 +1,11 @@
+0x4010  # INIT, la cabecera del cartucho (4002)
+0x4A64  # gancho H.KEYI: 4A3A lo escribe en FD9B; una interrupcion con la musica
+0x4AC4  # gancho H.KEYI: 4A28 lo escribe en FD9B; la misma sin mirar la palanca del scroll
+0x429F  # nadie la llama: busqueda en work/busca_refs.py
+0x42EA  # nadie la llama
+0x4473  # nadie la llama
+0x4736  # los tres `inc iy` de saltar parametros: se entra por 4736, 4738 o 473A
+0x45EF
+0x441E
+0x4449
+0x53D3  # nadie la llama?

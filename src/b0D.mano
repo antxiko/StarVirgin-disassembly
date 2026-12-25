@@ -1,0 +1,134 @@
+B 0xA000 ===== BANCO 0x0D: dibujos por casillas, fotogramas, enemigos de cada sala y el reloj =====
+L 0xBE6C pon_reloj  Pone el reloj de la fase y monta las cifras
+C 0xBE75 minutos y segundos de cada fase
+C 0xBE86 once cifras de 8 x 8 bytes
+L 0xBE8B pon_reloj_1  Cuatro casillas de cifra
+C 0xBE96 cuatro bytes iguales a los de la tabla
+L 0xBE98 pon_reloj_2  Uno
+L 0xBEB2 cuenta_reloj  Un segundo menos cada 60 interrupciones
+C 0xBEB6 la fase 0 y el mar no tienen reloj
+C 0xBEC4 a cero: muerta
+C 0xBECC GAME OVER
+L 0xBED1 cuenta_reloj_2  Ha pasado un segundo?
+C 0xBEDD un segundo menos
+C 0xBEE1 de 00 a 59
+C 0xBEE8 y un minuto menos
+L 0xBEEC pinta_reloj  M:SS
+C 0xBEF8 los dos puntos
+C 0xBF1C en las dos paginas
+L 0xBF22 pinta_reloj_1  Ocho lineas
+L 0xBF2B pinta_reloj_2  Una linea
+L 0xBF3D cifra  Monta la cifra A en DE
+L 0xBF4B cifra_1  Una linea
+L 0xBF4E cifra_2  Un byte
+D 0xBEA6 0xBEB2 relojes  Minutos y segundos de cada fase: 0:00, 4:00, 0:00, 4:00, 4:00 y 5:00
+F 0xBEA6 2
+D 0xBF5E 0xBFB6 cifras  Las once cifras del reloj (0 a 9 y los dos puntos): ocho trozos de cuatro puntos por cifra
+F 0xBF5E 8
+D 0xBFB6 0xBFF6 trozos_de_cifra  Los dieciseis trozos de 4 bytes con que se montan
+F 0xBFB6 4
+D 0xBFF6 0xC000 relleno_D  Bytes FFh hasta el final del banco
+D 0xA000 0xA086 final_dibujo_0  Ancho, alto y casillas (banco 9) del dibujo de los creditos
+F 0xA000 2,12
+D 0xA086 0xA0B8 final_dibujo_1  Dibujo 1 del final: ancho, alto y casillas
+F 0xA086 2,8
+D 0xA0B8 0xA0EA final_dibujo_2  Dibujo 2 del final: ancho, alto y casillas
+F 0xA0B8 2,8
+D 0xA0EA 0xA11C final_dibujo_3  Dibujo 3 del final: ancho, alto y casillas
+F 0xA0EA 2,8
+D 0xA11C 0xA1A5 nombre_del_juego  Ancho, alto y casillas (banco 6, desde la 0x150) del nombre del juego
+F 0xA11C 2,15
+D 0xA1A5 0xA213 portada_ella  Ancho, alto y casillas (banco 9) de ella en la portada
+F 0xA1A5 2,6
+D 0xA213 0xA2B6 trozo_0  Trozo de robot o de fondo: ancho, alto, si lleva espejo, y casillas de 16 bits
+F 0xA213 3,w10
+D 0xA2B6 0xA301 trozo_1  Trozo de robot o de fondo: ancho, alto, si lleva espejo, y casillas de 16 bits
+F 0xA2B6 3,w6
+D 0xA301 0xA34C trozo_2  Trozo de robot o de fondo: ancho, alto, si lleva espejo, y casillas de 16 bits
+F 0xA301 3,w6
+D 0xA34C 0xA3AF trozo_3  Trozo de robot o de fondo: ancho, alto, si lleva espejo, y casillas de 16 bits
+F 0xA34C 3,w8
+D 0xA3AF 0xA3CA trozo_4  Trozo de robot o de fondo: ancho, alto, si lleva espejo, y casillas de 16 bits
+F 0xA3AF 3,w3
+D 0xA3CA 0xA3D3 trozo_5  Trozo de robot o de fondo: ancho, alto, si lleva espejo, y casillas de 16 bits
+F 0xA3CA 3,w3
+D 0xA3D3 0xA3DC trozo_6  Trozo de robot o de fondo: ancho, alto, si lleva espejo, y casillas de 16 bits
+F 0xA3D3 3,w3
+D 0xA3DC 0xA45F trozo_7  Trozo de robot o de fondo: ancho, alto, si lleva espejo, y casillas de 16 bits
+F 0xA3DC 3,w8
+D 0xA45F 0xA4D2 trozo_8  Trozo de robot o de fondo: ancho, alto, si lleva espejo, y casillas de 16 bits
+F 0xA45F 3,w14
+D 0xA4D2 0xA545 trozo_9  Trozo de robot o de fondo: ancho, alto, si lleva espejo, y casillas de 16 bits
+F 0xA4D2 3,w14
+D 0xA545 0xA578 trozo_10  Trozo de robot o de fondo: ancho, alto, si lleva espejo, y casillas de 16 bits
+F 0xA545 3,w6
+D 0xA578 0xA5AB trozo_11  Trozo de robot o de fondo: ancho, alto, si lleva espejo, y casillas de 16 bits
+F 0xA578 3,w6
+D 0xA5AB 0xA5DE trozo_12  Trozo de robot o de fondo: ancho, alto, si lleva espejo, y casillas de 16 bits
+F 0xA5AB 3,w6
+D 0xA5DE 0xA5ED trozo_13  Trozo de robot o de fondo: ancho, alto, si lleva espejo, y casillas de 16 bits
+F 0xA5DE 3,w3
+D 0xA5ED 0xA640 trozo_14  Trozo de robot o de fondo: ancho, alto, si lleva espejo, y casillas de 16 bits
+F 0xA5ED 3,w5
+D 0xA640 0xA66D trozo_15  Trozo de robot o de fondo: ancho, alto, si lleva espejo, y casillas de 16 bits
+F 0xA640 3,w3
+D 0xA66D 0xA690 trozo_16  Trozo de robot o de fondo: ancho, alto, si lleva espejo, y casillas de 16 bits
+F 0xA66D 3,w4
+D 0xA690 0xA6B3 trozo_17  Trozo de robot o de fondo: ancho, alto, si lleva espejo, y casillas de 16 bits
+F 0xA690 3,w4
+D 0xA6B3 0xA6D6 trozo_18  Trozo de robot o de fondo: ancho, alto, si lleva espejo, y casillas de 16 bits
+F 0xA6B3 3,w4
+D 0xA6D6 0xA729 trozo_19  Trozo de robot o de fondo: ancho, alto, si lleva espejo, y casillas de 16 bits
+F 0xA6D6 3,w5
+D 0xA729 0xA8DE trozo_20  Trozo de robot o de fondo: ancho, alto, si lleva espejo, y casillas de 16 bits
+F 0xA729 3,w7
+D 0xA8DE 0xA931 trozo_21  Trozo de robot o de fondo: ancho, alto, si lleva espejo, y casillas de 16 bits
+F 0xA8DE 3,w4
+D 0xA931 0xA96A trozo_22  Trozo de robot o de fondo: ancho, alto, si lleva espejo, y casillas de 16 bits
+F 0xA931 3,w3
+D 0xA96A 0xA99A dibujos_de_ella  Ella en el recorrido: ocho dibujos de 2 x 3 casillas del banco 4
+F 0xA96A 6
+D 0xA99A 0xAA72 dibujos_de_transformacion  Nueve dibujos de 4 x 6 casillas del banco 4 (FFh: hueco); en varios esta sin ropa: no se saca imagen
+F 0xA99A 4
+D 0xAA72 0xABB6 retratos  Los 54 retratos: 2 x 3 casillas del banco 8, desde la 0xE0
+F 0xAA72 6
+D 0xABB6 0xAC26 iconos  Los 28 iconos del marcador: 2 x 2 casillas del banco 4
+F 0xABB6 4
+D 0xAC26 0xAC37 robot_lejos_1  El robot que espera al fondo: ancho, alto y casillas
+F 0xAC26 2,5
+D 0xAC37 0xAC59 robot_lejos_3  El robot que espera al fondo: ancho, alto y casillas
+F 0xAC37 2,8
+D 0xAC59 0xAC67 robot_lejos_4  El robot que espera al fondo: ancho, alto y casillas
+F 0xAC59 2,2
+D 0xAC67 0xACC9 robot_lejos_5  El robot que espera al fondo: ancho, alto y casillas
+F 0xAC67 2,6
+D 0xACC9 0xAD49 fotogramas_de_ella  Ella en la pelea: 64 fotogramas (bit 0, mira a la izquierda; bit 1, con la espada)
+F 0xACC9 w8
+D 0xAD49 0xAD51 fotogramas_sin_uso  Los 64 a 67, iguales dos a dos: ninguna animacion llega
+F 0xAD49 w4
+D 0xAD51 0xAD71 fotogramas_del_fuego  La bola de fuego del gigante: cayendo y por el suelo
+F 0xAD51 w8
+D 0xAD71 0xAD7D fotogramas_del_disparo  El disparo del segundo robot y su pinza
+F 0xAD71 w6
+D 0xAD7D 0xAD85 fotogramas_de_la_bola  El disparo del cuarto robot
+F 0xAD7D w4
+D 0xAD85 0xAD8D fotogramas_del_destello  El destello de la portada
+F 0xAD85 w4
+D 0xAD8D 0xAD91 fotogramas_de_la_chispa  La chispa del golpe; el segundo, de diez piezas, no lo pide nadie
+F 0xAD8D w2
+D 0xAD91 0xAD95 fotogramas_de_las_tapas  Las tapas de los dos bordes
+F 0xAD91 w2
+D 0xAD95 0xADB9 fotogramas_de_capsulas  Las capsulas (patada, salto, golpe y espada) y lo que se mueve en el mar
+F 0xAD95 w2
+D 0xADB9 0xAE01 fotogramas_de_enemigos  Cuatro de cada uno de los nueve enemigos
+F 0xADB9 w4
+D 0xAE01 0xAE19 fotogramas_de_armas  Cuatro de cada arma
+F 0xAE01 w4
+D 0xAE19 0xB820 piezas_de_cuerpos  De cada fotograma: cuantas piezas, su caja (izquierda, arriba, derecha, abajo) y, de cada pieza, sprite (2 bytes), X e Y
+D 0xB820 0xBAD1 piezas_de_cosas  De cada fotograma: cuantas piezas y, de cada una, sprite (2 bytes), X e Y
+F 0xB820 9
+D 0xBAD1 0xBADD cosas_de_la_calle  Lista de enemigos y capsulas de la calle de cada fase
+F 0xBAD1 w6
+D 0xBADD 0xBB93 cosas_de_las_salas  Lista de cada una de las 91 salas
+F 0xBADD w8
+D 0xBB93 0xBE6C cosas  Las listas: que es (0 a 8 enemigo, 9 a 12 capsula; en el mar, el dibujo), X (2 bytes) e Y; FFh, el final

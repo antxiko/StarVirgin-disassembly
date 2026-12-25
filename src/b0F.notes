@@ -1,0 +1,132 @@
+B 0xA000 ===== BANCO 0x0F: cuatro dibujos comprimidos, el robot del fondo y las nubes =====
+D 0xA000 0xA420 dibujo_1  Dibujo comprimido de 64 x 64 de la fase 1 (0 en la portada): `0n b` el byte n+1 veces, `n0 a b` la pareja n+1 veces y lo demas tal cual
+F 0xA000 16
+D 0xA420 0xA848 dibujo_2  El de la fase 2
+F 0xA420 16
+D 0xA848 0xAD88 dibujo_3  El de la 3
+F 0xA848 16
+D 0xAD88 0xB288 dibujo_4  El de la 4
+F 0xAD88 16
+L 0xB288 pinta_robot  Al fondo de la fase, el robot que espera
+C 0xB28C en la fase 0 y en el mar no hay
+C 0xB294 en que columna de cada capa
+C 0xB29F la columna que se ve
+C 0xB2A2 todavia no se ve?
+C 0xB2B9 en la pagina 3
+C 0xB2C4 en la linea 8
+L 0xB305 pon_nubes  Empieza las cuatro nubes, cada una en un sitio al azar
+C 0xB308 la base no tiene cielo
+L 0xB30D pon_nube  Una
+C 0xB31B de 0 a 143
+L 0xB328 mueve_nubes  Las mueve: 1 de cada 16 vueltas
+C 0xB32B la base no tiene cielo
+C 0xB334 15 de cada 16, no
+L 0xB339 mueve_nube  Una de cada dos, un punto
+L 0xB346 nube  Mueve la nube B un punto
+C 0xB355 al llegar a 143, a empezar
+L 0xB35A nube_2  Que parte se ve
+C 0xB368 en que linea va cada una
+C 0xB37B entrando?
+L 0xB3A2 nube_3  Entera
+L 0xB3C8 nube_4  Saliendo
+L 0xB3EE nube_5  La pinta en las dos paginas
+L 0xB40B nube_6  Dieciseis lineas
+L 0xB40D nube_7  Una linea
+C 0xB41A 16 bytes: 32 puntos
+L 0xB424 nube_8  La siguiente
+D 0xB2F5 0xB305 donde_el_robot  Casilla del mapa en que esta el robot de cada capa
+F 0xB2F5 w8
+D 0xB433 0xB437 lineas_de_nube  Linea de cada una de las cuatro nubes
+D 0xB437 0xB537 nube_1  Nube de 32 x 16 puntos
+F 0xB437 16
+D 0xB537 0xB637 nube_2  Nube de 32 x 16 puntos
+F 0xB537 16
+D 0xB637 0xB737 nube_3  Nube de 32 x 16 puntos
+F 0xB637 16
+D 0xB737 0xB837 nube_4  Nube de 32 x 16 puntos
+F 0xB737 16
+D 0xB837 0xB937 nube_5  Una quinta nube: la cuenta de b0F:B30B es de cuatro y no llega a ella
+F 0xB837 16
+D 0xB937 0xC000 relleno_F  Bytes FFh hasta el final
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---
+C 0xb288 0xC05F capa del mapa (0 a 7)
+C 0xb28b es cero?
+C 0xb292 el indice, en 16 bits
+C 0xb298 la palabra de la tabla
+C 0xb29b casilla_de_ella: HL = casilla del mapa donde tiene la cabeza
+C 0xb2a5 0xD464 la orden del VDP
+C 0xb2ad +0x00 origen X (R#32)
+C 0xb2b0 +0x01 origen X (R#33)
+C 0xb2b6 +0x02 origen Y (R#34)
+C 0xb2bc +0x04 destino X (R#36)
+C 0xb2c0 +0x05 destino X (R#37)
+C 0xb2c8 0xD479 pagina que se ve
+C 0xb2cd +0x07 destino Y (R#39)
+C 0xb2d0 +0x08 ancho (R#40)
+C 0xb2d4 +0x09 ancho (R#41)
+C 0xb2d8 +0x0A alto (R#42)
+C 0xb2dc +0x0B alto (R#43)
+C 0xb2e0 +0x0C color (R#44)
+C 0xb2e4 +0x0D argumento (R#45)
+C 0xb2e8 +0x0E orden (R#46)
+C 0xb2ef orden_vdp: Manda al VDP la orden de HL
+C 0xb2f2 espera_vdp: Espera a que el VDP acabe la orden
+C 0xb305 0xC05F capa del mapa (0 a 7)
+C 0xb311 el indice, en 16 bits
+C 0xb313 0xD8AA marcas de la fase, o estrellas
+C 0xb318 de 0 a 0x0090, sin llegar
+C 0xb321 nube: Mueve la nube B un punto
+C 0xb325 pon_nube: Una
+C 0xb328 0xC05F capa del mapa (0 a 7)
+C 0xb32e de 0 a 0x0010, sin llegar
+C 0xb331 azar: Un numero al azar en HL, de 0 a HL-1
+C 0xb339 de 0 a 0x0002, sin llegar
+C 0xb33c azar: Un numero al azar en HL, de 0 a HL-1
+C 0xb341 nube: Mueve la nube B un punto
+C 0xb343 mueve_nube: Una de cada dos, un punto
+C 0xb348 0xC000 de paso: la X del texto, un ancho o una cuenta
+C 0xb34c el indice, en 16 bits
+C 0xb34e 0xD8AA marcas de la fase, o estrellas
+C 0xb35c 0xC001 de paso: la Y del texto o un alto
+C 0xb35f 0xC000 de paso: la X del texto, un ancho o una cuenta
+C 0xb363 el indice, en 16 bits
+C 0xb371 0xC00A de paso: una direccion o una X
+C 0xb375 0xC000 de paso: la X del texto, un ancho o una cuenta
+C 0xb378 0xC001 de paso: la Y del texto o un alto
+C 0xb37d nube_3: Entera
+C 0xb384 0xC00A de paso: una direccion o una X
+C 0xb38b 0xC00A de paso: una direccion o una X
+C 0xb38e 0xC000 de paso: la X del texto, un ancho o una cuenta
+C 0xb398 0xC00C de paso: otra direccion
+C 0xb39c 0xC000 de paso: la X del texto, un ancho o una cuenta
+C 0xb39f nube_5: La pinta en las dos paginas
+C 0xb3a4 nube_4: Saliendo
+C 0xb3a9 0xC001 de paso: la Y del texto o un alto
+C 0xb3ac 0xC000 de paso: la X del texto, un ancho o una cuenta
+C 0xb3b6 0xC001 de paso: la Y del texto o un alto
+C 0xb3bd 0xC00C de paso: otra direccion
+C 0xb3c2 0xC000 de paso: la X del texto, un ancho o una cuenta
+C 0xb3c5 nube_5: La pinta en las dos paginas
+C 0xb3ca 0xC001 de paso: la Y del texto o un alto
+C 0xb3cd 0xC000 de paso: la X del texto, un ancho o una cuenta
+C 0xb3d7 0xC001 de paso: la Y del texto o un alto
+C 0xb3de 0xC00C de paso: otra direccion
+C 0xb3e1 0xC001 de paso: la Y del texto o un alto
+C 0xb3e8 0xC000 de paso: la X del texto, un ancho o una cuenta
+C 0xb3eb nube_5: La pinta en las dos paginas
+C 0xb3ee puerto del VDP para escribir
+C 0xb3f1 en C
+C 0xb3f2 0xC00A de paso: una direccion o una X
+C 0xb3f5 0xC00C de paso: otra direccion
+C 0xb3f9 nube_6: Dieciseis lineas
+C 0xb3fc 0xC00A de paso: una direccion o una X
+C 0xb3ff 0xC00C de paso: otra direccion
+C 0xb405 nube_6: Dieciseis lineas
+C 0xb408 gancho_entero: Gancho de la interrupcion
+C 0xb40f vram_escribe_ya: Deja solo la musica en la interrupcion y prepara la escritura en HL
+C 0xb417 0xC000 de paso: la X del texto, un ancho o una cuenta
+C 0xb41c nube_8: La siguiente
+C 0xb41f nube_8: La siguiente
+C 0xb422 a la VRAM, B bytes
+C 0xb42a una linea: 128 bytes
+C 0xb430 nube_7: Una linea

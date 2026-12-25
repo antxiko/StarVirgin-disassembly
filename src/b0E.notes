@@ -1,0 +1,13 @@
+B 0xA000 ===== BANCO 0x0E: el marco, los textos y los adornos =====
+D 0xA000 0xA178 marco_del_recorrido  El marco: cuantas y que casilla del banco 4, hasta 768
+F 0xA000 16
+D 0xA178 0xA206 conversaciones  Las 71 conversaciones
+F 0xA178 w8
+D 0xA206 0xA578 frases  De cada frase: marca que la activa, marca que pone, lo que da, lo que se lleva y su texto; 14h, la ultima
+F 0xA206 6
+D 0xA578 0xB621 textos  Los textos: FDh, otro renglon; FFh, el final
+D 0xB621 0xB800 relleno_E1  Bytes FFh
+D 0xB800 0xBE40 casillas_de_adorno  Cincuenta casillas de 16 colores: el marco de la clave y el emblema
+F 0xB800 32
+D 0xBE40 0xC000 relleno_E2  Bytes FFh hasta el final
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

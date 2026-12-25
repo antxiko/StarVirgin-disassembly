@@ -1,0 +1,4 @@
+0x8000  # sigue de b01:7FFD
+0x8007  # b01:7FEF `jr z,$+24`
+0x8019  # b01:7FE9 `jr z,$+48`
+0x88A8  # `ld a,88h / ret` detras del `ret` de 88A7: nadie llega

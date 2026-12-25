@@ -1,0 +1,50 @@
+B 0xA000 ===== BANCO 0x0F: cuatro dibujos comprimidos, el robot del fondo y las nubes =====
+D 0xA000 0xA420 dibujo_1  Dibujo comprimido de 64 x 64 de la fase 1 (0 en la portada): `0n b` el byte n+1 veces, `n0 a b` la pareja n+1 veces y lo demas tal cual
+F 0xA000 16
+D 0xA420 0xA848 dibujo_2  El de la fase 2
+F 0xA420 16
+D 0xA848 0xAD88 dibujo_3  El de la 3
+F 0xA848 16
+D 0xAD88 0xB288 dibujo_4  El de la 4
+F 0xAD88 16
+L 0xB288 pinta_robot  Al fondo de la fase, el robot que espera
+C 0xB28C en la fase 0 y en el mar no hay
+C 0xB294 en que columna de cada capa
+C 0xB29F la columna que se ve
+C 0xB2A2 todavia no se ve?
+C 0xB2B9 en la pagina 3
+C 0xB2C4 en la linea 8
+L 0xB305 pon_nubes  Empieza las cuatro nubes, cada una en un sitio al azar
+C 0xB308 la base no tiene cielo
+L 0xB30D pon_nube  Una
+C 0xB31B de 0 a 143
+L 0xB328 mueve_nubes  Las mueve: 1 de cada 16 vueltas
+C 0xB32B la base no tiene cielo
+C 0xB334 15 de cada 16, no
+L 0xB339 mueve_nube  Una de cada dos, un punto
+L 0xB346 nube  Mueve la nube B un punto
+C 0xB355 al llegar a 143, a empezar
+L 0xB35A nube_2  Que parte se ve
+C 0xB368 en que linea va cada una
+C 0xB37B entrando?
+L 0xB3A2 nube_3  Entera
+L 0xB3C8 nube_4  Saliendo
+L 0xB3EE nube_5  La pinta en las dos paginas
+L 0xB40B nube_6  Dieciseis lineas
+L 0xB40D nube_7  Una linea
+C 0xB41A 16 bytes: 32 puntos
+L 0xB424 nube_8  La siguiente
+D 0xB2F5 0xB305 donde_el_robot  Casilla del mapa en que esta el robot de cada capa
+F 0xB2F5 w8
+D 0xB433 0xB437 lineas_de_nube  Linea de cada una de las cuatro nubes
+D 0xB437 0xB537 nube_1  Nube de 32 x 16 puntos
+F 0xB437 16
+D 0xB537 0xB637 nube_2  Nube de 32 x 16 puntos
+F 0xB537 16
+D 0xB637 0xB737 nube_3  Nube de 32 x 16 puntos
+F 0xB637 16
+D 0xB737 0xB837 nube_4  Nube de 32 x 16 puntos
+F 0xB737 16
+D 0xB837 0xB937 nube_5  Una quinta nube: la cuenta de b0F:B30B es de cuatro y no llega a ella
+F 0xB837 16
+D 0xB937 0xC000 relleno_F  Bytes FFh hasta el final

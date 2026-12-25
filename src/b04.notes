@@ -1,0 +1,5 @@
+B 0xA000 ===== BANCO 0x04: los dibujos de ella y los iconos =====
+D 0xA000 0xBE80 casillas_de_ella  244 casillas de 8 x 8 puntos y 16 colores: ella, la transformacion y los iconos
+F 0xA000 32
+D 0xBE80 0xC000 relleno_4  Ceros
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

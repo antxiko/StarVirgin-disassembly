@@ -1,0 +1,7 @@
+B 0xA000 ===== BANCO 0x05: las casillas de los mapas =====
+D 0xA000 0xBC00 casillas_5  448 casillas de 8 x 8 puntos con cuatro colores: las de las capas 0 a 5
+F 0xA000 16
+D 0xBC00 0xBF80 colores_5  Los cuatro colores de cada una, en dos bytes
+F 0xBC00 16
+D 0xBF80 0xC000 relleno_5  Ceros
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

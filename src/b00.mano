@@ -1,0 +1,745 @@
+B 0x4000 ===== BANCO 0: siempre en 0x4000. Arranque, VDP, musica, casillas, mando y el recorrido =====
+D 0x4000 0x4010 cabecera  Cabecera de cartucho: "AB", INIT en 0x4010 y lo demas a cero
+D 0x44CB 0x458B tonos  Periodo del PSG de las 96 notas, de grave a aguda (la primera, 0x0D5D)
+F 0x44CB w12
+D 0x458B 0x4598 duraciones  Cuadros de las figuras 0 a 12: de 96 a 1
+F 0x458B 13
+D 0x4708 0x4736 ordenes_de_musica  Rutina de cada orden de la musica, de 0xA1 a 0xB7
+F 0x4708 w8
+L 0x4010 init  Lo primero que corre: ranuras, bancos, musica y al titulo
+C 0x4011 la pila, justo debajo de las variables de la BIOS
+C 0x4014 que ranura hay en la pagina 1: la del cartucho
+C 0x4017 bits 3-2 de RSLREG
+C 0x401E la ranura, expandida?
+C 0x4022 primaria
+C 0x402D si lo es, la secundaria de la pagina 1
+C 0x4030 la misma en 0x8000-0xBFFF
+C 0x4036 banco 0 en 0x4000
+C 0x403B banco 1 en 0x6000
+C 0x403F banco 2 en 0x8000: estos tres ya no se cambian
+C 0x4042 SCREEN 5
+C 0x404A 7 KB de variables a cero
+C 0x4057 banco 3 en 0xA000, el de casa
+C 0x4065 musica de la portada
+L 0x406A bucle_portada  Portada y demostracion, hasta que se aprieta algo
+C 0x406C se esta en la demostracion
+C 0x4073 fase 0
+C 0x4076 la portada
+C 0x4079 apaga los colores
+C 0x407F algo apretado: a jugar
+C 0x4082 si no, la escena de la fase 0, sola
+L 0x408E a_jugar  Se ha apretado algo: menu
+C 0x4093 menu: START o CONTINUE
+L 0x409A otra_fase  Juega la fase 0xD8A7
+C 0x409E el recorrido
+C 0x40A7 acaba con 2: hecha
+C 0x40AB si no, GAME OVER
+L 0x40B0 fase_hecha  Hecha la fase
+C 0x40B3 la 2 es el mar y no tiene robot
+C 0x40B8 a la fase 3
+L 0x40BD a_por_el_robot  La transformacion y la pelea
+C 0x40C0 la transformacion
+C 0x40C7 la pelea
+C 0x40D0 2: robot vencido
+L 0x40D4 muerta  Tras el GAME OVER, a donde diga la clave
+C 0x40D8 en la fase 0 no hay clave que leer
+C 0x40DA relee la clave: la fase y los niveles
+L 0x40DF robot_vencido  Fase siguiente, o el final
+C 0x40E6 seis fases: la 6 es el final
+C 0x40ED la pantalla de la clave
+C 0x40FD el final
+L 0x4100 fin  Aqui se queda: solo se sale apagando
+L 0x4102 azar  Un numero al azar en HL, de 0 a HL-1; con HL = 0 solo pone la semilla a cero
+C 0x4106 HL = 0: semilla a cero
+C 0x410E DE = el tope
+C 0x4117 la semilla, por 3
+C 0x4118 y sigue multiplicando
+C 0x412A menos uno
+C 0x412B semilla nueva
+C 0x4133 dieciseis bits
+C 0x4135 el tope por la semilla
+C 0x4141 lo alto del producto: de 0 al tope
+L 0x4148 cambia_modo  Modo de pantalla A, con la SUB-ROM
+C 0x4148 CHGMOD de la SUB-ROM
+L 0x414F enciende  Enciende la pantalla (R#1, bit 6)
+C 0x415A bit 6
+C 0x4161 R#1
+L 0x4169 apaga  Apaga la pantalla y las interrupciones de barrido
+C 0x4174 fuera el bit 6 y el 0
+C 0x417B R#1
+L 0x4183 lineas  Con A = 0, 192 lineas (R#9)
+C 0x4187 el bit 0 de A, al 7 de B
+C 0x419B R#9
+L 0x41A3 ve_pagina  Ensenia la pagina A (R#2)
+C 0x41A5 cuatro paginas
+C 0x41B7 R#2
+L 0x41BF pon_scroll  La pantalla empieza en la linea A (R#23)
+C 0x41CA R#23
+L 0x41D2 sprites_16  Sprites de 16 x 16 si A = 1 (R#1, bit 1)
+C 0x41E9 R#1
+L 0x41F1 sprites_dobles  Sprites ampliados si A = 1 (R#1, bit 0)
+C 0x4207 R#1
+L 0x420F sprites_si  Enciende los sprites (R#8, bit 1 a cero)
+C 0x4221 R#8
+L 0x4229 sprites_no  Apaga los sprites (R#8, bit 1)
+C 0x423B R#8
+L 0x4243 tablas_sprites  Tablas de sprites de la pagina A: 0 en 0x1E, 1 en 0x1F
+C 0x4246 R#5, R#6 y R#11
+C 0x4253 las de la pagina 1
+C 0x4255 tres registros
+L 0x425E color_0  El color 0, solido si A = 1 (R#8, bit 5)
+C 0x4277 R#8
+L 0x427F pon_color  Color A de la paleta = HL
+C 0x428A R#16
+C 0x4290 rojo y azul
+C 0x4297 verde
+L 0x429F manda_paleta  Los 16 colores de HL, al VDP
+C 0x42A8 R#16 = 0
+C 0x42B0 32 bytes
+L 0x42B9 pon_borde  Color del borde = A (R#7)
+C 0x42C4 R#7
+L 0x42CE orden_vdp  Manda al VDP la orden de HL (R#32 a R#46)
+C 0x42D7 R#17 = 32, con avance
+C 0x42E1 los quince registros
+L 0x42EA para_orden  Para la orden del VDP (R#46 = 0). No la llama nadie
+C 0x42F0 R#46
+L 0x42FD vram_escribe  Prepara el VDP para escribir en HL, primeros 64 KB
+C 0x4305 R#45 = 0: VRAM del ordenador
+C 0x430D A15 y A14
+C 0x4313 R#14
+C 0x431B bit 6: escribir
+L 0x4325 vram_escribe_alta  Lo mismo en los otros 64 KB
+C 0x4339 A16
+L 0x434F vram_lee  Prepara el VDP para leer de HL, primeros 64 KB
+C 0x4365 R#14
+C 0x436D sin bit 6: leer
+L 0x4375 vram_lee_alta  Lo mismo en los otros 64 KB
+C 0x4389 A16
+C 0x438B R#14
+L 0x439D musica  Pone la musica A (0: calla), en los cuatro primeros canales
+C 0x43A6 borra los canales
+C 0x43AD fuera los de la musica
+C 0x43B3 bit del canal
+C 0x43B9 0: a callar
+L 0x43CB pon_pistas  Ocho bytes de la tabla 0xAAAD por cada musica: cuatro pistas
+C 0x43CE desde 1
+C 0x43D6 cuatro canales
+L 0x43D8 pon_pista  Una pista
+C 0x43DE vacia?
+C 0x43E1 este canal suena
+C 0x43E9 la pila del canal, en su ficha
+C 0x43F2 y donde empieza
+L 0x43FC sin_pista  Apunta la pista y va al canal siguiente
+C 0x43FE donde empieza (o 0)
+C 0x4404 una ficha: 0x32 bytes
+L 0x440B pistas_puestas  Listo
+C 0x440F hay que mandar el mezclador
+L 0x441E ret_suelto_1  Un `ret` detras de otro. Nadie llega
+L 0x441F efecto_directo  Pone el efecto A en los cuatro canales de efectos
+C 0x4426 borra los canales de efectos
+C 0x442C fuera los de efectos
+C 0x443F mezclador: todo callado
+L 0x4449 ret_suelto_2  Otro `ret` suelto. Nadie llega
+L 0x444A arranca_sonido  Prepara el PSG y borra todos los canales
+C 0x4453 el PSG, como lo deja la BIOS
+C 0x445D 423 bytes
+C 0x4464 todo callado
+L 0x4473 canal_suena  En A, lo que hay en 0xDC5C + A. No la llama nadie
+L 0x4480 cuadro_de_musica  Un cuadro de musica: ocho canales y los registros del PSG
+C 0x4483 en pausa?
+C 0x4491 dos tandas: musica y efectos
+L 0x4493 tanda  Cuatro canales
+C 0x4499 canales 0 a 3
+L 0x449D un_canal  Un canal
+C 0x449D suena?
+C 0x44A5 lo toca
+C 0x44AB su bit
+C 0x44AD la ficha siguiente
+C 0x44B7 ahora, los efectos
+C 0x44BC a los registros
+C 0x44C2 ha acabado y hay que repetir?
+C 0x44C4 (siempre 0: nadie lo escribe)
+L 0x4598 toca_canal  Un cuadro del canal IX
+C 0x45A5 se ha acabado la nota: la siguiente
+C 0x45B4 al volumen
+L 0x45BA avanza_nota  El compas: cuando rebosa la fraccion, un paso menos de nota y de corte
+C 0x45C3 un paso cada vez que rebosa
+C 0x45CB no baja de cero
+L 0x45D0 pon_ruido  Quita del mezclador el ruido si no toca
+C 0x45D3 el canal 3 no es del PSG
+C 0x45D9 el bit del ruido
+C 0x45E5 suena ruido?
+C 0x45EB fuera del mezclador
+L 0x45EF ret_suelto_3  Otro `ret` suelto. Nadie llega
+L 0x45F0 pon_volumen  El volumen del canal, con su envolvente
+C 0x45F6 en silencio?
+C 0x45FE a su sitio
+C 0x460A lleva envolvente?
+C 0x4618 dos pasos en cada byte
+C 0x4622 el alto, el primero
+C 0x462F se queda en el ultimo de 64
+L 0x4629 pon_paso  El paso de la envolvente, de volumen
+L 0x4637 desliza  Deslizamiento del tono
+C 0x463D puesto?
+C 0x4648 con signo
+C 0x4658 el tono nuevo
+L 0x466C vibra  Vibrato
+C 0x4672 puesto?
+C 0x467D con signo
+C 0x46A0 cada tantos cuadros
+C 0x46AD cambia de lado
+L 0x46B3 abre_tono  Pone el canal en el mezclador y lo calla si la nota se ha cortado
+C 0x46BD el bit del tono
+C 0x46C6 corte agotado: volumen 0
+L 0x46D1 lee_orden  Lee la pista: figuras, notas, volumenes y ordenes
+C 0x46D4 0 a 12: figura
+C 0x46D9 13 a 0x6C: nota
+C 0x46DE 0x6D a 0x7C: volumen
+C 0x46E3 0x7D a 0x9C: ruido
+C 0x46E8 0x9D a 0xA0: corte
+C 0x46ED FFh: nada
+C 0x46F2 FEh: fin de la pista
+C 0x46F7 0xA1 y mas: orden
+C 0x4707 a la rutina de la orden
+L 0x4736 salta_3  Avanza tres y sigue leyendo
+L 0x4738 salta_2  Avanza dos y sigue leyendo
+L 0x473A salta_1  Avanza uno y sigue leyendo
+L 0x473C sigue  Avanza la orden y lee la siguiente
+C 0x4741 apunta por donde va
+L 0x473E sigue_en_iy  Sigue leyendo en IY
+L 0x474A sigue_luego  Avanza la orden y espera al cuadro que toque
+L 0x4756 orden_figura  Figura: lo que duran las notas que siguen
+L 0x4764 orden_nota  Nota
+C 0x4774 dos bytes por canal
+C 0x4785 la envolvente, desde el principio
+C 0x4792 el corte: tantos cuartos de la nota
+C 0x47A1 de 1 a 4 cuartos
+C 0x47AB cuando se cortara
+C 0x47AF abre el tono en el mezclador
+C 0x47BA el vibrato, desde la mitad
+C 0x47C5 ya no esta en silencio
+L 0x47CC orden_volumen  Volumen, 0 a 15
+L 0x47E0 orden_ruido  Ruido de tono 0 a 31
+L 0x47F5 orden_corte  Corte: cuantos cuartos suena la nota
+L 0x47FD orden_nada  FFh: nada
+L 0x4800 orden_fin  Fin de la pista: el canal se calla
+C 0x480B cierra el tono
+C 0x4810 musica o efecto?
+C 0x4816 fuera de los que suenan
+C 0x481F sin ruido, envolvente, vibrato ni deslizamiento
+C 0x4839 los que quedan, de musica o de efectos
+C 0x4850 a los tres bits bajos del mezclador
+L 0x4865 orden_silencio  A1h: un silencio
+C 0x486E volumen a cero
+C 0x487A en silencio
+L 0x4887 orden_ruido_si  A2h: suena ruido
+L 0x4893 orden_ruido_no  A3h: deja de sonar ruido
+L 0x489F orden_a4  A4h: nada
+L 0x48A2 orden_a5  A5h: nada
+L 0x48A5 orden_a6  A6h: se salta dos datos
+L 0x48A8 orden_env_si  A7h: con envolvente
+L 0x48AF orden_env_no  A8h: sin envolvente
+L 0x48B6 orden_envolvente  A9h n: envolvente n, 32 bytes en 0xB000 del banco 0x0B
+C 0x48B9 desde 1
+L 0x48CD orden_desliza_si  AAh: con deslizamiento
+L 0x48D4 orden_desliza_no  ABh: sin deslizamiento
+L 0x48DB orden_desliza  ACh n: cuanto se desliza
+C 0x48DE el PSG va al reves: mas periodo, mas grave
+L 0x48E6 orden_vibra_si  ADh: con vibrato
+L 0x48ED orden_vibra_no  AEh: sin vibrato
+L 0x48F4 orden_vibra  AFh n m: vibrato de n, cada m cuadros
+L 0x490D orden_compas  B0h n: compas: n / 256 pasos por cuadro
+L 0x4916 orden_aviso  B1h: pide repetir, si 0xDC61 no es 0
+L 0x4928 orden_ve  B6h: sigue en otra direccion
+L 0x4934 orden_llama  B4h: va a otra direccion y luego vuelve
+C 0x4938 la vuelta, detras de los dos datos
+C 0x4941 a la pila del canal
+C 0x4944 un cero de tope
+L 0x4959 orden_vuelve  B5h: vuelve
+L 0x4970 orden_repite  B2h n: repite n veces lo que sigue
+C 0x497F cuantas veces
+L 0x498D orden_fin_repite  B3h: hasta aqui se repite
+C 0x4994 una menos
+L 0x49A2 repetido  Ya no quedan: la quita de la pila
+L 0x49AD orden_figura_doble  B7h a b: figura suma de dos
+L 0x49CC al_psg  Los once registros, al PSG
+C 0x49D2 canales sin tono: volumen a cero
+L 0x49DB al_psg_otro  El siguiente
+C 0x49E1 R0 a R6
+L 0x49E4 al_psg_tonos  Uno
+C 0x49F1 el mezclador, solo si ha cambiado
+C 0x49F8 R8 a R10
+L 0x49FA al_psg_volumenes  Uno
+C 0x4A02 mezclador cerrado hasta el cuadro siguiente
+L 0x4A0C borra_musica  Borra los cuatro canales de la musica
+L 0x4A1A borra_efectos  Borra los cuatro canales de los efectos
+L 0x4A28 gancho_musica  Gancho de la interrupcion: solo musica (0x4AC4)
+C 0x4A2B `jp`
+L 0x4A3A gancho_entero  Gancho de la interrupcion: pagina, linea, paleta y musica (0x4A64)
+L 0x4A4C pon_musica  Calla y pone la musica A
+L 0x4A58 efecto  Calla el efecto que haya y pone el A
+L 0x4A64 interrupcion  La interrupcion entera
+C 0x4A64 banco 3
+C 0x4A6F S#2
+C 0x4A7E bit 0: el VDP sigue con una orden
+C 0x4A89 S#0
+C 0x4A94 lee S#0 y quita el aviso
+C 0x4A96 hay dibujo nuevo que ensenar?
+C 0x4A9F cambia de pagina
+C 0x4AAD la linea en que empieza
+C 0x4AB4 hay paleta que mandar?
+L 0x4AC4 interrupcion_corta  Lo que se hace siempre: la musica y la cuenta
+C 0x4AD6 lee S#0
+C 0x4AD8 la musica esta en el banco 0x0B
+C 0x4AE0 el banco que habia
+C 0x4AE6 una mas
+C 0x4AEA lo que guardo la BIOS al entrar
+L 0x4AFC casilla_robot  Monta la casilla HL (0 a 1023) de los robots y su espejo
+C 0x4AFF bancos 7 y 8: 512 casillas por banco
+C 0x4B09 el resto
+L 0x4B16 letra  Pinta la letra A en la columna H, fila L. Los signos de las sonoras van en la fila de encima
+C 0x4B1D las letras estan en el banco 6
+C 0x4B24 una fila mas arriba
+C 0x4B26 B0h y mas: con circulito (pa, pi, pu...)
+C 0x4B31 el circulito, encima
+C 0x4B34 y la letra sin el
+L 0x4B38 con_comillas  70h a AFh: con dos rayitas (ga, gi, gu...)
+C 0x4B48 la letra sin ellas
+L 0x4B4A pinta_letra  La letra
+C 0x4B4E desde la casilla 0xE0
+L 0x4B63 pinta_casilla  Los 32 bytes de HL, en la columna D, fila E (0 a 127: cuatro paginas de 32)
+C 0x4B68 paginas 0 y 1, o 2 y 3?
+C 0x4B79 ocho lineas
+L 0x4B7B pinta_casilla_linea  Una linea
+C 0x4B80 cuatro bytes: ocho puntos
+L 0x4B94 pinta_casilla_alta  Lo mismo en las paginas 2 y 3
+C 0x4BA3 ocho lineas
+L 0x4BA5 pinta_casilla_alta_linea  Una linea
+C 0x4BAA cuatro bytes: ocho puntos
+L 0x4BBE espejo_casilla  El espejo de 0xC01F, en 0xC03F
+C 0x4BC8 desde el final de la fila
+C 0x4BCE ocho filas
+L 0x4BD0 espejo_fila  Una fila
+L 0x4BDA espejo_par  Dos puntos: se cambian de sitio
+C 0x4C04 la fila siguiente
+L 0x4C10 monta_casilla  Monta en 0xC01F la casilla HL del banco puesto: 16 bytes de dibujo y 2 con sus cuatro colores
+C 0x4C14 el dibujo: 0xA000 + 16 x HL
+C 0x4C22 los colores: 0xBC00 + 2 x HL
+C 0x4C2D 32 bytes a cero
+C 0x4C3E color 0, para el punto izquierdo
+C 0x4C46 color 1
+C 0x4C51 color 2
+C 0x4C55 color 3
+C 0x4C5E 64 puntos
+L 0x4C62 monta_punto  Un punto
+C 0x4C67 cuatro puntos en cada byte
+C 0x4C6F que pareja de bits
+L 0x4C77 monta_mascara  La mascara, a su sitio
+L 0x4C7D monta_pareja  La pareja de bits
+L 0x4C86 monta_baja  Bajarla a los bits 1-0
+L 0x4C8C monta_color  El color que le toca
+C 0x4C9A impar: medio byte bajo
+L 0x4CA4 monta_pon  Lo mete en la casilla
+L 0x4CB8 vram_escribe_ya  Deja solo la musica en la interrupcion y prepara la escritura en HL
+L 0x4CBE vram_escribe_alta_ya  Lo mismo en los segundos 64 KB
+L 0x4CC4 pon_banco  Banco A en 0xA000, apuntado
+L 0x4CCD banco_casa  Banco 3 en 0xA000, apuntado
+L 0x4CDA lee_mando  Lee cursores, mando 1, espacio y GRAPH
+C 0x4CDE cursores
+C 0x4CE3 de 0-8 a un bit por lado
+C 0x4CEE mando 1
+C 0x4D00 espacio
+C 0x4D05 bit 5: boton A
+C 0x4D09 boton A del mando
+C 0x4D12 fila 6 del teclado
+C 0x4D18 GRAPH, al bit 4: boton B
+C 0x4D1E boton B del mando
+C 0x4D27 lo mismo que antes?
+L 0x4D33 mando_igual  Una vuelta mas con lo mismo
+L 0x4D37 mando_nuevo  Lo que se acaba de apretar
+C 0x4D44 solo la primera vuelta
+L 0x4D47 mando_repite  Con repeticion
+C 0x4D4D treinta vueltas
+L 0x4D5A mando_vale  Vale lo apretado
+L 0x4D5D mando_pon  Lo apunta
+L 0x4D65 espera_vdp  Espera a que el VDP acabe la orden
+L 0x4D66 espera_vdp_otra  Un cuadro mas
+L 0x4D6F abre_mapa  Descomprime el mapa de la capa A en 0xC060: 128 columnas de 8 bloques de 2 x 2 casillas
+C 0x4D78 bloques y mapa de la capa
+C 0x4D8C los mapas estan en el banco 0x0C
+C 0x4D91 128 columnas
+L 0x4D93 abre_columna  Una columna
+C 0x4D94 ocho bloques
+L 0x4D96 abre_bloque  Un bloque: cuatro casillas
+C 0x4D98 cuatro bytes
+C 0x4DA3 la de abajo, en el mapa por columnas
+C 0x4DBB y la segunda columna del bloque
+L 0x4DCA monta_escena  Monta la calle o la sala: apaga los sprites, abre el mapa y pinta la ventana de 16 x 16 casillas
+C 0x4DD9 216: ningun sprite
+C 0x4DE9 la ventana, a negro
+C 0x4DEE 128 lineas
+L 0x4DF1 borra_linea  Una linea
+L 0x4DF7 borra_byte  Dos puntos
+C 0x4E05 se ve la otra pagina
+C 0x4E1A 6 y 7: salas
+L 0x4E22 es_sala  Salas: 16 columnas de la tira
+C 0x4E26 256 bytes por sala
+L 0x4E34 pinta_ventana  Pinta la ventana, casilla a casilla
+C 0x4E40 columna 4, fila 1 de la pagina 1
+C 0x4E4A 16 columnas
+L 0x4E4C pinta_ventana_columna  Una columna
+C 0x4E4D 16 casillas
+L 0x4E4F pinta_ventana_casilla  Una casilla, copiada de la VRAM donde estan montadas
+C 0x4E93 los personajes del sitio
+C 0x4E99 lo que hay debajo de ella
+C 0x4EA6 y ella
+L 0x4EBC pinta_gente  Pinta la gente que se ve de esta fase y esta sala
+C 0x4EC7 en columnas
+C 0x4ED9 73 personas
+L 0x4EE6 pinta_persona  Una
+C 0x4EEE su sala
+C 0x4EF6 su columna, contra la izquierda de lo que se ve
+C 0x4EFD medio retrato, por la izquierda
+C 0x4F04 medio, por la derecha
+C 0x4F0D dentro
+L 0x4F16 otra_persona  La siguiente
+L 0x4F1B persona_entera  Entera
+L 0x4F2D persona_derecha  Solo su mitad izquierda, en el borde derecho
+C 0x4F32 8 puntos de ancho
+L 0x4F47 persona_izquierda  Solo su mitad derecha, en el borde izquierdo
+C 0x4F4F ocho puntos a la derecha en el origen y en el destino
+L 0x4F7C orden_persona  Prepara la copia de un retrato de 16 x 24
+C 0x4F80 dieciseis por fila
+C 0x4F8E la fila de retratos
+C 0x4F94 24 puntos cada una
+C 0x4F97 desde la linea 0x258 (pagina 2)
+C 0x4FA8 su columna en la ventana
+C 0x4FBF la pagina de atras
+C 0x4FCF 98h: copia dejando ver lo que hay donde vale 0
+L 0x4FE0 pinta_columna  Pinta la columna de 16 casillas de HL en DE, capa A
+C 0x4FF1 salas
+L 0x4FF9 columna_sala  Las casillas de las salas estan en la segunda mitad
+L 0x4FFC columna_pon  Dieciseis casillas
+L 0x5001 columna_casilla  Una
+L 0x5045 sube_salas  Monta en la VRAM las 224 casillas de las salas
+L 0x5054 sube_capa  Monta en la VRAM las 224 casillas de la capa A
+C 0x505B pagina 2
+L 0x5061 sube_casillas  224 casillas
+L 0x5064 sube_casilla  Una
+C 0x5065 las 112 primeras son de todas las capas
+C 0x506B del banco 6, desde la 0x70
+L 0x5078 sube_propia  Las otras 112, del banco y sitio de la capa
+C 0x5087 tres bytes por capa
+L 0x5099 sube_monta  Monta la casilla y la sube
+L 0x50B6 pinta_marco  Pinta el marco: 24 x 32 casillas comprimidas (cuantas, cual), y los letreros
+C 0x50C0 el mapa del marco esta en el banco 0x0E
+L 0x50C4 marco_racha  Una racha
+C 0x50C9 cuantas
+C 0x50DD sus dibujos, en el banco 4
+L 0x50E3 marco_casilla  Una, en las dos paginas
+C 0x50F6 24 columnas
+L 0x50FE marco_sigue  La siguiente
+C 0x5104 32 filas
+C 0x510F cuatro letreros: STAGE no, los del marcador
+L 0x5111 marco_letrero  Un letrero: columna, fila y letras hasta un 0
+L 0x5115 marco_letra  Una letra, en las dos paginas
+L 0x512F marco_otro  El siguiente
+C 0x5132 la barra de energia
+C 0x5135 los niveles
+C 0x5138 el emblema
+L 0x5140 pon_cosas  Prepara las cosas de esta fase y esta sala: enemigos y capsulas
+C 0x514E 40 fichas a cero
+C 0x5155 las tapas de los dos bordes
+C 0x516D las listas estan en el banco 0x0D
+C 0x5172 la fase 2 va aparte
+C 0x5175 `ld a,(D8A8)`: en la calle o en una sala?
+C 0x517E cada sala tiene su lista
+L 0x518B cosas_calle  La lista de la calle
+L 0x5196 cosas_lista  HL = la lista
+L 0x519A cosas_otra  Una cosa: que es, X (2 bytes) e Y; FFh, el final
+C 0x51AF cuatro huecos por enemigo
+L 0x51B1 cosas_tipo  Los huecos de su tipo
+L 0x51B5 cosas_que_es  9 y mas: capsula
+C 0x51BB se cogio ya la de esta sala?
+L 0x51C2 cosas_cogida  Mira la lista
+C 0x51D0 9 patada, 10 salto, 11 golpe, 12 espada
+L 0x51E4 cosas_salta  Ya se cogio: se la salta
+L 0x51EA cosas_hueco  Enemigo: busca un hueco
+L 0x51ED cosas_libre  Este?
+L 0x51F7 cosas_pon  Lo pone
+C 0x5202 los fotogramas de su tipo
+L 0x5216 cosas_sitio  X e Y en el mapa
+L 0x5229 cosas_fin  Listo
+L 0x5235 cosas_mar  Fase 2: la fruta, una ficha detras de otra
+L 0x5248 cosas_mar_otra  Uno
+C 0x5259 a la vez, que dibujo y como se mueve
+L 0x5274 sube_ella  Pinta en la pagina 2 los ocho dibujos de ella andando, de 16 x 24, y sus espejos
+C 0x5278 fila 0x48: la pagina 2
+C 0x527E ocho dibujos
+L 0x5280 sube_ella_dibujo  Uno
+C 0x5282 tres casillas de alto
+L 0x5284 sube_ella_fila  Dos casillas
+L 0x52AE sube_ella_casilla  La casilla A y su espejo
+C 0x52BE banco 4
+C 0x52CB el espejo
+C 0x52D7 el orden de las dos columnas, al reves
+L 0x52DE sube_ella_espejo  El espejo, a su lado
+L 0x52E9 sube_gente  Pinta en la pagina 2 los 54 retratos
+C 0x52F0 fila 0x4B
+L 0x52F5 sube_retrato  Uno
+C 0x52FD dieciseis por fila
+L 0x5306 sube_retrato_otro  El siguiente
+L 0x5310 retrato  Pinta un retrato: 2 x 3 casillas del banco 8
+C 0x5311 tres filas
+L 0x5313 retrato_fila  Una fila
+C 0x531E los retratos empiezan en la casilla 0xE0
+L 0x5358 prepara_pantalla  Apaga, borra la VRAM y deja a cero la orden, las cosas y la paleta
+C 0x537D la paleta, a negro
+C 0x5389 las cosas, a cero
+C 0x538F el color 0 se pinta
+C 0x53A1 un cuadro, y enciende
+L 0x53A1 borra_vram  Los 128 KB de VRAM a cero
+L 0x53B2 borra_vram_256  256 bytes
+L 0x53B5 borra_vram_uno  Uno
+C 0x53BC los otros 64 KB
+L 0x53C1 borra_vram_alta  256 bytes
+L 0x53C4 borra_vram_alta_uno  Uno
+L 0x53D3 pon_paleta  Pone la paleta A de golpe. No la llama nadie
+C 0x53DE 32 bytes cada una
+L 0x53F6 funde_a  Sube los colores desde el negro hasta la paleta A, en siete pasos
+C 0x5408 32 bytes cada una
+C 0x5418 siete pasos
+L 0x541A funde_paso  Un paso
+C 0x541E dieciseis colores
+L 0x5420 funde_color  Uno: rojo, azul y verde
+C 0x5427 llega ya?
+C 0x542B rojo, uno mas
+L 0x542E funde_azul  Azul
+L 0x5437 funde_verde  Verde
+L 0x5440 funde_otro  El siguiente
+C 0x5444 que la mande la interrupcion
+C 0x5449 tres cuadros por paso
+L 0x5456 apaga_colores  Baja los colores a negro, en siete pasos
+C 0x545C siete
+L 0x545E apaga_paso  Un paso
+L 0x5462 apaga_color  Uno
+C 0x5465 rojo, uno menos
+L 0x546F apaga_azul  Azul
+L 0x547B apaga_verde  Verde
+L 0x5482 apaga_otro  El siguiente
+C 0x5485 que la mande la interrupcion
+C 0x548A dos cuadros por paso
+L 0x5494 recorrido  Juega el recorrido de la fase: el bucle principal
+C 0x5494 prepara la fase
+C 0x549C el reloj
+L 0x54A2 vuelta  Una vuelta del recorrido
+C 0x54A7 descuenta el reloj
+C 0x54AD capsulas, golpes, armas y fin de fase
+C 0x54B0 el mando
+C 0x54B6 muerta: el mando ya no cuenta
+L 0x54C4 vuelta_sigue  Lo demas
+C 0x54C4 puertas
+C 0x54C7 hablar
+C 0x54CA andar y mover el mapa
+C 0x54CD mover las cosas y sus sprites
+C 0x54D0 la gente que entra por los lados
+C 0x54D3 colores de los sprites
+C 0x54D6 borra a ella
+C 0x54DE el robot del fondo
+C 0x54E4 altura: caer, escaleras y salto
+C 0x54E7 guarda lo que hay debajo
+C 0x54EA y la pinta
+C 0x54ED atributos de los sprites
+C 0x54F2 cambia de pagina en la interrupcion
+C 0x54FC muerta: espera a un boton
+L 0x550C vuelta_fin  Hecha la fase?
+L 0x551A bicho  Fase 0: el bicho que cruza la jungla
+C 0x551D la orden: copiar el bicho
+C 0x5525 guarda lo de debajo
+C 0x5528 enciende el broche del marcador
+C 0x552B 80 vueltas
+L 0x552D bicho_vuelta  Una vuelta del bicho
+C 0x5544 en la demostracion se sale con cualquier tecla
+L 0x5550 bicho_habla  Con otra tecla cambia el texto
+L 0x555B bicho_guarda  Guarda lo que hay debajo del bicho
+C 0x5587 26 bytes: 52 puntos
+L 0x5583 bicho_guarda_linea  Una linea
+L 0x5597 bicho_borra  Devuelve lo que habia
+L 0x55BC bicho_borra_linea  Una linea
+L 0x55D0 bicho_anda  Dos puntos a la izquierda cada cuatro vueltas
+L 0x55E3 bicho_pinta  Lo pinta en la pagina de atras
+L 0x55F9 bicho_texto  Cambia lo que grita ella
+C 0x5606 borra el sitio del signo
+L 0x5648 bicho_texto_2  El otro texto
+L 0x567C prepara_fase  Todo a cero, el marco, las casillas, la escena y las cosas de la fase
+C 0x567F marcas a cero
+C 0x568C ninguna capsula cogida
+C 0x5696 ni corazones, ni frutas, ni espada
+C 0x56AB ni arma
+C 0x56B1 la musica de la fase
+C 0x56BC en la demostracion no cambia
+C 0x56CA cuatro bytes: capa, sala, X e Y
+C 0x56E5 mira a la derecha
+C 0x56F3 la fase 3 sigue con la energia del mar
+C 0x56F5 las demas empiezan con 20
+C 0x5709 el mar y la fase 0 no tienen salas
+L 0x56FA prepara_fase_2  La pantalla
+L 0x571E prepara_fase_3  La capa y la escena
+L 0x573C sube_tabla  Fase 2: ella en la tabla, 4 x 4 casillas de la capa
+C 0x5743 cuatro filas
+L 0x5745 tabla_fila  Una fila
+L 0x5748 tabla_casilla  Una casilla
+L 0x5771 tabla_otra  La siguiente
+L 0x5780 sube_robot  Pinta en la pagina 3 el robot que espera al fondo de la fase
+C 0x5783 cuatro bytes: banco, fila y donde esta
+L 0x57AC robot_fila  Una fila
+L 0x57B1 robot_casilla  Una casilla
+C 0x57BC 0: hueco
+L 0x57D4 robot_otra  La siguiente
+L 0x57DF anda  Andar y correr el mapa, de 8 en 8 puntos
+C 0x57F1 en el mar va sola a la derecha
+L 0x57FD anda_golpe  Recien golpeada, retrocede sola
+C 0x5809 hacia el lado contrario
+L 0x580E anda_golpe_2  Como si lo apretara
+L 0x5812 anda_mando  Que lado?
+C 0x5815 los dos a la vez: ninguno
+C 0x582B miraba a la derecha: solo se gira
+C 0x583D casillas de la columna de la izquierda: a sus pies, y dos encima
+C 0x5858 un escalon: sube
+L 0x583A anda_izquierda  Izquierda: mira las tres casillas de al lado
+L 0x585D izquierda_ventana  En la mitad derecha de la ventana anda ella
+C 0x5862 ocho puntos
+L 0x5872 izquierda_mapa  Si no, corre el mapa, si queda
+C 0x5886 el borde
+L 0x58A0 anda_derecha  Derecha
+L 0x58A3 derecha_gira  Miraba a la izquierda: solo se gira
+L 0x58AE derecha_mira  Las tres casillas del otro lado
+L 0x58CE derecha_ventana  En la mitad izquierda de la ventana anda ella
+L 0x58E1 derecha_mapa  Si no, corre el mapa, si queda
+C 0x58E7 hasta donde llega cada capa
+L 0x5909 derecha_borde  El borde de la ventana
+L 0x590E derecha_borde_2  Ha llegado?
+L 0x5924 corre_mapa  Corre el mapa
+L 0x592D no_corre  No corre
+L 0x592E copia_ventana  Copia la ventana de una pagina a otra, corrida o no, y pinta la columna que entra
+C 0x592F dos ordenes por lado: una por pagina
+C 0x593B 16 bytes cada una
+C 0x5962 la columna del mapa que entra
+C 0x5972 y la pinta
+L 0x5977 casilla_de_ella  HL = casilla del mapa donde tiene la cabeza
+C 0x597C en la ventana
+C 0x5981 16 casillas por columna
+L 0x599B choca  Acarreo si la casilla HL + DE no se atraviesa
+C 0x59A8 el final del mapa
+C 0x59B6 fuera del mapa: choca
+C 0x59C5 las casillas solidas de la capa
+C 0x59D2 esta en la lista?
+L 0x59D5 choca_fin  Resultado
+L 0x59DD choca_si  Choca
+L 0x59E0 gente_que_entra  Repinta a la gente al correr el mapa, por mitades
+C 0x5A05 73 personas
+L 0x5A12 gente_otra  Una
+C 0x5A25 justo en un borde?
+L 0x5A3E gente_sigue  La siguiente
+L 0x5A4B gente_mitad_i  Su mitad izquierda
+L 0x5A5A gente_mitad_d  Su mitad derecha
+L 0x5A86 orden_gente  La copia de medio retrato, de 8 x 24
+L 0x5AEC borra_ella  Devuelve lo que habia debajo de ella
+C 0x5AF3 la pagina de atras
+C 0x5B08 si el mapa ha corrido, 8 puntos mas alla
+L 0x5B1B borra_ella_2  Donde
+C 0x5B2C 24 lineas
+C 0x5B35 en el mar, 32 de 32
+L 0x5B37 borra_ella_mar  Una linea
+L 0x5B4A borra_ella_linea  Una linea
+L 0x5B5B borra_ella_fin  Listo
+L 0x5B63 guarda_ella  Guarda lo que hay donde se va a pintar
+L 0x5B99 guarda_ella_mar  Una linea
+L 0x5BAC guarda_ella_linea  Una linea
+L 0x5BBD guarda_ella_fin  Listo
+L 0x5BC5 pinta_ella  La pinta: 16 x 24, dejando ver el fondo
+C 0x5BCD muerta: los dos dibujos del final, alternados
+L 0x5BE0 pinta_ella_2  Prepara la copia
+C 0x5BE4 16 puntos por dibujo
+C 0x5BF2 fila de los dibujos, en la pagina 2
+C 0x5C3E en el mar, 32 x 32
+L 0x5C4C pinta_ella_3  La manda
+L 0x5C59 mueve_cosas  El arma, los enemigos, sus posiciones y los dibujos de los sprites
+L 0x5C69 mueve_enemigos  Cada clase, con su rutina
+L 0x5C8B mueve_mar  Fase 2: lo que se mueve en el mar
+C 0x5C92 37 fichas
+L 0x5C94 mar_una  Una
+C 0x5C99 solo lo que se ve
+L 0x5CA4 mar_que  Que dibujo: 8, 10, 12, 14 o 16
+L 0x5CB7 mar_otra  La siguiente
+L 0x5CBE mar_salto  Dibujo 8: salta en arco, de -8 a +8
+C 0x5CCB tres a la izquierda
+L 0x5CC8 mar_salto_2  Cada vez mas abajo
+L 0x5CD7 mar_ocho  Dibujo 10: rizos
+L 0x5CE9 mar_ocho_2  Cuatro tramos de cinco
+L 0x5CFE mar_ocho_a  Hacia la derecha
+L 0x5D04 mar_ocho_b  Hacia abajo
+L 0x5D0A mar_ocho_c  Hacia la izquierda
+L 0x5D10 mar_ocho_d  Hacia arriba
+L 0x5D14 mar_ocho_pon  Suma y pone
+C 0x5D1C tres a la izquierda siempre
+L 0x5D30 mar_cuadro  Dibujo 12: en cuadro
+L 0x5D45 mar_cuadro_a  Arriba
+L 0x5D4F mar_cuadro_b  Izquierda
+L 0x5D59 mar_cuadro_c  Abajo
+L 0x5D63 mar_cuadro_d  Derecha
+L 0x5D6B mar_cuadro_pon  Suma y pone
+L 0x5D79 mar_cuadro_n  Dieciseis pasos
+L 0x5D81 mar_zigzag  Dibujo 14: en zigzag, cuatro pasos y cuatro
+L 0x5D8C mar_zigzag_2  Lo pone
+L 0x5D99 mar_ola  Dibujo 16: en ola, cada vez mas deprisa
+L 0x5DAE mar_ola_a  Frena
+L 0x5DB4 mar_ola_b  Acelera
+L 0x5DBA mar_ola_c  Vuelve a empezar
+L 0x5DBE mar_ola_pon  Suma y pone
+L 0x5DD1 cuenta_hasta_b  Cuenta de 0 a B-1
+L 0x5DD9 cuenta_pon  La guarda
+L 0x5DDD mar_vuelve  Vuelve al bucle
+L 0x5DE0 mueve_0  Enemigo 0: a saltos, 32 pasos a cada lado
+C 0x5DF6 congelado por el spray?
+C 0x5DFB un cuadro menos
+L 0x5DE9 mueve_0_uno  Uno
+L 0x5E05 mueve_0_ve  Solo si se ve
+L 0x5E0B mueve_0_otro  El siguiente
+L 0x5E12 enemigo_0  Un paso del enemigo 0
+L 0x5E26 enemigo_0_x  Un punto a su lado
+C 0x5E31 dieciseis pasos por salto
+C 0x5E3F las patas
+L 0x5E4A mueve_1  Enemigo 1: vuela por tramos
+L 0x5E53 mueve_1_uno  Uno
+L 0x5E6F mueve_1_ve  Solo si se ve
+L 0x5E75 mueve_1_otro  El siguiente
+L 0x5E7C enemigo_1  Un paso del enemigo 1
+C 0x5E84 cada 8 pasos cambia la Y
+L 0x5E8F enemigo_1_y  La Y
+L 0x5E92 enemigo_1_x  Cada 16 cambia la X
+L 0x5EA2 enemigo_1_xx  La X
+L 0x5EA5 enemigo_1_pon  De sus dos tablas
+L 0x5EC7 enemigo_1_mira  Hacia donde mira
+C 0x5ED6 solo bate las alas al subir
+L 0x5EDD enemigo_1_fin  Listo
+L 0x5EDE mueve_2  Enemigo 2: anda, 32 pasos a cada lado
+L 0x5EE7 mueve_2_uno  Uno
+L 0x5F03 mueve_2_ve  Solo si se ve
+L 0x5F09 mueve_2_otro  El siguiente
+L 0x5F10 enemigo_2  Un paso del enemigo 2
+L 0x5F24 enemigo_2_x  Un punto a su lado
+L 0x5F36 mueve_3  Enemigo 3: al azar, sin salir de un cuadro de 16 pasos
+L 0x5F3F mueve_3_uno  Uno
+L 0x5F5B mueve_3_ve  Solo si se ve
+L 0x5F61 mueve_3_otro  El siguiente
+L 0x5F68 enemigo_3  Un paso del enemigo 3
+C 0x5F72 una de cada ocho veces cambia de rumbo
+C 0x5F7E -2, 0 o 2
+L 0x5F90 enemigo_3_x  Cuenta los pasos en X
+L 0x5F9F enemigo_3_tope  No pasa de 16
+L 0x5FB2 enemigo_3_y  Lo mismo en Y
+L 0x5FC4 enemigo_3_ytope  No pasa de 16
+L 0x5FD7 enemigo_3_alas  Bate las alas si se mueve
+L 0x5FEA enemigo_3_fin  Listo
+L 0x5FEE mueve_4  Enemigo 4: aletea arriba y abajo mientras va y viene. Sigue en el banco 1

@@ -1,0 +1,142 @@
+B 0xA000 ===== BANCO 0x0B: mas sprites, las envolventes y la musica =====
+D 0xA000 0xA010 sprite_partido_colores  Los colores del ultimo sprite del banco 0x0A
+F 0xA000 16
+D 0xA010 0xAEE0 sprites_B  79 sprites mas, igual
+F 0xA010 32,16
+D 0xAEE0 0xB000 sprites_sin_uso  Seis sprites de hierba y plantas a los que no apunta ningun fotograma
+F 0xAEE0 32,16
+D 0xB000 0xB1C0 envolventes  Catorce envolventes de 64 pasos: medio byte por cuadro
+F 0xB000 32
+D 0xB1C0 0xB1D9 pista_1_A  transformacion (1), canal A
+F 0xB1C0 16
+D 0xB1D9 0xB1F0 pista_1_B  transformacion (1), canal B
+F 0xB1D9 16
+D 0xB1F0 0xB20A pista_1_C  transformacion (1), canal C
+F 0xB1F0 16
+D 0xB20A 0xB21B pista_2_A  game over (2), canal A
+F 0xB20A 16
+D 0xB21B 0xB22A pista_2_B  game over (2), canal B
+F 0xB21B 16
+D 0xB22A 0xB23B pista_2_C  game over (2), canal C
+F 0xB22A 16
+D 0xB23B 0xB248 pista_3_C  golpe con la espada (3), canal C
+F 0xB23B 16
+D 0xB248 0xB253 pista_3_D  golpe con la espada (3), canal D
+F 0xB248 16
+D 0xB253 0xB261 pista_4_C  barutan (4), canal C
+F 0xB253 16
+D 0xB261 0xB272 pista_5_C  le han dado (5), canal C
+F 0xB261 16
+D 0xB272 0xB27E pista_6_C  letra del texto (6), canal C
+F 0xB272 16
+D 0xB27E 0xB28F pista_7_C  coge algo (7), canal C
+F 0xB27E 16
+D 0xB28F 0xB2A4 pista_8_C  cinco corazones (8), canal C
+F 0xB28F 16
+D 0xB2A4 0xB2AF pista_9_C  cursor (9), canal C
+F 0xB2A4 16
+D 0xB2AF 0xB2BA pista_10_C  salto en el recorrido (10), canal C
+F 0xB2AF 16
+D 0xB2BA 0xB2C6 pista_11_C  matamoscas (11), canal C
+F 0xB2BA 16
+D 0xB2C6 0xB2CD pista_11_D  matamoscas (11), canal D
+F 0xB2C6 16
+D 0xB2CD 0xB2D6 pista_12_C  spray (12), canal C
+F 0xB2CD 16
+D 0xB2D6 0xB2DC pista_12_D  spray (12), canal D
+F 0xB2D6 16
+D 0xB2DC 0xB2F0 pista_13_A  sin uso (13), canal A
+F 0xB2DC 16
+D 0xB2F0 0xB2FD pista_13_B  sin uso (13), canal B
+F 0xB2F0 16
+D 0xB2FD 0xB30A pista_13_C  sin uso (13), canal C
+F 0xB2FD 16
+D 0xB30A 0xB31D pista_14_A  sin uso (14), canal A
+F 0xB30A 16
+D 0xB31D 0xB330 pista_14_B  sin uso (14), canal B
+F 0xB31D 16
+D 0xB330 0xB343 pista_14_C  sin uso (14), canal C
+F 0xB330 16
+D 0xB343 0xB352 pista_15_C  golpe (15), canal C
+F 0xB343 16
+D 0xB352 0xB359 pista_15_D  golpe (15), canal D
+F 0xB352 16
+D 0xB359 0xB367 pista_16_C  salto en la pelea (16), canal C
+F 0xB359 16
+D 0xB367 0xB370 pista_16_D  salto en la pelea (16), canal D
+F 0xB367 16
+D 0xB370 0xB37F pista_17_C  el robot dispara (17), canal C
+F 0xB370 16
+D 0xB37F 0xB386 pista_17_D  el robot dispara (17), canal D
+F 0xB37F 16
+D 0xB386 0xB396 pista_18_C  patada (18), canal C
+F 0xB386 16
+D 0xB396 0xB39E pista_18_D  patada (18), canal D
+F 0xB396 16
+D 0xB39E 0xB3B6 pista_19_C  cae la bola de fuego (19), canal C
+F 0xB39E 16
+D 0xB3B6 0xB3C4 pista_19_D  cae la bola de fuego (19), canal D
+F 0xB3B6 16
+D 0xB3C4 0xB3DC pista_20_C  le da el robot (20), canal C
+F 0xB3C4 16
+D 0xB3DC 0xB3E2 pista_20_D  le da el robot (20), canal D
+F 0xB3DC 16
+D 0xB3E2 0xB3F2 pista_21_C  enemigo tocado (21), canal C
+F 0xB3E2 16
+D 0xB3F2 0xB3F8 pista_21_D  enemigo tocado (21), canal D
+F 0xB3F2 16
+D 0xB3F8 0xB410 pista_22_C  golpe al robot (22), canal C
+F 0xB3F8 16
+D 0xB410 0xB417 pista_22_D  golpe al robot (22), canal D
+F 0xB410 16
+D 0xB417 0xB48B pista_23_A  portada (23), canal A
+F 0xB417 16
+D 0xB48B 0xB517 pista_23_B  portada (23), canal B
+F 0xB48B 16
+D 0xB517 0xB594 pista_23_C  portada (23), canal C
+F 0xB517 16
+D 0xB594 0xB65E pista_24_A  final (24), canal A
+F 0xB594 16
+D 0xB65E 0xB72C pista_24_B  final (24), canal B
+F 0xB65E 16
+D 0xB72C 0xB7F8 pista_24_C  final (24), canal C
+F 0xB72C 16
+D 0xB7F8 0xB827 pista_25_A  pelea (25), canal A
+F 0xB7F8 16
+D 0xB827 0xB857 pista_25_B  pelea (25), canal B
+F 0xB827 16
+D 0xB857 0xB8E3 pista_26_A  ultima pelea (26), canal A
+F 0xB857 16
+D 0xB8E3 0xB967 pista_26_B  ultima pelea (26), canal B
+F 0xB8E3 16
+D 0xB967 0xB9AD pista_27_A  fase 0 (27), canal A
+F 0xB967 16
+D 0xB9AD 0xBA03 pista_27_B  fase 0 (27), canal B
+F 0xB9AD 16
+D 0xBA03 0xBAAA pista_28_A  ciudad (28), canal A
+F 0xBA03 16
+D 0xBAAA 0xBB53 pista_28_B  ciudad (28), canal B
+F 0xBAAA 16
+D 0xBB53 0xBBBC pista_29_A  mar (29), canal A
+F 0xBB53 16
+D 0xBBBC 0xBC0D pista_29_B  mar (29), canal B
+F 0xBBBC 16
+D 0xBC0D 0xBC89 pista_30_A  aldea y selva (30), canal A
+F 0xBC0D 16
+D 0xBC89 0xBCC5 pista_30_B  aldea y selva (30), canal B
+F 0xBC89 16
+D 0xBCC5 0xBD55 pista_31_A  base (31), canal A
+F 0xBCC5 16
+D 0xBD55 0xBDF7 pista_31_B  base (31), canal B
+F 0xBD55 16
+D 0xBDF7 0xBE79 pista_32_A  menu (32), canal A
+F 0xBDF7 16
+D 0xBE79 0xBEF5 pista_32_B  menu (32), canal B
+F 0xBE79 16
+D 0xBEF5 0xBF67 pista_33_A  clave (33), canal A
+F 0xBEF5 16
+D 0xBF67 0xBF80 pista_33_B  clave (33), canal B
+F 0xBF67 16
+D 0xBF80 0xBFD8 pista_33_C  clave (33), canal C
+F 0xBF80 16
+D 0xBFD8 0xC000 relleno_B  Bytes FFh hasta el final

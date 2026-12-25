@@ -1,0 +1,249 @@
+B 0xA000 ===== BANCO 3: el de casa en 0xA000. El borrado de la pantalla, el GAME OVER y casi todas las tablas =====
+L 0xA000 deshace_b1  Sigue de b02:9FFF
+C 0xA004 un cuadrito
+C 0xA00F dos lineas mas abajo
+C 0xA012 vuelve a 9FF8, en el banco 2
+L 0xA016 deshace_c  Puntos de la tercera columna
+L 0xA01A deshace_c1  Cuatro lineas
+L 0xA027 deshace_c2  32 cuadritos
+L 0xA039 deshace_d  Puntos de la cuarta
+L 0xA03D deshace_d1  Cuatro lineas
+L 0xA04B deshace_d2  32 cuadritos
+L 0xA05D cuadrito  Pone negro un cuadrito de 2 x 2 en X = HL
+L 0xA069 cuadrito_orden  La orden: rellenar 2 x 2
+C 0xA084 C0h: relleno rapido
+L 0xA08A game_over  GAME OVER: el dibujo de la fase, la clave, START o CONTINUE
+C 0xA098 dos marcos
+C 0xA0AD la fase 2 no tiene dibujo
+C 0xA0F0 el letrero de la clave
+C 0xA100 11h: START
+C 0xA104 START arranca de cero: salta a INIT
+L 0xA0B3 game_over_2  El dibujo
+L 0xA116 marco  Un marco de D x E
+L 0xA123 marco_1  Raya
+L 0xA133 marco_2  Un lado y otro
+L 0xA141 marco_3  Raya
+L 0xA14F elige_dos  Elige entre dos renglones
+L 0xA152 elige_dos_1  Otra vez
+L 0xA16D elige_ya  Elegido
+L 0xA175 elige_abajo  Abajo
+L 0xA188 elige_arriba  Arriba
+L 0xA19B pon_danios  De los niveles y la fase, lo que quita cada cosa en la pelea
+C 0xA1A6 la patada
+C 0xA1B5 el golpe
+C 0xA1C8 con la espada, dos mas
+C 0xA1D9 la energia del robot
+C 0xA1E6 y lo que quita
+L 0xA1D6 pon_danios_2  Lo de esta fase
+D 0xA1FB 0xA200 relleno_3a  Cinco bytes FFh sin uso
+D 0xA200 0xA2B6 salas  De cada sala (1 a 91): columna de la tira y capa (6 o 7)
+F 0xA200 2
+D 0xA2B6 0xA2C2 puertas_de_fase  Lista de puertas de cada fase; la 0 y la 2, a un cero
+F 0xA2B6 w6
+D 0xA2C2 0xA2C3 puertas_ninguna  Lista vacia
+D 0xA2C3 0xA498 puertas_1  Fase 1. Cuantas (dice 54 y hay 52: las dos ultimas las lee de la lista siguiente) y, de cada una, sala, casilla (2), tecla, sala a la que lleva, X, Y y casilla de llegada (2)
+F 0xA2C3 1,9
+D 0xA498 0xA5CB puertas_3  Fase 3, igual: 34
+F 0xA498 1,9
+D 0xA5CB 0xA6A4 puertas_4  Fase 4: 24
+F 0xA5CB 1,9
+D 0xA6A4 0xA8F7 puertas_5  Fase 5: 66
+F 0xA6A4 1,9
+D 0xA8F7 0xAAAD gente  Las 73 personas: fase, sala, columna, fila, retrato (0 a 53) y conversacion
+F 0xA8F7 6
+D 0xAAAD 0xABB5 sonidos  Las 33 musicas y efectos: cuatro pistas de cada uno, en el banco 0x0B (0, ninguna)
+F 0xAAAD w4
+D 0xABB5 0xABC1 registros_de_sprites  R#5, R#6 y R#11 de cada pagina: valor y registro
+F 0xABB5 6
+D 0xABC1 0xABCA lados  De los nueve rumbos de la BIOS, a un bit por lado
+F 0xABC1 9
+D 0xABCA 0xABEA capas  De cada capa del mapa: bloques y mapa, en el banco 0x0C
+F 0xABCA w2
+D 0xABEA 0xAC02 casillas_de_capa  De cada capa: banco de sus 112 casillas propias y desde cual
+F 0xABEA 3
+D 0xAC02 0xAC20 letreros_del_marcador  LIFE, FRUITE, ITEM y TIME: columna, fila, letras y 0
+F 0xAC02 7,9,7,7
+D 0xAC20 0xAC32 enemigos  Lista de fotogramas de cada enemigo, en el banco 0x0D
+F 0xAC20 w9
+D 0xAC32 0xAEB2 paletas  Las 20 paletas: dieciseis colores de dos bytes (rojo y azul; verde)
+F 0xAC32 32
+D 0xAEB2 0xAEDE letreros_de_la_fase_0  Los dos letreros, de dos renglones de diez letras
+F 0xAEB2 11
+D 0xAEDE 0xAEED copia_del_bicho  La copia de 48 x 32 que cruza la fase 0
+F 0xAEDE 15
+D 0xAEED 0xAF05 principio_de_fase  De cada fase: capa, sala, X e Y
+F 0xAEED 4
+D 0xAF05 0xAF15 ella_en_la_tabla  Las 4 x 4 casillas de la capa 2 con ella
+F 0xAF05 4
+D 0xAF15 0xAF1B musica_de_fase  Musica de cada fase
+F 0xAF15 6
+D 0xAF1B 0xAF33 robot_del_fondo  De cada fase: banco, fila de la VRAM y el dibujo, en el banco 0x0D
+F 0xAF1B 4
+D 0xAF33 0xAF93 copias_de_ventana  Las seis copias de la ventana: quieta, a la derecha y a la izquierda, para cada pagina
+F 0xAF33 16
+D 0xAF93 0xAFB7 pasos_de_ventana  De las mismas: cuanto corre el mapa, que columna entra y donde se pinta
+F 0xAF93 w3
+D 0xAFB7 0xAFC7 topes_de_capa  Hasta donde corre el mapa de cada capa
+F 0xAFB7 w8
+D 0xAFC7 0xAFD7 finales_de_capa  Primera casilla de fuera de cada capa
+F 0xAFC7 w8
+D 0xAFD7 0xAFE7 solidas_de_capa  Lista de casillas solidas de cada capa
+F 0xAFD7 w8
+D 0xAFE7 0xAFF4 solidas_0  Casillas que no se atraviesan: cuantas y cuales
+F 0xAFE7 13
+D 0xAFF4 0xAFFD solidas_1  Casillas que no se atraviesan: cuantas y cuales
+F 0xAFF4 9
+D 0xAFFD 0xB006 solidas_2  Casillas que no se atraviesan: cuantas y cuales
+F 0xAFFD 9
+D 0xB006 0xB013 solidas_3  Casillas que no se atraviesan: cuantas y cuales
+F 0xB006 13
+D 0xB013 0xB020 solidas_4  Casillas que no se atraviesan: cuantas y cuales
+F 0xB013 13
+D 0xB020 0xB02C solidas_5  Casillas que no se atraviesan: cuantas y cuales
+F 0xB020 12
+D 0xB02C 0xB041 solidas_6  Casillas que no se atraviesan: cuantas y cuales
+F 0xB02C 21
+D 0xB041 0xB056 solidas_7  Casillas que no se atraviesan: cuantas y cuales
+F 0xB041 21
+D 0xB056 0xB066 botes_del_enemigo_0  Paso en Y de cada uno de sus 16 pasos, por dos; el bit 0, las patas
+F 0xB056 16
+D 0xB066 0xB06C armas  Fotogramas del matamoscas, el barutan y el spray
+F 0xB066 w3
+D 0xB06C 0xB06F sonido_de_armas  Efecto de cada arma
+F 0xB06C 3
+D 0xB06F 0xB075 vuelo_en_y  Enemigo 1: paso en Y de cada tramo
+F 0xB06F 6
+D 0xB075 0xB087 vuelo_en_x  Enemigo 1: paso en X de cada tramo
+F 0xB075 18
+D 0xB087 0xB08E salto  El salto del recorrido: 16, 16, 16, 16, 8 y 8 puntos, y 0
+F 0xB087 7
+D 0xB08E 0xB092 pasos  Los cuatro dibujos al andar
+F 0xB08E 4
+D 0xB092 0xB0B0 copias_del_texto  Sube el texto 16 lineas, en cada pagina
+F 0xB092 15
+D 0xB0B0 0xB0B8 broche_encendido  Las 4 x 2 casillas del centro del broche del marcador, encendido: salen con los cinco corazones
+F 0xB0B0 4
+D 0xB0B8 0xB0C8 llegadas  Columna del mapa en que acaba cada fase (0, 1, 2...)
+F 0xB0B8 w8
+D 0xB0C8 0xB0D1 columnas_de_dibujos  Columna de la VRAM de cada dibujo de la transformacion
+F 0xB0C8 9
+D 0xB0D1 0xB2B9 transformacion  Sus 61 copias: origen X e Y, destino X e Y, dos bytes cada uno
+F 0xB0D1 w4
+D 0xB2B9 0xB2C1 dibujos_de_fase  Los cuatro dibujos comprimidos del banco 0x0F
+F 0xB2B9 w4
+D 0xB2C1 0xB2CD prepara_robot  Rutina que situa el robot de cada fase
+F 0xB2C1 w6
+D 0xB2CD 0xB2DD colores_de_barra  Colores por linea de las dos barras
+F 0xB2CD 16
+D 0xB2DD 0xB2E3 energia_de_robot_vieja  60, 70, 80, 90, 100 y 110: energia de cada robot, que b03:A1E3 cambia enseguida por la de 0xBF8E
+F 0xB2DD 6
+D 0xB2E3 0xB2E9 musica_de_pelea  Musica de cada pelea
+F 0xB2E3 6
+D 0xB2E9 0xB2F5 trozos_de_robot  Lista de trozos de cada pelea
+F 0xB2E9 w6
+D 0xB2F5 0xB33E trozos_0  Cuantos y, de cada uno: dibujo (banco 0x0D), fila, columna, fila y columna de su espejo
+F 0xB2F5 1,6
+D 0xB33E 0xB38D trozos_1  Cuantos y, de cada uno: dibujo (banco 0x0D), fila, columna, fila y columna de su espejo
+F 0xB33E 1,6
+D 0xB38D 0xB3D6 trozos_2  Cuantos y, de cada uno: dibujo (banco 0x0D), fila, columna, fila y columna de su espejo
+F 0xB38D 1,6
+D 0xB3D6 0xB41F trozos_3  Cuantos y, de cada uno: dibujo (banco 0x0D), fila, columna, fila y columna de su espejo
+F 0xB3D6 1,6
+D 0xB41F 0xB43E trozos_4  Cuantos y, de cada uno: dibujo (banco 0x0D), fila, columna, fila y columna de su espejo
+F 0xB41F 1,6
+D 0xB43E 0xB44A suelos  El suelo de cada pelea
+F 0xB43E w6
+D 0xB44A 0xB4C2 suelo_0  Ocho lineas de quince bytes: se empieza en uno de los siete primeros
+F 0xB44A 15
+D 0xB4C2 0xB53A suelo_1  Ocho lineas de quince bytes: se empieza en uno de los siete primeros
+F 0xB4C2 15
+D 0xB53A 0xB5B2 suelo_2  Ocho lineas de quince bytes: se empieza en uno de los siete primeros
+F 0xB53A 15
+D 0xB5B2 0xB62A suelo_3  Ocho lineas de quince bytes: se empieza en uno de los siete primeros
+F 0xB5B2 15
+D 0xB62A 0xB6A2 suelo_4  Ocho lineas de quince bytes: se empieza en uno de los siete primeros
+F 0xB62A 15
+D 0xB6A2 0xB6AE velocidad_de_salto  Velocidad con que salta segun el nivel, de 0 a 5: 11,7 a 18,75 puntos por vuelta
+F 0xB6A2 w6
+D 0xB6AE 0xB6BA cajas_de_robot  Donde se le puede dar a cada robot
+F 0xB6AE w6
+D 0xB6BA 0xB7BA cajas_de_golpe  De cada fotograma de ella: izquierda, arriba, derecha y abajo de lo que pega (0: nada)
+F 0xB6BA 4
+D 0xB7BA 0xB7E2 caja_robot_0  De cada pose, donde se le puede dar (0: en ningun sitio)
+F 0xB7BA 4
+D 0xB7E2 0xB80A caja_robot_1  Igual
+F 0xB7E2 4
+D 0xB80A 0xB832 caja_robot_3  Igual
+F 0xB80A 4
+D 0xB832 0xB85A caja_robot_4  Igual
+F 0xB832 4
+D 0xB85A 0xB866 caja_robot_5  Igual
+F 0xB85A 4
+D 0xB866 0xB872 cabeza_de_robot  Rutina de cada robot
+F 0xB866 w6
+D 0xB872 0xB87E poses_de_robot  Poses de cada robot
+F 0xB872 w6
+D 0xB87E 0xB8D2 poses_0  Ancho, alto y, de cada pose, X e Y en la VRAM y la caja con que hace danio
+F 0xB87E 4,8
+D 0xB8D2 0xB926 poses_1  Ancho, alto y, de cada pose, X e Y en la VRAM y la caja con que hace danio
+F 0xB8D2 4,8
+D 0xB926 0xB97A poses_3  Ancho, alto y, de cada pose, X e Y en la VRAM y la caja con que hace danio
+F 0xB926 4,8
+D 0xB97A 0xB996 poses_5  Ancho, alto y, de cada pose, X e Y en la VRAM y la caja con que hace danio
+F 0xB97A 4,8
+D 0xB996 0xB9AB arco_del_robot  Paso en Y de cada vuelta de su salto
+F 0xB996 21
+D 0xB9AB 0xB9B9 viaje_de_la_pinza  Un 0 y los cuatro tramos de la pinza: vueltas, paso en X y en Y; 0, el final
+F 0xB9AB 1,3
+D 0xB9B9 0xBA1D letra_a_numero  De las letras 3Ah a 9Dh, a su numero en la clave (58h: no vale)
+F 0xB9B9 16
+D 0xBA1D 0xBA34 letreros_del_nombre  WORD, NAME y "ponga su nombre", acabados en FFh
+F 0xBA1D 5,5,13
+D 0xBA34 0xBB0C teclado_pintado  Los nueve renglones del teclado
+F 0xBA34 24
+D 0xBB0C 0xBB2C teclado_resto  Restos de otros dos renglones: nadie los lee
+F 0xBB0C 16
+D 0xBB2C 0xBB86 teclado_letras  Que letra es cada tecla; 14h acaba, 15h avanza y 11h vuelve
+F 0xBB2C 10
+D 0xBB86 0xBBB3 copias_del_teclado  Tres copias
+F 0xBB86 15
+D 0xBBB3 0xBBD8 letreros_de_la_clave  PASSWORD, "ponga la clave" y "la clave no es esa"
+F 0xBBB3 9,15,13
+D 0xBBD8 0xBC14 copias_de_la_clave  Cuatro copias
+F 0xBBD8 15
+D 0xBC14 0xBC20 mascara_de_la_clave  Doce bytes: se combinan (XOR) con la clave
+F 0xBC14 12
+D 0xBC20 0xBC60 numero_a_letra  De 0 a 63, su letra
+F 0xBC20 16
+D 0xBC60 0xBC9C copias_de_la_portada  Cuatro copias
+F 0xBC60 15
+D 0xBC9C 0xBD1C mar_de_la_portada  Las dos casillas de cada una de las 64 filas
+F 0xBC9C 16
+D 0xBD1C 0xBD68 bocadillos  El letrero de la clave y el de despedida, por renglones
+F 0xBD1C 9,9,9,9,10,10,10,10
+D 0xBD68 0xBDB3 adornos_de_la_clave  Casillas del marco, de las cenefas y del suelo
+F 0xBD68 11,11,8,8,4,11
+D 0xBDB3 0xBDD0 emblema  Banco, direccion, ancho, alto y sus 6 x 4 casillas
+F 0xBDB3 5,6
+D 0xBDD0 0xBDED emblema_vacio  Lo mismo, en blanco
+F 0xBDD0 5,6
+D 0xBDED 0xBE83 copias_del_final  Diez copias
+F 0xBDED 15
+D 0xBE83 0xBE93 piezas_del_estallido  Fotogramas de las ocho piezas: los de los enemigos 0 y 2 a 8
+F 0xBE83 w8
+D 0xBE93 0xBF57 creditos_texto  Los nombres: columna, fila y letras hasta FFh; 80h, otra pagina; dos FFh, el final
+D 0xBF57 0xBF71 letreros_de_game_over  GAME OVER, START y CONTINUE
+F 0xBF57 11,6,9
+D 0xBF71 0xBF7D push_button  PUSH BUTTON: nadie lo escribe
+F 0xBF71 12
+D 0xBF7D 0xBF84 letrero_clave  "La clave es"
+F 0xBF7D 7
+D 0xBF84 0xBF89 danio_de_patada  Lo que quita la patada segun el nivel, de 0 a 4
+F 0xBF84 5
+D 0xBF89 0xBF8E danio_de_golpe  Lo que quita el golpe segun el nivel; con la espada, dos mas
+F 0xBF89 5
+D 0xBF8E 0xBF94 energia_de_robot  Energia de cada robot: 10, 30, 0, 50, 80 y 112
+F 0xBF8E 6
+D 0xBF94 0xBF9A danio_de_robot  Lo que quita cada robot: 4, 5, 0, 6, 8 y 12
+F 0xBF94 6
+D 0xBF9A 0xC000 relleno_3  Bytes FFh hasta el final del banco

@@ -1,0 +1,99 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Star Virgin (MSX2) - commented disassembly</title>
+<style>
+:root{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;--linea:#23262e;
+  --rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}
+@media (prefers-color-scheme:light){:root{--tinta:#191a1e;--suave:#5a5d66;--fondo:#e9e7e1;
+  --panel:#f7f6f2;--linea:#d0cdc5;--rojo:#b23f34;--cyan:#1c6b7c;--verde:#2b7734;--oro:#8a7420}}
+:root[data-theme="dark"]{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;
+  --linea:#23262e;--rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}
+:root[data-theme="light"]{--tinta:#191a1e;--suave:#5a5d66;--fondo:#e9e7e1;--panel:#f7f6f2;
+  --linea:#d0cdc5;--rojo:#b23f34;--cyan:#1c6b7c;--verde:#2b7734;--oro:#8a7420}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);padding:0 1.25rem 6rem;
+  font:15px/1.7 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.w{max-width:1120px;margin:0 auto}
+.n{max-width:68ch}
+h1,h2,h3,h4{font-weight:400;text-wrap:balance}
+a{color:var(--cyan)}
+img{image-rendering:pixelated;max-width:100%;height:auto;display:block}
+header.top{display:flex;flex-direction:column;align-items:center;gap:1.5rem;
+  padding:4rem 0 2rem;text-align:center}
+header.top img{width:min(100%,642px)}
+.claim{max-width:60ch;color:var(--suave);font-size:1.05rem}
+.claim b{color:var(--tinta);font-weight:400}
+.ficha{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.5rem;width:100%;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);
+  border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:.85rem 0}
+.ficha b{color:var(--rojo);font-weight:400}
+nav{display:flex;flex-wrap:wrap;gap:1.25rem;justify-content:center;padding:1.25rem 0;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+nav a{color:var(--suave);text-decoration:none;border-bottom:1px solid transparent}
+nav a:hover,nav a:focus{color:var(--tinta);border-bottom-color:var(--rojo)}
+nav.docs{border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);
+  margin-bottom:1rem}
+section{margin-top:4.5rem;scroll-margin-top:1rem}
+section>h2{font-size:1rem;letter-spacing:.1em;text-transform:uppercase;
+  border-left:3px solid var(--rojo);padding-left:.9rem;margin:0 0 1.5rem}
+.cifras{display:grid;gap:1px;background:var(--linea);border:1px solid var(--linea);
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.cifra{background:var(--panel);padding:1.1rem}
+.cifra b{display:block;font-size:1.7rem;color:var(--oro);font-weight:400;
+  font-variant-numeric:tabular-nums;line-height:1.2}
+.cifra span{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--suave)}
+.hall{border-top:1px solid var(--linea);padding-top:1.75rem;margin-top:2.5rem}
+.hall:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.hall h3{margin:0 0 .75rem;font-size:1.15rem;color:var(--rojo)}
+.hall h4{color:var(--oro);margin:1.5rem 0 .5rem;font-size:.95rem}
+.hall p{margin:0 0 1rem}
+pre.asm{background:var(--panel);border-left:2px solid var(--verde);margin:1.25rem 0;
+  padding:1rem 1.1rem;overflow-x:auto;font-size:13px;line-height:1.6;color:var(--tinta)}
+.par{display:grid;gap:1.25rem;grid-template-columns:1fr}
+@media(min-width:820px){.par{grid-template-columns:1fr 1fr}}
+.par figure{margin:0}
+table{border-collapse:collapse;width:100%;margin:1.25rem 0;font-size:13px;display:block;
+  overflow-x:auto}
+th,td{text-align:left;padding:.5rem .75rem;border-bottom:1px solid var(--linea)}
+th{color:var(--suave);font-weight:400;font-size:11px;letter-spacing:.07em;text-transform:uppercase}
+td.num{font-variant-numeric:tabular-nums;color:var(--oro)}
+.nivel{margin-top:2rem}
+.nivel h3{margin:0 0 .9rem;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase}
+.nivel em{color:var(--cyan);font-style:normal}
+.sep{color:var(--suave);margin:0 .6rem}
+.rejilla{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.rejilla figure{margin:0;background:var(--panel);box-shadow:0 0 0 1px var(--linea)}
+.rejilla figcaption{display:flex;justify-content:space-between;padding:.45rem .65rem;
+  font-size:11px;color:var(--suave);border-top:1px solid var(--linea)}
+.dir{font-variant-numeric:tabular-nums;color:var(--verde)}
+footer{margin-top:5rem;padding-top:1.5rem;border-top:1px solid var(--linea);
+  color:var(--suave);font-size:12px}
+
+/* Aviso de trabajo en curso: tiene que verse antes que las cifras, porque un
+   100% mal leido hace mas dano que no ponerlo. */
+.aviso{background:#3a2a10;border-left:3px solid var(--oro);margin:1.5rem auto;
+  padding:1rem 1.2rem;max-width:900px;border-radius:4px}
+.aviso p{margin:0;color:var(--tinta);font-size:15px;line-height:1.65}
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.5rem;margin:1.5rem 0}
+.galeria figure{margin:0}
+.galeria img{width:100%;height:auto;image-rendering:pixelated;
+  border:1px solid var(--linea);border-radius:3px}
+.galeria figcaption{color:var(--suave);font-size:13px;margin-top:.5rem}
+td audio{min-width:270px}
+audio{display:block;width:100%;max-width:640px;margin:.75rem 0 1.5rem}
+</style>
+<header class="top">
+  <img src="data:image/png;base64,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" alt="Star Virgin">
+  <p class="claim">A heroine, four robots and a colonel who wants to rule the world. Here are <b>the whole maps</b>, with what each person gives, <b>where to hit each robot</b>, passwords to start at any stage and the game finished. And its bugs: <b>the fifth kick, which leaves you as you began</b>, and a heroine who <b>loses her legs</b>.</p>
+  <p class="ficha">&copy; <b>Ogawa Modeling 1988</b> - &copy; <b>Pony Canyon 1988</b> - <b>MSX2</b>, <b>128 KB</b> - Dump <b>2fc050db...</b></p>
+</header>
+<p class="ficha" style="border:1px solid var(--oro);padding:.8em 1em;margin:1.5em 0">
+<b>There are no screenshots from another emulator here.</b> Every picture comes from <b>the ROM's own data</b> or from <b>running it</b> on an emulator of ours.</p>
+<nav><a href="THE-GAME.html">The game</a><a href="THE-MAPS.html">The maps</a><a href="THE-FIGHTS.html">The fights</a><a href="THE-SOLUTION.html">The solution</a><a href="THE-PICTURES.html">The pictures</a><a href="THE-SOUND.html">The sound</a><a href="THE-TEXTS.html">The texts</a><span style="opacity:.35">|</span><a href="SECRETS-AND-BUGS.html">Secrets and bugs</a><span style="opacity:.35">|</span><a href="UNDER-THE-HOOD.html">Under the hood</a><a href="es/" style="margin-left:auto;color:var(--oro)">En castellano</a></nav>
+<section id="numbers">
+  <h2>The cartridge in numbers</h2>
+  <div class="cifras"><div class="cifra"><b>100%</b><span>of the binary explained</span></div><div class="cifra"><b>1,160</b><span>routines and labels</span></div><div class="cifra"><b>51.6%</b><span>of the listing commented</span></div><div class="cifra"><b>25,238</b><span>bytes of code</span></div><div class="cifra"><b>105,834</b><span>bytes of data</span></div><div class="cifra"><b>0</b><span>bytes unidentified</span></div></div>
+</section>
+<section id="pages"><h2>What is inside</h2><div class="hall"><h3>The game</h3><ul><li><a href="THE-GAME.html">The game</a>: the story, the controls and how you lose.</li><li><a href="THE-MAPS.html">The maps</a>: the five stages, whole, with every room.</li><li><a href="THE-FIGHTS.html">The fights</a>: the beast and the four robots.</li><li><a href="THE-SOLUTION.html">The solution</a>: stage by stage, and the passwords.</li><li><a href="THE-PICTURES.html">The pictures</a>: the enemies, the people and the screens.</li><li><a href="THE-SOUND.html">The sound</a>: thirteen tunes and twenty noises.</li><li><a href="THE-TEXTS.html">The texts</a>: translated from Japanese.</li></ul></div><div class="hall"><h3>Curiosities</h3><ul><li><a href="SECRETS-AND-BUGS.html">Secrets and bugs</a>: the fifth kick and the missing legs.</li></ul></div><div class="hall"><h3>Under the hood</h3><ul><li><a href="UNDER-THE-HOOD.html">Under the hood</a>: the figures and who made it.</li></ul></div></section>
+<footer><p>This is documentation and preservation work: the code and artwork still belong to their authors and to Pony Canyon, and the cartridge image is not distributed.</p></footer>

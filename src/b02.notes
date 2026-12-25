@@ -1,0 +1,2281 @@
+B 0x8000 ===== BANCO 2: siempre en 0x8000. Los cinco robots, la clave, los menus, la portada y el final =====
+D 0x9D77 0x9D7D copias_de_escena  Las tres copias (0xBE47, 0xBE56 y 0xBE65) entre las que elige b02:9D65
+F 0x9D77 w3
+L 0x8000 robot_1_quieto  Sigue de b01:7FFD: deja de golpear
+L 0x8007 robot_1_cuenta  Una vuelta menos de golpe
+C 0x8011 y al acabar, 20 vueltas sin golpear
+L 0x8019 robot_1_anda  Donde esta ella?
+L 0x8037 robot_1_dcha  Esta a la derecha
+C 0x803A a 96 puntos o mas, se acerca
+L 0x8055 robot_1_cerca  Cerca: en guardia, y ajusta la distancia
+L 0x807D robot_1_c1  Retrocede
+L 0x8080 robot_1_c2  Se mueve
+L 0x8086 robot_1_c3  Lo mismo, mirando al otro lado
+L 0x80A0 robot_1_c4  Retrocede
+L 0x80A3 robot_1_c5  Se mueve
+L 0x80A9 robot_1_puede  Puede volver a golpear?
+L 0x80B5 robot_1_pega  30 de cada 101 vueltas, golpea durante 10
+L 0x80C8 robot_1_pose  Que dibujo toca
+C 0x80DA golpeando: 4 o 5
+L 0x80E1 robot_1_p2  Golpe desde la guardia: 8 o 9
+L 0x80ED robot_1_p3  Andando: 0 a 3
+L 0x80FE robot_1_p4  En guardia: 6 o 7
+L 0x8108 robot_1_pasos  Cambia de paso cada siete vueltas, si se ha movido
+L 0x8128 robot_1_p5  El otro paso
+L 0x8134 robot_1_p6  Apunta donde estaba
+L 0x813B limita_1  HL entre 0 y 0x180
+L 0x8144 limita_1b  Se pasa?
+L 0x8152 limita_1c  No
+L 0x8154 lejos_dcha  Cuanto le saca ella por la derecha
+L 0x816B lejos_izda  Cuanto le saca por la izquierda
+L 0x8183 ancho_de_ella  El ancho de su caja
+L 0x818F robot_corre  Mueve al robot DE puntos, sin salirse
+L 0x819A robot_2_piensa  El tanque de la fase 1: se mantiene a distancia, dispara y lanza la pinza
+C 0x81A6 los fotogramas del disparo
+C 0x81AE la pinza ya esta fuera
+C 0x81B5 le acaban de dar: contesta con la pinza
+C 0x81BF girandose?
+L 0x81D8 robot_2_mira  De que lado esta ella
+L 0x8208 robot_2_dcha  Dos puntos a la derecha
+L 0x8214 robot_2_izda  Esta a la izquierda?
+L 0x8245 robot_2_i2  Dos puntos a la izquierda
+L 0x824F robot_2_apunta  Tres alturas de tiro: en el suelo, al saltar y mas arriba
+C 0x8258 en el suelo: recto
+C 0x825E a media altura
+L 0x826C robot_2_dispara  Si no hay otro disparo, dispara
+C 0x8278 uno cada vez
+C 0x827F 12 puntos por vuelta
+L 0x82A6 robot_2_d2  A la izquierda
+L 0x82B9 robot_2_azar  Ella esta detras: una de cada cien vueltas, la pinza
+L 0x82C2 robot_2_pinza  Lanza la pinza
+L 0x82E4 robot_2_b2  Desde donde sale
+L 0x82EF robot_2_vuela  El pinza va y vuelve
+L 0x82FA robot_2_v2  El dibujo, alternado
+C 0x8302 lo que le queda a este tramo
+L 0x8307 robot_2_v3  Otro tramo: sale, sube y vuelve
+L 0x8331 robot_2_v4  Hacia su lado
+L 0x833A robot_2_v5  Hacia donde mira la pinza
+L 0x8345 robot_2_v6  Lo pone
+L 0x834D robot_2_v7  Ha vuelto: la recoge
+L 0x8360 robot_4_piensa  Fase 3, el samurai: anda, salta y golpea
+C 0x8363 esta golpeando?
+L 0x8367 salton  Lo que hace si no golpea
+C 0x836A sin golpear todavia
+C 0x8374 esta en el aire?
+C 0x837E a menos de 24 puntos: salta o golpea
+C 0x838A a menos de 48
+L 0x838D salton_anda  Anda hacia ella, dos puntos
+L 0x839F salton_dcha  A la derecha
+L 0x83AC salton_corre  Se mueve
+L 0x83AF salton_golpea  A la distancia justa, golpea
+L 0x83C3 salton_pose  Que dibujo toca
+L 0x83D6 salton_p2  En el aire: 6 o 7
+L 0x83DA salton_p3  Mira hacia ella
+L 0x83EF salton_p4  A la derecha
+L 0x83F4 salton_p5  Los pasos
+L 0x8412 salton_p6  Que no se salga
+L 0x8415 salton_p7  Golpeando
+L 0x8424 salton_p8  Golpe en el aire: 8 o 9
+L 0x8428 salton_p9  Lo pone
+L 0x842D salton_cuenta  Una vuelta menos de golpe; luego, 20 sin golpear
+L 0x8438 salton_c2  Y lo demas
+L 0x843B salton_vuela  En el aire: 21 vueltas
+L 0x844A salton_v2  Sigue
+L 0x844D salton_v3  El arco del salto, de la tabla 0xB996
+L 0x8465 salton_salta  30 de cada 100 vueltas, salta hacia atras
+L 0x8484 salton_s2  Empieza el salto
+L 0x8491 salton_s3  Ella esta en el aire?
+L 0x8497 salton_s4  No: anda
+L 0x849A salton_s5  Si: salta hacia ella. El azar aqui falla: pide A y no HL
+C 0x849C deberia ser `ld hl,0064h`: HL trae la distancia
+L 0x84A6 salton_s6  Salta un punto a su lado
+L 0x84B8 salton_s7  Empieza el salto
+L 0x84BA salton_g1  Golpea siete vueltas, si puede
+L 0x84CB salton_g2  Sigue
+L 0x84CE ella_o_robot  Acarreo si ella esta a su derecha; HL, cuanto
+L 0x84E6 distancia  HL = la distancia entre los dos
+L 0x8501 limita_2  Que no se salga de la sala
+L 0x850B limita_2b  HL entre 0 y 0x1C0
+L 0x8514 limita_2c  Se pasa?
+L 0x8522 limita_2d  No
+L 0x8524 salton_mueve  Suma DE a la X
+L 0x852F robot_5_piensa  Fase 4, el samurai oscuro: como el anterior, y ademas dispara si ella salta
+C 0x8546 un disparo cada vez
+C 0x854B solo si ella esta en el aire
+C 0x8564 16 puntos por vuelta
+L 0x8579 robot_5_d2  Hacia su lado
+L 0x858A robot_6_piensa  Fase 5: el gigante, que suelta bolas de fuego desde lo alto
+C 0x859E las dos bolas usan los mismos fotogramas
+C 0x85A6 uno de cada cuatro turnos piensa
+C 0x85B6 donde esta ella
+C 0x85DC y donde esta el gigante
+C 0x85E6 se acaba de mover: descansa
+L 0x85F0 robot_6_busca  7 de cada 8 veces no se mueve
+L 0x861B robot_6_izda  Dos puntos a la izquierda
+L 0x8636 robot_6_rayo  Suelta una bola de fuego si no hay ninguna
+C 0x8654 si se ve, suena
+C 0x866C de -2 a +2 a los lados
+L 0x8677 robot_6_cae  La bola cae
+C 0x8691 el segundo va con el
+L 0x869B robot_6_suelo  Toca el suelo: se parte en dos, a izquierda y derecha
+C 0x86AB corren por el suelo
+C 0x86C6 24 vueltas
+L 0x86D7 robot_6_s2  Sus dibujos
+L 0x86EA pose_robot  De la pose, que trozo de la VRAM es y su caja
+C 0x86F6 cada robot, sus poses
+C 0x8704 ancho
+C 0x8710 alto
+C 0x871D ocho bytes por pose
+L 0x8758 recorta_robot  Que parte del robot se ve
+C 0x8762 X de lo que se ve de la sala
+L 0x8792 recorta_nada  Nada: ancho 0
+L 0x8799 recorta_izda  Se sale por la izquierda
+L 0x87BF recorta_dcha  Se sale por la derecha?
+L 0x87F8 recorta_nada_2  Nada
+L 0x87FF orden_robot  La copia del robot a la pagina de atras
+L 0x880B orden_robot_2  La monta
+C 0x8837 D0h: copia rapida, por bytes
+L 0x8840 manda_robot  La manda si mide algo
+L 0x8859 lee_clave  Deshace la clave de 16 letras y, si vale, pone nombre, fase y niveles
+C 0x8862 todavia no vale
+C 0x8870 cuatro grupos de cuatro letras: cuatro de tres bytes
+L 0x888E clave_numeros  De letras a numeros de 0 a 63
+L 0x8898 clave_numero  Uno
+L 0x88AB clave_numero_1  La tabla, desde la letra 3Ah
+C 0x88B1 desde 3Ah
+L 0x88A8 clave_resto  `ld a,88h / ret`: nadie llega
+L 0x88BE clave_bytes  Tres letras y una con los bits que faltan: tres bytes
+C 0x88C1 los seis altos
+L 0x88E9 clave_dos_bits  Los dos bajos de cada uno, en la cuarta letra
+L 0x8911 clave_descifra  Quita el cifrado con el byte 11
+L 0x891A clave_descifra_1  Uno
+L 0x8926 clave_tapa  Y la mascara fija de doce bytes
+L 0x8930 clave_tapa_1  Uno
+L 0x8941 clave_vale  Vale si la suma de los nueve primeros es la de los bytes 9 y 10
+C 0x8956 vale
+C 0x895F las cuatro letras del nombre
+C 0x8985 byte 6: fase y salto
+C 0x8995 byte 7: patada y golpe
+L 0x89A9 clave_no  No vale
+L 0x89AA clave_suma  Suma nueve bytes, en DE
+L 0x89B4 clave_suma_1  Uno
+L 0x89C3 pide_nombre  Empieza de cero: pide un nombre de cuatro letras
+C 0x89D1 cuatro rayas
+C 0x89ED el teclado, tres columnas a la derecha
+C 0x89FF tres copias para que aparezca de golpe
+L 0x8A49 teclado  Pinta el marco y las letras
+L 0x8A5E teclado_fila  Un renglon
+L 0x8A70 teclado_cabeza  La cabecera, con su letrero
+L 0x8A8D teclado_raya  Raya
+L 0x8A9D teclado_letras  Un renglon de letras
+L 0x8AA1 teclado_letra  Una
+L 0x8AB0 teclado_pie  El pie del marco
+L 0x8AB9 teclado_pie_1  Raya
+L 0x8AC8 cartel_nombre  El letrero que pide el nombre
+L 0x8AD4 cartel_n1  Raya
+L 0x8B10 cartel_n2  Raya
+L 0x8B1C espera_tecla  Espera a que se apriete algo, moviendo el azar
+L 0x8B1E espera_tecla_1  Otra vez
+L 0x8B2F hueco_nombre  El recuadro donde sale el nombre
+L 0x8B45 hueco_nombre_1  Una raya por letra
+L 0x8B61 hueco_cabeza  Su cabecera
+L 0x8B86 hueco_pie  Su pie
+L 0x8B8F hueco_pie_1  Raya
+L 0x8B9B escribe  Elegir letras: cursores, A escribe y B va a los lados
+C 0x8BA3 en que tecla esta
+C 0x8BA6 que letra es
+C 0x8BAB boton A
+C 0x8BB0 boton B
+C 0x8BB3 los cuatro lados
+C 0x8BBD 29h: la tecla de acabar
+L 0x8BC3 escribe_a  Boton A: escribe la letra
+C 0x8BCB 15h: un sitio a la derecha
+C 0x8BD0 11h: un sitio a la izquierda
+C 0x8BD5 14h: acabar
+C 0x8BDF cuatro como mucho
+L 0x8C01 escribe_a_fin  Listo
+L 0x8C08 escribe_sigue  Pasa al sitio siguiente
+L 0x8C15 escribe_dcha  Un sitio a la derecha, si ya hay letra
+L 0x8C3B escribe_dcha_f  Listo
+L 0x8C3D escribe_izda  Un sitio a la izquierda
+L 0x8C52 escribe_izda_f  Listo
+L 0x8C54 escribe_acaba  Lo que no se ha escrito, en blanco
+L 0x8C5A escribe_acaba_1  Una letra
+L 0x8C6D escribe_blanco  En blanco
+L 0x8C73 escribe_b  Boton B con derecha o izquierda: mueve el sitio
+L 0x8C80 escribe_b_d  A la derecha
+L 0x8CA9 escribe_b_i  A la izquierda
+L 0x8CBB escribe_b_f  Listo
+L 0x8CBD cursor  Mueve el cursor
+L 0x8CD5 cursor_dcha  Derecha
+L 0x8D00 cursor_d2  Del borde, a la primera columna
+L 0x8D0E cursor_d3  Salta el hueco del centro
+L 0x8D19 cursor_d4  Listo
+L 0x8D1B cursor_izda  Izquierda
+L 0x8D46 cursor_i2  Del borde, a la ultima
+L 0x8D54 cursor_i3  Salta el hueco del centro
+L 0x8D62 cursor_i4  A las teclas de ordenes
+L 0x8D70 cursor_i5  Listo
+L 0x8D72 cursor_abajo  Abajo
+L 0x8D9D cursor_ab2  Del borde, arriba
+L 0x8DAB cursor_ab3  A las teclas de ordenes
+L 0x8DBB cursor_ab4  Listo
+L 0x8DBD cursor_arriba  Arriba
+L 0x8DE8 cursor_ar2  Del borde, abajo
+L 0x8DF6 cursor_ar3  A las teclas de ordenes
+L 0x8E06 cursor_ar4  Listo
+L 0x8E08 que_tecla  De la posicion del cursor, el numero de tecla
+C 0x8E17 diez teclas por fila
+C 0x8E1D cinco por renglon
+L 0x8E25 que_letra  La letra de esa tecla
+L 0x8E40 pinta_nombre  Escribe el nombre
+L 0x8E51 pinta_nombre_1  Una letra
+L 0x8E6A borra_encima  Borra el sitio de las comillas
+L 0x8E75 cursor_pon  Pinta el cursor
+L 0x8E87 cursor_quita  Lo borra
+L 0x8E99 marca_pon  La marca debajo de la letra que toca
+L 0x8EAC marca_quita  La quita
+L 0x8EBF renglon_vacio  Un renglon del marco, borrado por dentro
+L 0x8EC9 renglon_vacio_1  Un hueco
+L 0x8EDB renglon  Un renglon del marco: los dos lados
+L 0x8EE5 renglon_1  Un hueco
+L 0x8EF2 rotulo  Escribe el texto de IX hasta FFh; A trae la primera letra
+L 0x8F01 pide_clave  PASSWORD: pide la clave de 16 letras
+C 0x8F0F dieciseis rayas
+L 0x8F17 pide_clave_1  Una
+C 0x8F3B la escena
+L 0x8F53 pide_clave_otra  Teclea la clave
+C 0x8F6C la comprueba
+C 0x8F74 no vale: el letrero, y otra vez
+L 0x8F8C clave_buena  Vale
+L 0x8F99 clave_de_nuevo  Desde la primera letra
+L 0x8FAF cartel_mal  El letrero de clave equivocada
+L 0x8FBB cartel_mal_1  Raya
+L 0x9001 cartel_mal_2  Raya
+L 0x900D cartel_clave  El letrero que pide la clave
+L 0x9019 cartel_clave_1  Raya
+L 0x9055 cartel_clave_2  Raya
+L 0x9061 hueco_clave  El recuadro de la clave: dos filas de dos grupos
+L 0x9084 hueco_clave_c  Su cabecera
+L 0x90AD hueco_clave_f  Una fila: 4 y 4
+L 0x90B8 hueco_clave_4  Un grupo
+L 0x90C8 hueco_clave_5  El otro
+L 0x90DD hueco_clave_p  Su pie
+L 0x90E6 hueco_clave_r  Raya
+L 0x90F2 escribe_clave  Elegir las letras de la clave
+L 0x911A clave_a  Boton A: escribe la letra
+C 0x9139 dieciseis como mucho
+L 0x9158 clave_a_fin  Listo
+L 0x915F clave_sigue  Pasa al sitio siguiente
+L 0x916C clave_dcha  Un sitio a la derecha
+L 0x9192 clave_dcha_f  Listo
+L 0x9194 clave_izda  Un sitio a la izquierda
+L 0x91A9 clave_izda_f  Listo
+L 0x91AB clave_b  Boton B con derecha o izquierda
+L 0x91B8 clave_b_d  A la derecha
+L 0x91E1 clave_b_i  A la izquierda
+L 0x91F3 clave_b_f  Listo
+L 0x91F5 clave_pinta  Pinta la letra que se acaba de poner
+L 0x9221 clave_escena  Repone la escena
+L 0x922A clave_marca  La marca debajo
+L 0x9238 clave_marca_q  La quita
+L 0x9246 clave_sitio  Columna y fila de la letra de la clave
+C 0x9251 las ocho ultimas, abajo
+C 0x9256 un hueco cada cuatro
+L 0x9259 clave_sitio_f  Tres filas mas abajo
+L 0x925F clave_sitio_c  El hueco
+L 0x9261 hace_clave  Monta la clave de la partida
+C 0x926D los datos y su suma
+C 0x9277 con que se cifra: al azar
+C 0x929B de numeros a letras
+L 0x92A1 hace_clave_1  Una
+L 0x92BF clave_letras  Tres bytes: cuatro numeros de 6 bits
+L 0x92C3 clave_letras_1  Los seis altos
+L 0x92E7 clave_sobra  Guarda los dos bajos
+L 0x92FA clave_firma  La suma de los nueve primeros, en los bytes 9 y 10
+L 0x930B clave_firma_1  Uno
+L 0x932B clave_datos  Nueve bytes: nombre, azar, fase y niveles
+C 0x934A byte 2: al azar
+C 0x9368 byte 5: al azar
+C 0x936F byte 6: fase y nivel de salto
+C 0x9386 byte 7: niveles de patada y golpe
+C 0x939E byte 8: al azar
+L 0x93A6 clave_cifra  Cifra los once primeros con el byte 11
+L 0x93AF clave_cifra_1  Uno
+L 0x93BB clave_tapa_2  Y los doce con la mascara fija
+L 0x93C5 clave_tapa_2_1  Uno
+L 0x93D6 portada  La portada: el mar, el nombre del juego y ella
+C 0x93E1 el mar, dos paginas
+C 0x9404 paleta 16
+C 0x941C ella
+C 0x9430 sube el nombre
+C 0x943A apretado algo: fuera
+C 0x9443 el mar, quieto detras
+C 0x9465 el brillo de las letras
+C 0x9470 la chispa de la espada
+C 0x9473 y espera
+L 0x9476 portada_fin  Apaga los colores
+L 0x9483 portada_espera  240 cuadros, o hasta que se apriete algo
+L 0x9485 portada_e1  Un cuadro
+L 0x9492 portada_e2  Listo
+L 0x9493 pinta_mar  El mar: 32 filas de dos casillas alternas
+L 0x9498 pinta_mar_f  Una fila
+L 0x949B pinta_mar_c  Dos casillas
+L 0x94B9 mar_casillas  Trae las dos casillas de la fila, del banco 9
+L 0x94FC pinta_portada_ella  Ella: 6 x 18 casillas
+L 0x9506 portada_ella_f  Una fila
+L 0x950A portada_ella_c  Una casilla
+L 0x951A portada_ella_1  La copia del banco 9
+L 0x9549 portada_sube  Alterna dos lineas de comienzo: el nombre entra a la vez que el mar se queda
+L 0x954B portada_sube_1  Un paso: 178 en total
+C 0x9551 en un cuadro, la que se mueve
+C 0x955A en el otro, la quieta
+L 0x956F portada_sube_2  La siguiente
+L 0x9577 portada_orden  La copia de ella, 48 x 144
+L 0x95B8 portada_chispa  La chispa que recorre la espada
+C 0x95DC en diez pasos
+L 0x95E1 portada_chispa_1  Un paso
+C 0x961A dos a la derecha y cinco arriba
+L 0x9627 portada_chispa_f  Fuera de la pantalla
+L 0x9664 portada_brillo  Descubre el nombre por lineas de puntos, de ocho en ocho
+L 0x96AF brillo_fila  32 veces por linea
+L 0x96B1 brillo_ocho  Ocho columnas, en desorden
+L 0x96B8 brillo_seis  Las otras seis
+L 0x96EA brillo_punto  Cuatro trozos de la pantalla a la vez
+L 0x971F ensenia_clave  Tras cada robot: la clave
+C 0x9734 el dibujo de la fase
+C 0x9743 el marco
+C 0x9757 monta la clave
+C 0x975A espera una tecla
+L 0x973D ensenia_clave_2  Los dibujos son cuatro: la fase 2 no tiene
+L 0x976A clave_suelo  Tres filas de adorno
+L 0x9780 clave_marco  El marco
+L 0x979C clave_marco_h  Once casillas a lo ancho
+L 0x979E clave_marco_h1  Una
+L 0x97A7 clave_marco_v  Ocho casillas a lo alto
+L 0x97A9 clave_marco_v1  Una
+L 0x97B2 clave_cenefa  Las dos cenefas
+L 0x97C9 clave_cenefa_1  Sus cuatro casillas
+L 0x97E7 clave_cenefa_2  Repetidas a lo ancho
+L 0x97E9 clave_cenefa_3  Una copia
+L 0x97FC clave_anda  Ella cruza la pantalla y va dejando las letras
+L 0x9819 clave_anda_1  Un paso de ocho puntos
+C 0x9824 en el paso 32... aparece el letrero
+C 0x9829 28 pasos
+L 0x9834 clave_letrero  El letrero de la clave
+L 0x988B clave_letrero_1  Veinte cuadros
+L 0x9894 clave_paso  El dibujo que toca y las letras
+L 0x98A8 clave_paso_a  Primero
+L 0x98AF clave_paso_b  Tercero
+L 0x98B3 clave_paso_c  Diez cuadros por paso
+L 0x98B5 clave_paso_e  Uno
+L 0x98C7 clave_suelta  Deja una letra
+L 0x98DB clave_suelta_1  Donde va
+L 0x98DC clave_suelta_2  Cual es
+L 0x98E0 clave_suelta_3  La pinta
+L 0x98F0 clave_adios  Se para, y sale el bocadillo con el nombre
+L 0x9923 clave_adios_1  Una letra del nombre
+L 0x9975 pinta_clave  La clave: dos filas de dos grupos
+L 0x9989 pinta_clave_4  Cuatro letras
+L 0x998B pinta_clave_1  Una
+L 0x9998 adorno  Una casilla de adorno, del banco 0x0E (0xB800)
+L 0x99C6 clave_huecos  La clave, con dos blancos cada cuatro letras
+L 0x99DC clave_huecos_1  Cinco blancos al final
+L 0x99E5 clave_grupo  Un grupo de cuatro
+L 0x99E7 clave_grupo_1  Una letra
+L 0x9A00 clave_orden  La copia de 80 x 80
+L 0x9A41 cenefa_orden  La copia de 16 x 16
+L 0x9A5E emblema_marcador  El nombre del juego, de 6 x 4 casillas, al empezar el recorrido
+L 0x9A64 emblema_pelea  El mismo, en la pelea
+L 0x9A68 emblema  El dibujo 0xBDB3
+L 0x9A72 emblema_borra  Lo borra
+L 0x9A7E dibujo_suelto  Pinta un dibujo suelto: [banco, direccion, ancho, alto] y sus casillas
+L 0x9A87 dibujo_fila  Una fila
+L 0x9A8B dibujo_casilla  Una casilla
+L 0x9A95 dibujo_por32  Por 32
+L 0x9AB7 menu  START o PASSWORD
+C 0x9AC9 el nombre del juego
+C 0x9ADE que renglon ha elegido
+C 0x9AE2 11h: START, pide el nombre
+C 0x9AE7 14h: PASSWORD, pide la clave
+L 0x9AF5 pinta_nombre_juego  El nombre del juego: 15 x 9 casillas
+L 0x9AFF nombre_juego_f  Una fila
+L 0x9B03 nombre_juego_c  Una casilla
+L 0x9B14 nombre_juego_1  La trae del banco 6; 0, hueco
+L 0x9B38 nombre_juego_2  La siguiente
+L 0x9B3C menu_letras  START y PASSWORD, letra a letra
+L 0x9B97 menu_elige  Arriba y abajo; el boton A elige
+L 0x9B9A menu_elige_1  Otra vez
+L 0x9BB5 menu_ya  Elegido
+L 0x9BBD menu_abajo  Abajo: PASSWORD
+L 0x9BD1 menu_arriba  Arriba
+L 0x9BE5 final  El final
+L 0x9C0A final_quieto  Aqui se queda para siempre
+L 0x9C0D final_prepara  El mar, los tres dibujos y la paleta
+C 0x9C28 dos segundos
+L 0x9C2B final_escena  Borra todo y pinta el dibujo de los nombres, 12 x 11 casillas
+L 0x9C4B final_casilla  Una casilla
+L 0x9C56 final_por32  Por 32
+L 0x9C96 final_tres  Los tres dibujos de ella y las seis copias que los reparten
+L 0x9CF4 final_dibujo  Un dibujo del banco 0x0D: [ancho, alto] y casillas del banco 9
+L 0x9D19 final_dibujo_1  Una casilla
+L 0x9D24 final_dibujo_3  Por 32
+L 0x9D65 escena_copia  Una de las tres copias de 0x9D77
+L 0x9D7D tiembla_mas  La pantalla tiembla cada vez mas: 128 cuadros
+L 0x9D82 tiembla_mas_1  Un cuadro
+L 0x9D93 tiembla_mas_2  Mueve la pantalla
+L 0x9D9F tiembla  Tiembla ocho lineas, 30 cuadros
+L 0x9DA4 tiembla_1  Un cuadro
+L 0x9DAD tiembla_2  Mueve la pantalla
+L 0x9DB8 estallido  Cien vueltas con las piezas saltando en todas direcciones
+C 0x9DC2 cien
+L 0x9DC5 estallido_1  Una vuelta
+C 0x9DC8 ocho piezas por turno
+C 0x9DDE sale del centro
+C 0x9DE6 cada una, un dibujo
+C 0x9E11 de -16 a +16
+C 0x9E33 40 fichas
+L 0x9E35 estallido_2  Una pieza
+L 0x9E7C sube_escena  La pantalla sube y va entrando un dibujo por abajo
+L 0x9E80 sube_escena_1  Una linea
+C 0x9E83 cada ocho
+L 0x9EB3 sube_escena_2  Mueve la pantalla
+L 0x9EC1 entran_nombres  La pantalla baja y entra el cielo de los creditos
+L 0x9EC5 entran_nombres_1  Una linea
+L 0x9EFC entran_nombres_2  Mueve la pantalla
+L 0x9F0A orden_a_cero  Los 15 bytes de la orden, a cero
+L 0x9F13 orden_a_cero_1  Uno
+L 0x9F1B creditos  Los nombres, uno tras otro
+C 0x9F1D el color 3, a negro
+L 0x9F26 creditos_linea  Columna y fila
+L 0x9F2B creditos_letra  Una letra
+L 0x9F37 creditos_fin  80h: pagina; FFh: se acabo
+C 0x9F46 210 cuadros a la vista
+C 0x9F4E 30 a oscuras
+C 0x9F53 borra
+L 0x9F5F aclara  Sube el color 3 de negro a blanco
+L 0x9F65 aclara_1  Un paso
+L 0x9F72 oscurece  Lo baja
+L 0x9F78 oscurece_1  Un paso
+L 0x9F87 espera_b  Espera B cuadros
+L 0x9F8B deshace  Deshace la pantalla: cada fila de ocho, en cuatro turnos
+C 0x9FA0 28 turnos
+L 0x9FA6 deshace_1  Un turno
+L 0x9FD3 deshace_a  Puntos de la primera columna
+L 0x9FD7 deshace_a1  Cuatro lineas
+L 0x9FE2 deshace_a2  32 cuadritos de 2 x 2
+L 0x9FF4 deshace_b  Puntos de la segunda. Sigue en el banco 3
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---
+C 0x8001 0xDC8B robot: cuenta 2
+C 0x8004 robot_1_pose: Que dibujo toca
+C 0x8007 0xDC8B robot: cuenta 2
+C 0x800b 0xDC8B robot: cuenta 2
+C 0x800e robot_1_pose: Que dibujo toca
+C 0x8013 0xDC8C robot: cuenta 3
+C 0x8016 robot_1_pose: Que dibujo toca
+C 0x8019 lejos_izda: Cuanto le saca por la izquierda
+C 0x801c robot_1_dcha: Esta a la derecha
+C 0x801e ancho_de_ella: El ancho de su caja
+C 0x8024 robot_1_cerca: Cerca
+C 0x8026 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x802b 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x8031 robot_corre: Mueve al robot DE puntos, sin salirse
+C 0x8034 robot_1_puede: Puede volver a golpear?
+C 0x8037 lejos_dcha: Cuanto le saca ella por la derecha
+C 0x8040 robot_1_cerca: Cerca
+C 0x8042 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x8049 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x804f robot_corre: Mueve al robot DE puntos, sin salirse
+C 0x8052 robot_1_puede: Puede volver a golpear?
+C 0x8055 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x805c 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x8061 robot_1_c3: Lo mismo, mirando al otro lado
+C 0x8063 lejos_dcha: Cuanto le saca ella por la derecha
+C 0x8066 robot_1_c4: Retrocede
+C 0x806e robot_1_c1: Retrocede
+C 0x8076 robot_1_puede: Puede volver a golpear?
+C 0x807b robot_1_c2: Se mueve
+C 0x8080 robot_corre: Mueve al robot DE puntos, sin salirse
+C 0x8083 robot_1_puede: Puede volver a golpear?
+C 0x8086 lejos_dcha: Cuanto le saca ella por la derecha
+C 0x8089 robot_1_c4: Retrocede
+C 0x8091 robot_1_c4: Retrocede
+C 0x8099 robot_1_puede: Puede volver a golpear?
+C 0x809e robot_1_c5: Se mueve
+C 0x80a3 robot_corre: Mueve al robot DE puntos, sin salirse
+C 0x80a6 robot_1_puede: Puede volver a golpear?
+C 0x80a9 0xDC8C robot: cuenta 3
+C 0x80ad robot_1_pega: 30 de cada 101 vueltas, golpea durante 10
+C 0x80b0 0xDC8C robot: cuenta 3
+C 0x80b3 robot_1_pose: Que dibujo toca
+C 0x80b5 de 0 a 0x0065, sin llegar
+C 0x80b8 azar: Un numero al azar en HL, de 0 a HL-1
+C 0x80c1 robot_1_pose: Que dibujo toca
+C 0x80c5 0xDC8B robot: cuenta 2
+C 0x80c8 0xDC8B robot: cuenta 2
+C 0x80cc robot_1_p3: Andando
+C 0x80ce 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x80d3 robot_1_p2: Golpe desde la guardia
+C 0x80d5 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x80dc 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x80df robot_1_pasos: Cambia de paso cada siete vueltas, si se ha movido
+C 0x80e1 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x80e8 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x80eb robot_1_pasos: Cambia de paso cada siete vueltas, si se ha movido
+C 0x80ed 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x80f2 robot_1_p4: En guardia
+C 0x80f4 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x80f9 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x80fc robot_1_pasos: Cambia de paso cada siete vueltas, si se ha movido
+C 0x80fe 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x8105 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x8108 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x810d robot_1_p6: Apunta donde estaba
+C 0x810f 0xDC7E X del robot
+C 0x8112 0xDC8F robot: X de antes
+C 0x8119 robot_1_p6: Apunta donde estaba
+C 0x811b 0xDC8E robot: cuenta 5 o arco del salto
+C 0x8120 robot_1_p5: El otro paso
+C 0x8123 0xDC8E robot: cuenta 5 o arco del salto
+C 0x8126 robot_1_p6: Apunta donde estaba
+C 0x8129 0xDC8E robot: cuenta 5 o arco del salto
+C 0x812c 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x8131 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x8134 0xDC7E X del robot
+C 0x8137 0xDC8F robot: X de antes
+C 0x813e limita_1b: Se pasa?
+C 0x814b limita_1c: No
+C 0x8154 0xDC7E X del robot
+C 0x815c 0xD065 ella en la pelea: X
+C 0x815f 0xD070 ella: caja, izquierda
+C 0x816b 0xDC7E X del robot
+C 0x8173 0xD065 ella en la pelea: X
+C 0x8176 0xD070 ella: caja, izquierda
+C 0x8183 0xD070 ella: caja, izquierda
+C 0x8187 0xD072 ella: caja, derecha
+C 0x818f 0xDC7E X del robot
+C 0x8193 limita_1: HL entre 0 y 0x180
+C 0x8196 0xDC7E X del robot
+C 0x819a 0xDC8B robot: cuenta 2
+C 0x819e 0xD064 las cosas: tapa izquierda, o ella en la pelea
+C 0x81a2 0xD07C lo que lanza el robot
+C 0x81aa +0x10 lista de fotogramas (alta)
+C 0x81b1 es cero?
+C 0x81b2 robot_2_vuela: El pinza va y vuelve
+C 0x81b8 es cero?
+C 0x81b9 robot_2_pinza: Lanza la pinza
+C 0x81bc 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x81c3 robot_2_mira: De que lado esta ella
+C 0x81c5 0xDC8A robot: cuenta 1
+C 0x81c9 0xDC8A robot: cuenta 1
+C 0x81cd 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x81d4 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x81d8 0xDC7E X del robot
+C 0x81df +0x01 X en la sala (baja)
+C 0x81e2 +0x02 X en la sala (alta)
+C 0x81ef robot_2_izda: Esta a la izquierda?
+C 0x81f1 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x81f6 robot_2_dcha: Dos puntos a la derecha
+C 0x81f8 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x81ff 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x8204 0xDC8A robot: cuenta 1
+C 0x820b 0xDC7E X del robot
+C 0x820f 0xDC7E X del robot
+C 0x8212 robot_2_apunta: Tres alturas de tiro
+C 0x8214 0xDC7E X del robot
+C 0x821b +0x01 X en la sala (baja)
+C 0x821e +0x02 X en la sala (alta)
+C 0x822b robot_2_azar: Ella esta detras
+C 0x822e 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x8233 robot_2_i2: Dos puntos a la izquierda
+C 0x8235 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x823c 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x8241 0xDC8A robot: cuenta 1
+C 0x8248 0xDC7E X del robot
+C 0x824c 0xDC7E X del robot
+C 0x824f +0x04 Y
+C 0x825a robot_2_dispara: Si no hay otro disparo, dispara
+C 0x8264 robot_2_dispara: Si no hay otro disparo, dispara
+C 0x826c 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x8272 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x8275 +0x00 estado: bit 7, existe
+C 0x827a efecto 17: el robot dispara
+C 0x827c efecto: Calla el efecto que haya y pone el A
+C 0x8283 +0x08 velocidad en Y (alta)
+C 0x8286 +0x04 Y
+C 0x8289 0xDC7E X del robot
+C 0x828c 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x8291 robot_2_d2: A la izquierda
+C 0x8297 +0x01 X en la sala (baja)
+C 0x829a +0x02 X en la sala (alta)
+C 0x829d +0x0A velocidad en X (alta)
+C 0x82a1 +0x11 que fotograma
+C 0x82aa +0x01 X en la sala (baja)
+C 0x82ad +0x02 X en la sala (alta)
+C 0x82b0 +0x0A velocidad en X (alta)
+C 0x82b4 +0x11 que fotograma
+C 0x82b9 de 0 a 0x0064, sin llegar
+C 0x82bc azar: Un numero al azar en HL, de 0 a HL-1
+C 0x82c2 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x82ca 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x82cd +0x00 estado: bit 7, existe
+C 0x82d1 +0x04 Y
+C 0x82d7 0xDC8C robot: cuenta 3
+C 0x82df robot_2_b2: Desde donde sale
+C 0x82e4 0xDC7E X del robot
+C 0x82e8 +0x01 X en la sala (baja)
+C 0x82eb +0x02 X en la sala (alta)
+C 0x82ef 0xDC8B robot: cuenta 2
+C 0x82f6 robot_2_v2: El dibujo, alternado
+C 0x82fa +0x11 que fotograma
+C 0x82fd 0xDC8D robot: salta, o cuenta 4
+C 0x8305 robot_2_v5: Hacia donde mira la pinza
+C 0x8307 tabla viaje_de_la_pinza
+C 0x830b 0xDC8C robot: cuenta 3
+C 0x8313 0xDC8C robot: cuenta 3
+C 0x8318 0xDC8C robot: cuenta 3
+C 0x831b +0x00 vueltas que dura
+C 0x831f robot_2_v7: Ha vuelto
+C 0x8321 0xDC8D robot: salta, o cuenta 4
+C 0x8324 +0x01 velocidad en X
+C 0x8327 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x832d robot_2_v4: Hacia su lado
+C 0x832f cambia de signo
+C 0x8331 +0x0A velocidad en X (alta)
+C 0x8334 +0x02 velocidad en Y
+C 0x8337 +0x08 velocidad en Y (alta)
+C 0x833a +0x0A velocidad en X (alta)
+C 0x8340 robot_2_v6: Lo pone
+C 0x8343 si no, el otro lado
+C 0x8345 +0x11 que fotograma
+C 0x8349 +0x11 que fotograma
+C 0x834e 0xDC8C robot: cuenta 3
+C 0x8351 0xDC8D robot: salta, o cuenta 4
+C 0x8354 +0x00 estado: bit 7, existe
+C 0x8357 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x835c 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x8360 0xDC8A robot: cuenta 1
+C 0x8364 salton_cuenta: Una vuelta menos de golpe
+C 0x8367 0xDC8B robot: cuenta 2
+C 0x836e 0xDC8B robot: cuenta 2
+C 0x8371 0xDC8D robot: salta, o cuenta 4
+C 0x8375 salton_vuela: En el aire
+C 0x8378 distancia: HL = la distancia entre los dos
+C 0x837b un cuerpo: 0x18 bytes
+C 0x8381 salton_salta: 30 de cada 100 vueltas, salta hacia atras
+C 0x8384 un cuerpo: 0x18 bytes
+C 0x838d ella_o_robot: Acarreo si ella esta a su derecha
+C 0x8390 salton_dcha: A la derecha
+C 0x8392 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x8397 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x839d salton_corre: Se mueve
+C 0x839f 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x83a6 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x83ac salton_mueve: Suma DE a la X
+C 0x83af distancia: HL = la distancia entre los dos
+C 0x83b8 salton_pose: Que dibujo toca
+C 0x83c0 salton_g1: Golpea siete vueltas, si puede
+C 0x83c3 0xDC8A robot: cuenta 1
+C 0x83c7 salton_p7: Golpeando
+C 0x83c9 0xDC8D robot: salta, o cuenta 4
+C 0x83cd 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x83d0 salton_p2: En el aire
+C 0x83d4 salton_p3: Mira hacia ella
+C 0x83da 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x83dd 0xDC8D robot: salta, o cuenta 4
+C 0x83e1 salton_p6: Que no se salga
+C 0x83e3 ella_o_robot: Acarreo si ella esta a su derecha
+C 0x83e6 salton_p4: A la derecha
+C 0x83e8 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x83ed salton_p5: Los pasos
+C 0x83ef 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x83f4 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x83f9 salton_p6: Que no se salga
+C 0x83fb 0xDC8C robot: cuenta 3
+C 0x83ff 0xDC8C robot: cuenta 3
+C 0x8404 salton_p6: Que no se salga
+C 0x8407 0xDC8C robot: cuenta 3
+C 0x840a 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x840f 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x8412 limita_2: Que no se salga de la sala
+C 0x8415 0xDC8D robot: salta, o cuenta 4
+C 0x8419 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x841c salton_p8: Golpe en el aire
+C 0x8422 salton_p9: Lo pone
+C 0x8428 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x842b salton_p6: Que no se salga
+C 0x842e 0xDC8A robot: cuenta 1
+C 0x8431 salton_c2: Y lo demas
+C 0x8435 0xDC8B robot: cuenta 2
+C 0x8438 salton: Lo que hace si no golpea
+C 0x843b 0xDC8D robot: salta, o cuenta 4
+C 0x843f 0xDC8D robot: salta, o cuenta 4
+C 0x8444 salton_v3: El arco del salto, de la tabla 0xB996
+C 0x8447 0xDC8D robot: salta, o cuenta 4
+C 0x844a salton_golpea: A la distancia justa, golpea
+C 0x844d 0xDC8E robot: cuenta 5 o arco del salto
+C 0x8452 0xDC8E robot: cuenta 5 o arco del salto
+C 0x8455 0xDC90 robot: paso del salto
+C 0x8459 salton_mueve: Suma DE a la X
+C 0x845c 0xDC80 Y del robot
+C 0x8460 0xDC80 Y del robot
+C 0x8463 salton_v2: Sigue
+C 0x8465 de 0 a 0x0064, sin llegar
+C 0x8468 azar: Un numero al azar en HL, de 0 a HL-1
+C 0x8470 salton_s6: Salta un punto a su lado
+C 0x8477 0xDC8E robot: cuenta 5 o arco del salto
+C 0x847a 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x847f salton_s2: Empieza el salto
+C 0x8484 0xDC90 robot: paso del salto
+C 0x8488 tabla arco_del_robot
+C 0x848b 0xDC8E robot: cuenta 5 o arco del salto
+C 0x848e salton_vuela: En el aire
+C 0x8491 0xDC75 esta en el aire
+C 0x8495 salton_s5: Si
+C 0x8497 salton_anda: Anda hacia ella, dos puntos
+C 0x84a4 salton_s4: No
+C 0x84ab 0xDC8E robot: cuenta 5 o arco del salto
+C 0x84ae 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x84b3 salton_s7: Empieza el salto
+C 0x84b8 salton_s2: Empieza el salto
+C 0x84ba 0xDC8A robot: cuenta 1
+C 0x84be salton_g2: Sigue
+C 0x84c0 0xDC8B robot: cuenta 2
+C 0x84c4 salton_g2: Sigue
+C 0x84c8 0xDC8A robot: cuenta 1
+C 0x84cb salton_pose: Que dibujo toca
+C 0x84ce 0xDC7E X del robot
+C 0x84d6 0xD065 ella en la pelea: X
+C 0x84d9 0xD070 ella: caja, izquierda
+C 0x84e6 ella_o_robot: Acarreo si ella esta a su derecha
+C 0x84ea 0xDC7E X del robot
+C 0x84f2 0xD065 ella en la pelea: X
+C 0x84f5 0xD070 ella: caja, izquierda
+C 0x8501 0xDC7E X del robot
+C 0x8504 limita_2b: HL entre 0 y 0x1C0
+C 0x8507 0xDC7E X del robot
+C 0x850e limita_2c: Se pasa?
+C 0x851b limita_2d: No
+C 0x8524 0xDC7E X del robot
+C 0x8528 0xDC7E X del robot
+C 0x852b limita_2: Que no se salga de la sala
+C 0x852f robot_4_piensa: Fase 3, el samurai
+C 0x8532 0xD07C lo que lanza el robot
+C 0x8536 +0x0F lista de fotogramas (baja)
+C 0x853a +0x10 lista de fotogramas (alta)
+C 0x853e +0x11 que fotograma
+C 0x8543 +0x11 que fotograma
+C 0x854e es cero?
+C 0x8550 +0x00 estado: bit 7, existe
+C 0x8554 +0x11 que fotograma
+C 0x8558 0xDC80 Y del robot
+C 0x855d +0x04 Y
+C 0x8560 +0x08 velocidad en Y (alta)
+C 0x856b 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x8570 robot_5_d2: Hacia su lado
+C 0x8579 0xDC7E X del robot
+C 0x857d +0x02 X en la sala (alta)
+C 0x8580 +0x01 X en la sala (baja)
+C 0x8583 +0x0A velocidad en X (alta)
+C 0x8586 +0x11 que fotograma
+C 0x858a 0xD064 las cosas: tapa izquierda, o ella en la pelea
+C 0x858e 0xD094 el segundo rayo
+C 0x8592 +0x0F lista de fotogramas (baja)
+C 0x8596 +0x10 lista de fotogramas (alta)
+C 0x859a 0xD07C lo que lanza el robot
+C 0x85a2 +0x10 lista de fotogramas (alta)
+C 0x85ad robot_6_rayo: Suelta una bola de fuego si no hay ninguna
+C 0x85b0 +0x11 que fotograma
+C 0x85b9 +0x01 X en la sala (baja)
+C 0x85bc +0x02 X en la sala (alta)
+C 0x85c3 0xC01C de paso: otra direccion
+C 0x85ca 0xC01A de paso: una direccion
+C 0x85ce 0xC018 de paso: en que casilla va, o X de origen
+C 0x85d1 0xDC7E X del robot
+C 0x85d5 0xC016 de paso: donde se pinta, o Y de origen
+C 0x85d8 un cuerpo: 0x18 bytes
+C 0x85e0 0xC012 de paso: Y en la pantalla
+C 0x85e3 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x85e7 robot_6_busca: 7 de cada 8 veces no se mueve
+C 0x85ea 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x85ed robot_6_rayo: Suelta una bola de fuego si no hay ninguna
+C 0x85f0 de 0 a 0x0100, sin llegar
+C 0x85f3 azar: Un numero al azar en HL, de 0 a HL-1
+C 0x85f9 robot_6_rayo: Suelta una bola de fuego si no hay ninguna
+C 0x85fc 0xC018 de paso: en que casilla va, o X de origen
+C 0x85ff 0xC012 de paso: Y en la pantalla
+C 0x8606 robot_6_izda: Dos puntos a la izquierda
+C 0x8609 0xDC7E X del robot
+C 0x8610 0xDC7E X del robot
+C 0x8615 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x8618 robot_6_rayo: Suelta una bola de fuego si no hay ninguna
+C 0x861b 0xC01C de paso: otra direccion
+C 0x861e 0xC016 de paso: donde se pinta, o Y de origen
+C 0x8625 robot_6_rayo: Suelta una bola de fuego si no hay ninguna
+C 0x8627 0xDC7E X del robot
+C 0x862e 0xDC7E X del robot
+C 0x8633 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x8636 +0x00 estado: bit 7, existe
+C 0x8639 +0x18 el segundo rayo: estado
+C 0x863c robot_6_cae: La bola cae
+C 0x863e +0x00 estado: bit 7, existe
+C 0x8642 +0x08 velocidad en Y (alta)
+C 0x8646 +0x04 Y
+C 0x864a 0xDC7E X del robot
+C 0x8651 +0x01 X en la sala (baja)
+C 0x8657 0xDC7B X de lo que se ve de la sala
+C 0x8660 efecto 19: cae la bola de fuego
+C 0x8662 efecto: Calla el efecto que haya y pone el A
+C 0x8665 de 0 a 0x0005, sin llegar
+C 0x8668 azar: Un numero al azar en HL, de 0 a HL-1
+C 0x866e +0x0A velocidad en X (alta)
+C 0x8673 0xDC91 cuadros del rayo en el suelo
+C 0x8677 +0x04 Y
+C 0x867c robot_6_suelo: Toca el suelo
+C 0x867e 0xD094 el segundo rayo
+C 0x8682 +0x01 X en la sala (baja)
+C 0x8685 +0x01 X en la sala (baja)
+C 0x8688 +0x02 X en la sala (alta)
+C 0x868b +0x02 X en la sala (alta)
+C 0x868e +0x05 fraccion de X
+C 0x8694 +0x06 X en la pantalla
+C 0x8697 +0x06 X en la pantalla
+C 0x869b 0xD094 el segundo rayo
+C 0x869f +0x00 estado: bit 7, existe
+C 0x86a5 +0x04 Y
+C 0x86a8 +0x04 Y
+C 0x86ac +0x08 velocidad en Y (alta)
+C 0x86af +0x08 velocidad en Y (alta)
+C 0x86b2 +0x0A velocidad en X (alta)
+C 0x86b6 +0x0A velocidad en X (alta)
+C 0x86ba 0xDC8A robot: cuenta 1
+C 0x86bf +0x11 que fotograma
+C 0x86c3 +0x11 que fotograma
+C 0x86cd robot_6_s2: Sus dibujos
+C 0x86d0 +0x00 estado: bit 7, existe
+C 0x86d3 +0x00 estado: bit 7, existe
+C 0x86db +0x11 que fotograma
+C 0x86df +0x11 que fotograma
+C 0x86e2 +0x11 que fotograma
+C 0x86e6 +0x11 que fotograma
+C 0x86ea 0xD8A7 fase (0 a 5)
+C 0x86ee el indice, en 16 bits
+C 0x86f1 tabla poses_de_robot
+C 0x86f4 la entrada que toca
+C 0x86f5 la palabra de la tabla
+C 0x86fb +0x00 origen X (bajo)
+C 0x86fe +0x01 origen X (alto)
+C 0x8701 0xC010 de paso: la frase, o el ancho que se ve
+C 0x8707 +0x02 origen Y (bajo)
+C 0x870a +0x03 origen Y (alto)
+C 0x870d 0xC00E de paso: la marca que se pone, o el alto
+C 0x8717 0xDC81 pose del robot (bit 0: mira a la derecha)
+C 0x871b el indice, en 16 bits
+C 0x8724 +0x00 origen X (bajo)
+C 0x8727 +0x01 origen X (alto)
+C 0x872a 0xC018 de paso: en que casilla va, o X de origen
+C 0x872d +0x02 origen Y (bajo)
+C 0x8730 +0x03 origen Y (alto)
+C 0x8733 0xC016 de paso: donde se pinta, o Y de origen
+C 0x8736 +0x04 caja: izquierda
+C 0x8739 0xDC86 robot, caja: izquierda
+C 0x873c +0x05 caja: arriba
+C 0x873f 0xDC87 robot, caja: arriba
+C 0x8742 +0x06 caja: derecha
+C 0x8745 0xDC88 robot, caja: derecha
+C 0x8748 +0x07 caja: abajo
+C 0x874b 0xDC89 robot, caja: abajo
+C 0x874e 0xDC80 Y del robot
+C 0x8752 el indice, en 16 bits
+C 0x8754 0xC012 de paso: Y en la pantalla
+C 0x8758 0xDC7E X del robot
+C 0x875f 0xC00A de paso: una direccion o una X
+C 0x8768 el indice, en 16 bits
+C 0x876a 0xC01C de paso: otra direccion
+C 0x876d 0xC00A de paso: una direccion o una X
+C 0x8770 0xDC82 ancho del robot
+C 0x8775 0xC01A de paso: una direccion
+C 0x8778 0xC00A de paso: una direccion o una X
+C 0x877b 0xC01C de paso: otra direccion
+C 0x8782 recorta_dcha: Se sale por la derecha?
+C 0x8784 0xC01A de paso: una direccion
+C 0x8787 0xC01C de paso: otra direccion
+C 0x878e recorta_nada: Nada
+C 0x8790 recorta_izda: Se sale por la izquierda
+C 0x8795 0xC010 de paso: la frase, o el ancho que se ve
+C 0x8799 0xC01C de paso: otra direccion
+C 0x879c 0xC00A de paso: una direccion o una X
+C 0x87a4 0xC018 de paso: en que casilla va, o X de origen
+C 0x87a8 0xC018 de paso: en que casilla va, o X de origen
+C 0x87ae 0xC014 de paso: de que pagina, o X en la pantalla
+C 0x87b1 0xC01A de paso: una direccion
+C 0x87b4 0xC01C de paso: otra direccion
+C 0x87bb 0xC010 de paso: la frase, o el ancho que se ve
+C 0x87bf 0xC00A de paso: una direccion o una X
+C 0x87c2 0xC01C de paso: otra direccion
+C 0x87c9 0xC014 de paso: de que pagina, o X en la pantalla
+C 0x87cc 0xC01C de paso: otra direccion
+C 0x87d3 0xC00C de paso: otra direccion
+C 0x87d6 0xC01A de paso: una direccion
+C 0x87de 0xC00A de paso: una direccion o una X
+C 0x87e1 0xC00C de paso: otra direccion
+C 0x87e8 recorta_nada_2: Nada
+C 0x87ea 0xC00C de paso: otra direccion
+C 0x87ed 0xC00A de paso: una direccion o una X
+C 0x87f4 0xC010 de paso: la frase, o el ancho que se ve
+C 0x87fb 0xC010 de paso: la frase, o el ancho que se ve
+C 0x87ff 0xD479 pagina que se ve
+C 0x8806 orden_robot_2: La monta
+C 0x880b 0xC012 de paso: Y en la pantalla
+C 0x880f 0xC012 de paso: Y en la pantalla
+C 0x8812 0xC018 de paso: en que casilla va, o X de origen
+C 0x8815 0xD464 la orden del VDP
+C 0x8818 0xC016 de paso: donde se pinta, o Y de origen
+C 0x881b 0xD466 la orden: origen Y
+C 0x881e 0xC014 de paso: de que pagina, o X en la pantalla
+C 0x8821 0xD468 la orden: destino X
+C 0x8824 0xC012 de paso: Y en la pantalla
+C 0x8827 0xD46A la orden: destino Y
+C 0x882a 0xC010 de paso: la frase, o el ancho que se ve
+C 0x882d 0xD46C la orden: ancho
+C 0x8830 0xC00E de paso: la marca que se pone, o el alto
+C 0x8833 0xD46E la orden: alto
+C 0x883c 0xD472 la orden
+C 0x8840 0xD464 la orden del VDP
+C 0x8844 +0x08 ancho (R#40)
+C 0x8847 +0x09 ancho (R#41)
+C 0x884b +0x0A alto (R#42)
+C 0x884e +0x0B alto (R#43)
+C 0x8852 orden en 0xD464
+C 0x8855 orden_vdp: Manda al VDP la orden de HL
+C 0x8859 se guarda todo
+C 0x8865 clave_numeros: De letras a numeros de 0 a 63
+C 0x8868 0xDCDE la clave, en trozos de 6 bits
+C 0x886c 0xDCF0 la clave, en bytes
+C 0x8873 clave_bytes: Tres letras y una con los bits que faltan
+C 0x8876 clave_bytes: Tres letras y una con los bits que faltan
+C 0x8879 clave_bytes: Tres letras y una con los bits que faltan
+C 0x887c clave_tapa: Y la mascara fija de doce bytes
+C 0x887f clave_descifra: Quita el cifrado con el byte 11
+C 0x8882 clave_vale: Vale si la suma de los nueve primeros es la de los bytes 9 y 10
+C 0x8889 se recupera todo
+C 0x888e 0xDC99 la clave: 16 letras
+C 0x8892 0xDCDE la clave, en trozos de 6 bits
+C 0x8898 +0x00 byte 0 de la clave
+C 0x889b clave_numero_1: La tabla, desde la letra 3Ah
+C 0x889e +0x00 el siguiente
+C 0x88a5 clave_numero: Uno
+C 0x88ad tabla letra_a_numero
+C 0x88b8 +0x00 byte 0 de la clave
+C 0x88be +0x00 byte 0 de la clave
+C 0x88c5 +0x00 el siguiente
+C 0x88c8 +0x01 byte 1 de la clave
+C 0x88d2 +0x02 byte 2 de la clave
+C 0x88dc clave_dos_bits: Los dos bajos de cada uno, en la cuarta letra
+C 0x88e9 +0x03 byte 3 de la clave
+C 0x88f2 +0x00 el siguiente
+C 0x88f5 +0x00 el siguiente
+C 0x88f8 +0x03 byte 3 de la clave
+C 0x8905 +0x03 byte 3 de la clave
+C 0x8911 0xDCF0 la clave, en bytes
+C 0x8915 +0x0B con que se cifra
+C 0x891a +0x00 byte 0 de la clave
+C 0x891e +0x00 byte 0 de la clave
+C 0x8923 clave_descifra_1: Uno
+C 0x8926 0xDCF0 la clave, en bytes
+C 0x892a tabla mascara_de_la_clave
+C 0x8930 +0x00 byte 0 de la clave
+C 0x8933 +0x00 el siguiente
+C 0x8937 +0x00 byte 0 de la clave
+C 0x893e clave_tapa_1: Uno
+C 0x8941 clave_suma: Suma nueve bytes, en DE
+C 0x8944 0xDCF0 la clave, en bytes
+C 0x8948 +0x09 suma (alta)
+C 0x894c clave_no: No vale
+C 0x894f +0x0A suma (baja)
+C 0x8953 clave_no: No vale
+C 0x8958 0xDCEF la clave vale
+C 0x895b 0xDCF0 la clave, en bytes
+C 0x8963 +0x00 byte 0 de la clave
+C 0x8966 +0x00 el siguiente
+C 0x896b +0x01 byte 1 de la clave
+C 0x896e +0x00 el siguiente
+C 0x8973 +0x03 byte 3 de la clave
+C 0x8976 +0x00 el siguiente
+C 0x897b +0x04 byte 4 de la clave
+C 0x897e +0x00 el siguiente
+C 0x8981 +0x06 byte 6 de la clave
+C 0x898a 0xD8A7 fase (0 a 5)
+C 0x898d +0x06 byte 6 de la clave
+C 0x8992 0xD8C4 nivel de salto
+C 0x899e 0xD8C3 nivel de patada
+C 0x89a1 +0x07 byte 7 de la clave
+C 0x89a6 0xD8C5 nivel de golpe
+C 0x89aa 0xDCF0 la clave, en bytes
+C 0x89b6 +0x00 byte 0 de la clave
+C 0x89bd clave_suma_1: Uno
+C 0x89c7 se guarda todo
+C 0x89cb prepara_pantalla: Apaga, borra la VRAM y deja a cero la orden, las cosas y la paleta
+C 0x89ce enciende: Enciende la pantalla
+C 0x89d3 0xDCA9 el nombre: 4 letras
+C 0x89e4 0xDCBC tecla que toca
+C 0x89e7 0xDCBD letra que se escribe
+C 0x89ea 0xDCBE que letra es
+C 0x89ef 0xDCB9 columna del teclado
+C 0x89f2 teclado: Pinta el marco y las letras
+C 0x89f5 hueco_nombre: El recuadro donde sale el nombre
+C 0x89f9 funde_a: Sube los colores desde el negro hasta la paleta A, en siete pasos
+C 0x89fc cartel_nombre: El letrero que pide el nombre
+C 0x8a02 orden_vdp: Manda al VDP la orden de HL
+C 0x8a05 espera_vdp: Espera a que el VDP acabe la orden
+C 0x8a08 orden en 0xBB95
+C 0x8a0b orden_vdp: Manda al VDP la orden de HL
+C 0x8a0e espera_vdp: Espera a que el VDP acabe la orden
+C 0x8a11 espera_tecla: Espera a que se apriete algo, moviendo el azar
+C 0x8a14 orden en 0xBBA4
+C 0x8a17 orden_vdp: Manda al VDP la orden de HL
+C 0x8a1a espera_vdp: Espera a que el VDP acabe la orden
+C 0x8a20 0xDCBA cursor
+C 0x8a23 0xDCB9 columna del teclado
+C 0x8a28 cursor_pon: Pinta el cursor
+C 0x8a2e 0xDCB9 columna del teclado
+C 0x8a33 marca_pon: La marca debajo de la letra que toca
+C 0x8a36 escribe: Elegir letras
+C 0x8a3a 0xD8A7 fase (0 a 5)
+C 0x8a3d apaga_colores: Baja los colores a negro, en siete pasos
+C 0x8a40 se recupera todo
+C 0x8a4d 0xDCB9 columna del teclado
+C 0x8a52 teclado_cabeza: La cabecera, con su letrero
+C 0x8a55 tabla teclado_pintado
+C 0x8a60 renglon: Un renglon del marco
+C 0x8a63 teclado_letras: Un renglon de letras
+C 0x8a66 teclado_fila: Un renglon
+C 0x8a6a renglon: Un renglon del marco
+C 0x8a6d teclado_pie: El pie del marco
+C 0x8a71 letra 0x2C
+C 0x8a73 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8a77 letra 0x2A
+C 0x8a79 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8a7d letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8a81 texto en 0xBA1D
+C 0x8a88 rotulo: Escribe el texto de IX hasta FFh
+C 0x8a8d letra 0x2A
+C 0x8a8f letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8a93 teclado_raya: Raya
+C 0x8a95 letra 0x2D
+C 0x8a97 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8aa1 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8aaa teclado_letra: Una
+C 0x8ab1 letra 0x2E
+C 0x8ab3 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8ab9 letra 0x2A
+C 0x8abb letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8abf teclado_pie_1: Raya
+C 0x8ac1 letra 0x2F
+C 0x8ac3 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8ac8 columna 0x00, fila 0x20
+C 0x8acb letra 0x2C
+C 0x8acd letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8ad0 letra 0x2A
+C 0x8ad5 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8ad8 cartel_n1: Raya
+C 0x8adb letra 0x2D
+C 0x8add letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8ae5 renglon: Un renglon del marco
+C 0x8ae8 letra 0x2B
+C 0x8aea letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8aef texto en 0xBA27
+C 0x8af6 rotulo: Escribe el texto de IX hasta FFh
+C 0x8afa letra 0x2B
+C 0x8afc letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8b04 renglon: Un renglon del marco
+C 0x8b07 letra 0x2E
+C 0x8b09 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8b0c letra 0x2A
+C 0x8b11 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8b14 cartel_n2: Raya
+C 0x8b19 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8b1e azar: Un numero al azar en HL, de 0 a HL-1
+C 0x8b21 lee_mando: Lee cursores, mando 1, espacio y GRAPH
+C 0x8b24 0xD475 recien apretado
+C 0x8b29 espera_tecla_1: Otra vez
+C 0x8b32 hueco_cabeza: Su cabecera
+C 0x8b37 renglon_vacio: Un renglon del marco, borrado por dentro
+C 0x8b3b letra 0x2B
+C 0x8b3d letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8b41 letra 0x69
+C 0x8b46 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8b49 hueco_nombre_1: Una raya por letra
+C 0x8b4c letra 0x6A
+C 0x8b4e letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8b52 letra 0x2B
+C 0x8b54 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8b5b renglon_vacio: Un renglon del marco, borrado por dentro
+C 0x8b5e hueco_pie: Su pie
+C 0x8b62 letra 0x2C
+C 0x8b64 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8b68 letra 0x2A
+C 0x8b6a letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8b6e texto en 0xBA22
+C 0x8b75 rotulo: Escribe el texto de IX hasta FFh
+C 0x8b78 letra 0x2A
+C 0x8b7a letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8b7e letra 0x2D
+C 0x8b80 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8b86 letra 0x2E
+C 0x8b88 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8b8b letra 0x2A
+C 0x8b90 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8b93 hueco_pie_1: Raya
+C 0x8b98 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8b9b un cuadro
+C 0x8b9c un cuadro
+C 0x8b9d que_tecla: De la posicion del cursor, el numero de tecla
+C 0x8ba0 que_letra: La letra de esa tecla
+C 0x8ba9 boton A
+C 0x8bb7 cursor: Mueve el cursor
+C 0x8bba 0xDCBE que letra es
+C 0x8bbf escribe: Elegir letras
+C 0x8bc8 0xDCBE que letra es
+C 0x8bcd escribe_dcha: Un sitio a la derecha, si ya hay letra
+C 0x8bd2 escribe_izda: Un sitio a la izquierda
+C 0x8bd7 escribe_acaba: Lo que no se ha escrito, en blanco
+C 0x8bdc escribe_a_fin: Listo
+C 0x8be4 escribe_a_fin: Listo
+C 0x8be7 0xDCA9 el nombre: 4 letras
+C 0x8bf0 0xDCBE que letra es
+C 0x8bf6 0xDCBD letra que se escribe
+C 0x8bfb escribe_sigue: Pasa al sitio siguiente
+C 0x8bfe pinta_nombre: Escribe el nombre
+C 0x8c08 marca_quita: La quita
+C 0x8c0b 0xDCBD letra que se escribe
+C 0x8c0f 0xDCBD letra que se escribe
+C 0x8c12 marca_pon: La marca debajo de la letra que toca
+C 0x8c15 0xDCBD letra que se escribe
+C 0x8c1a escribe_dcha_f: Listo
+C 0x8c1d 0xDCA9 el nombre: 4 letras
+C 0x8c2b escribe_dcha_f: Listo
+C 0x8c2e marca_quita: La quita
+C 0x8c31 0xDCBD letra que se escribe
+C 0x8c35 0xDCBD letra que se escribe
+C 0x8c38 marca_pon: La marca debajo de la letra que toca
+C 0x8c3d 0xDCBD letra que se escribe
+C 0x8c42 escribe_izda_f: Listo
+C 0x8c45 marca_quita: La quita
+C 0x8c48 0xDCBD letra que se escribe
+C 0x8c4c 0xDCBD letra que se escribe
+C 0x8c4f marca_pon: La marca debajo de la letra que toca
+C 0x8c54 0xDCA9 el nombre: 4 letras
+C 0x8c5f escribe_blanco: En blanco
+C 0x8c64 escribe_acaba_1: Una letra
+C 0x8c68 0xDCBE que letra es
+C 0x8c75 escribe_b_d: A la derecha
+C 0x8c7a escribe_b_i: A la izquierda
+C 0x8c7d escribe_b_f: Listo
+C 0x8c80 0xDCBD letra que se escribe
+C 0x8c85 escribe_b_f: Listo
+C 0x8c88 0xDCA9 el nombre: 4 letras
+C 0x8c96 escribe_b_f: Listo
+C 0x8c99 marca_quita: La quita
+C 0x8c9c 0xDCBD letra que se escribe
+C 0x8ca0 0xDCBD letra que se escribe
+C 0x8ca3 marca_pon: La marca debajo de la letra que toca
+C 0x8ca6 escribe_b_f: Listo
+C 0x8ca9 0xDCBD letra que se escribe
+C 0x8cae escribe_b_f: Listo
+C 0x8cb1 marca_quita: La quita
+C 0x8cb5 0xDCBD letra que se escribe
+C 0x8cb8 marca_pon: La marca debajo de la letra que toca
+C 0x8cbd 0xDCBA cursor
+C 0x8cc2 cursor_dcha: Derecha
+C 0x8cc7 cursor_izda: Izquierda
+C 0x8ccc cursor_abajo: Abajo
+C 0x8cd1 cursor_arriba: Arriba
+C 0x8cd5 0xDCBE que letra es
+C 0x8cda cursor_d2: Del borde, a la primera columna
+C 0x8cdf cursor_d2: Del borde, a la primera columna
+C 0x8ce4 cursor_d2: Del borde, a la primera columna
+C 0x8cea cursor_d2: Del borde, a la primera columna
+C 0x8cef cursor_d3: Salta el hueco del centro
+C 0x8cf2 cursor_quita: Lo borra
+C 0x8cf7 0xDCBA cursor
+C 0x8cfa cursor_pon: Pinta el cursor
+C 0x8cfd cursor_d4: Listo
+C 0x8d00 cursor_quita: Lo borra
+C 0x8d05 0xDCBA cursor
+C 0x8d08 cursor_pon: Pinta el cursor
+C 0x8d0b cursor_d4: Listo
+C 0x8d0e cursor_quita: Lo borra
+C 0x8d13 0xDCBA cursor
+C 0x8d16 cursor_pon: Pinta el cursor
+C 0x8d1b 0xDCBE que letra es
+C 0x8d20 cursor_i4: A las teclas de ordenes
+C 0x8d25 cursor_i4: A las teclas de ordenes
+C 0x8d2a cursor_i4: A las teclas de ordenes
+C 0x8d30 cursor_i2: Del borde, a la ultima
+C 0x8d35 cursor_i3: Salta el hueco del centro
+C 0x8d38 cursor_quita: Lo borra
+C 0x8d3d 0xDCBA cursor
+C 0x8d40 cursor_pon: Pinta el cursor
+C 0x8d43 cursor_i5: Listo
+C 0x8d46 cursor_quita: Lo borra
+C 0x8d4b 0xDCBA cursor
+C 0x8d4e cursor_pon: Pinta el cursor
+C 0x8d51 cursor_i5: Listo
+C 0x8d54 cursor_quita: Lo borra
+C 0x8d59 0xDCBA cursor
+C 0x8d5c cursor_pon: Pinta el cursor
+C 0x8d5f cursor_i5: Listo
+C 0x8d62 cursor_quita: Lo borra
+C 0x8d67 0xDCBA cursor
+C 0x8d6a cursor_pon: Pinta el cursor
+C 0x8d6d cursor_i5: Listo
+C 0x8d72 0xDCBE que letra es
+C 0x8d77 cursor_ab3: A las teclas de ordenes
+C 0x8d7c cursor_ab3: A las teclas de ordenes
+C 0x8d81 cursor_ab3: A las teclas de ordenes
+C 0x8d86 cursor_ab3: A las teclas de ordenes
+C 0x8d8c cursor_ab2: Del borde, arriba
+C 0x8d8f cursor_quita: Lo borra
+C 0x8d94 0xDCBA cursor
+C 0x8d97 cursor_pon: Pinta el cursor
+C 0x8d9a cursor_ab4: Listo
+C 0x8d9d cursor_quita: Lo borra
+C 0x8da2 0xDCBA cursor
+C 0x8da5 cursor_pon: Pinta el cursor
+C 0x8da8 cursor_ab4: Listo
+C 0x8dab cursor_quita: Lo borra
+C 0x8db2 0xDCBA cursor
+C 0x8db5 cursor_pon: Pinta el cursor
+C 0x8db8 cursor_ab4: Listo
+C 0x8dbd 0xDCBE que letra es
+C 0x8dc2 cursor_ar3: A las teclas de ordenes
+C 0x8dc7 cursor_ar3: A las teclas de ordenes
+C 0x8dcc cursor_ar3: A las teclas de ordenes
+C 0x8dd1 cursor_ar3: A las teclas de ordenes
+C 0x8dd7 cursor_ar2: Del borde, abajo
+C 0x8dda cursor_quita: Lo borra
+C 0x8ddf 0xDCBA cursor
+C 0x8de2 cursor_pon: Pinta el cursor
+C 0x8de5 cursor_ar4: Listo
+C 0x8de8 cursor_quita: Lo borra
+C 0x8ded 0xDCBA cursor
+C 0x8df0 cursor_pon: Pinta el cursor
+C 0x8df3 cursor_ar4: Listo
+C 0x8df6 cursor_quita: Lo borra
+C 0x8dfd 0xDCBA cursor
+C 0x8e00 cursor_pon: Pinta el cursor
+C 0x8e03 cursor_ar4: Listo
+C 0x8e0b 0xDCBA cursor
+C 0x8e1e 0xDCBC tecla que toca
+C 0x8e29 tabla teclado_letras
+C 0x8e2d 0xDCBC tecla que toca
+C 0x8e38 0xDCBE que letra es
+C 0x8e48 0xDCA9 el nombre: 4 letras
+C 0x8e51 borra_encima: Borra el sitio de las comillas
+C 0x8e54 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8e5d pinta_nombre_1: Una letra
+C 0x8e5f efecto 9: cursor
+C 0x8e61 efecto: Calla el efecto que haya y pone el A
+C 0x8e6c letra 0x6A
+C 0x8e6f letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8e77 0xDCBA cursor
+C 0x8e7a 0xDCB9 columna del teclado
+C 0x8e7f letra 0x01
+C 0x8e81 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8e89 0xDCBA cursor
+C 0x8e8c 0xDCB9 columna del teclado
+C 0x8e91 letra 0x6A
+C 0x8e93 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8e9e 0xDCBD letra que se escribe
+C 0x8ea4 letra 0x00
+C 0x8ea6 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8eb1 0xDCBD letra que se escribe
+C 0x8eb7 letra 0x6A
+C 0x8eb9 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8ec2 letra 0x2B
+C 0x8ec4 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8ec9 letra 0x6A
+C 0x8ecb letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8ecf renglon_vacio_1: Un hueco
+C 0x8ed1 letra 0x2B
+C 0x8ed3 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8ede letra 0x2B
+C 0x8ee0 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8ee6 renglon_1: Un hueco
+C 0x8ee8 letra 0x2B
+C 0x8eea letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8ef2 FFh: no hay, o se acaba
+C 0x8ef5 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8efe rotulo: Escribe el texto de IX hasta FFh
+C 0x8f05 se guarda todo
+C 0x8f09 prepara_pantalla: Apaga, borra la VRAM y deja a cero la orden, las cosas y la paleta
+C 0x8f0c enciende: Enciende la pantalla
+C 0x8f11 0xDC99 la clave: 16 letras
+C 0x8f1c pide_clave_1: Una
+C 0x8f1f 0xDCBC tecla que toca
+C 0x8f22 0xDCBD letra que se escribe
+C 0x8f25 0xDCBE que letra es
+C 0x8f28 0xDCB9 columna del teclado
+C 0x8f2b teclado: Pinta el marco y las letras
+C 0x8f2e hueco_clave: El recuadro de la clave
+C 0x8f31 cartel_mal: El letrero de clave equivocada
+C 0x8f34 cartel_clave: El letrero que pide la clave
+C 0x8f38 funde_a: Sube los colores desde el negro hasta la paleta A, en siete pasos
+C 0x8f3e orden_vdp: Manda al VDP la orden de HL
+C 0x8f41 espera_vdp: Espera a que el VDP acabe la orden
+C 0x8f44 orden en 0xBBE7
+C 0x8f47 orden_vdp: Manda al VDP la orden de HL
+C 0x8f4a espera_vdp: Espera a que el VDP acabe la orden
+C 0x8f4d espera_tecla: Espera a que se apriete algo, moviendo el azar
+C 0x8f50 clave_escena: Repone la escena
+C 0x8f53 columna 0x02, fila 0x03
+C 0x8f56 0xDCBA cursor
+C 0x8f59 letra 0x01
+C 0x8f5b letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8f5e columna 0x14, fila 0x12
+C 0x8f61 letra 0x00
+C 0x8f63 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8f66 clave_marca: La marca debajo
+C 0x8f69 escribe_clave: Elegir las letras de la clave
+C 0x8f6f 0xDCEF la clave vale
+C 0x8f77 orden en 0xBC05
+C 0x8f7a orden_vdp: Manda al VDP la orden de HL
+C 0x8f7d espera_vdp: Espera a que el VDP acabe la orden
+C 0x8f80 espera_tecla: Espera a que se apriete algo, moviendo el azar
+C 0x8f83 clave_escena: Repone la escena
+C 0x8f86 clave_de_nuevo: Desde la primera letra
+C 0x8f89 pide_clave_otra: Teclea la clave
+C 0x8f8d apaga_colores: Baja los colores a negro, en siete pasos
+C 0x8f90 se recupera todo
+C 0x8f99 columna 0x0D, fila 0x0F
+C 0x8f9c letra 0x6A
+C 0x8f9e letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8fa1 clave_marca_q: La quita
+C 0x8fa5 0xDCBC tecla que toca
+C 0x8fa8 0xDCBD letra que se escribe
+C 0x8fab 0xDCBE que letra es
+C 0x8faf columna 0x00, fila 0x20
+C 0x8fb2 letra 0x2C
+C 0x8fb4 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8fb7 letra 0x2A
+C 0x8fbc letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8fbf cartel_mal_1: Raya
+C 0x8fc2 letra 0x2D
+C 0x8fc4 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8fcc renglon_vacio: Un renglon del marco, borrado por dentro
+C 0x8fcf letra 0x2B
+C 0x8fd1 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8fd5 letra 0x6A
+C 0x8fd7 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8fdb texto en 0xBBBC
+C 0x8fe2 rotulo: Escribe el texto de IX hasta FFh
+C 0x8fe5 letra 0x6A
+C 0x8fe7 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8feb letra 0x2B
+C 0x8fed letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8ff5 renglon_vacio: Un renglon del marco, borrado por dentro
+C 0x8ff8 letra 0x2E
+C 0x8ffa letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x8ffd letra 0x2A
+C 0x9002 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x9005 cartel_mal_2: Raya
+C 0x900a letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x900d columna 0x00, fila 0x30
+C 0x9010 letra 0x2C
+C 0x9012 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x9015 letra 0x2A
+C 0x901a letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x901d cartel_clave_1: Raya
+C 0x9020 letra 0x2D
+C 0x9022 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x902a renglon_vacio: Un renglon del marco, borrado por dentro
+C 0x902d letra 0x2B
+C 0x902f letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x9034 texto en 0xBBCB
+C 0x903b rotulo: Escribe el texto de IX hasta FFh
+C 0x903f letra 0x2B
+C 0x9041 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x9049 renglon_vacio: Un renglon del marco, borrado por dentro
+C 0x904c letra 0x2E
+C 0x904e letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x9051 letra 0x2A
+C 0x9056 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x9059 cartel_clave_2: Raya
+C 0x905e letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x9064 hueco_clave_c: Su cabecera
+C 0x9069 renglon_vacio: Un renglon del marco, borrado por dentro
+C 0x906c hueco_clave_f: Una fila
+C 0x9071 renglon_vacio: Un renglon del marco, borrado por dentro
+C 0x9076 renglon_vacio: Un renglon del marco, borrado por dentro
+C 0x9079 hueco_clave_f: Una fila
+C 0x907e renglon_vacio: Un renglon del marco, borrado por dentro
+C 0x9081 hueco_clave_p: Su pie
+C 0x9085 letra 0x2C
+C 0x9087 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x908b letra 0x2A
+C 0x908d letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x9091 texto en 0xBBB3
+C 0x9098 rotulo: Escribe el texto de IX hasta FFh
+C 0x909b letra 0x2A
+C 0x909d letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x90a1 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x90a5 letra 0x2D
+C 0x90a7 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x90ae letra 0x2B
+C 0x90b0 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x90b4 letra 0x69
+C 0x90b9 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x90bc hueco_clave_4: Un grupo
+C 0x90bf letra 0x6A
+C 0x90c1 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x90c4 letra 0x69
+C 0x90c9 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x90cc hueco_clave_5: El otro
+C 0x90cf letra 0x6A
+C 0x90d1 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x90d5 letra 0x2B
+C 0x90d7 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x90dd letra 0x2E
+C 0x90df letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x90e2 letra 0x2A
+C 0x90e7 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x90ea hueco_clave_r: Raya
+C 0x90ef letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x90f2 un cuadro
+C 0x90f3 un cuadro
+C 0x90f4 que_tecla: De la posicion del cursor, el numero de tecla
+C 0x90f7 que_letra: La letra de esa tecla
+C 0x90fa lee_mando: Lee cursores, mando 1, espacio y GRAPH
+C 0x90fd 0xD476 apretado, con repeticion
+C 0x9100 boton A
+C 0x9102 clave_a: Boton A
+C 0x9107 clave_b: Boton B con derecha o izquierda
+C 0x910e cursor: Mueve el cursor
+C 0x9111 0xDCBE que letra es
+C 0x9116 escribe_clave: Elegir las letras de la clave
+C 0x911f 0xDCBE que letra es
+C 0x9124 clave_dcha: Un sitio a la derecha
+C 0x9129 clave_izda: Un sitio a la izquierda
+C 0x912e escribe_acaba: Lo que no se ha escrito, en blanco
+C 0x9133 clave_a_fin: Listo
+C 0x9136 0xDCBD letra que se escribe
+C 0x913b clave_a_fin: Listo
+C 0x913e 0xDC99 la clave: 16 letras
+C 0x9147 0xDCBE que letra es
+C 0x914d clave_pinta: Pinta la letra que se acaba de poner
+C 0x9150 0xDCBD letra que se escribe
+C 0x9155 clave_sigue: Pasa al sitio siguiente
+C 0x915f clave_marca_q: La quita
+C 0x9162 0xDCBD letra que se escribe
+C 0x9166 0xDCBD letra que se escribe
+C 0x9169 clave_marca: La marca debajo
+C 0x916c 0xDCBD letra que se escribe
+C 0x9171 clave_dcha_f: Listo
+C 0x9174 0xDC99 la clave: 16 letras
+C 0x9182 clave_dcha_f: Listo
+C 0x9185 clave_marca_q: La quita
+C 0x9188 0xDCBD letra que se escribe
+C 0x918c 0xDCBD letra que se escribe
+C 0x918f clave_marca: La marca debajo
+C 0x9194 0xDCBD letra que se escribe
+C 0x9199 clave_izda_f: Listo
+C 0x919c clave_marca_q: La quita
+C 0x919f 0xDCBD letra que se escribe
+C 0x91a3 0xDCBD letra que se escribe
+C 0x91a6 clave_marca: La marca debajo
+C 0x91ad clave_b_d: A la derecha
+C 0x91b2 clave_b_i: A la izquierda
+C 0x91b5 clave_b_f: Listo
+C 0x91b8 0xDCBD letra que se escribe
+C 0x91bd clave_b_f: Listo
+C 0x91c0 0xDC99 la clave: 16 letras
+C 0x91ce clave_b_f: Listo
+C 0x91d1 clave_marca_q: La quita
+C 0x91d4 0xDCBD letra que se escribe
+C 0x91d8 0xDCBD letra que se escribe
+C 0x91db clave_marca: La marca debajo
+C 0x91de clave_b_f: Listo
+C 0x91e1 0xDCBD letra que se escribe
+C 0x91e6 clave_b_f: Listo
+C 0x91e9 clave_marca_q: La quita
+C 0x91ed 0xDCBD letra que se escribe
+C 0x91f0 clave_marca: La marca debajo
+C 0x91fa 0xDC99 la clave: 16 letras
+C 0x91fe 0xDCBD letra que se escribe
+C 0x9206 clave_sitio: Columna y fila de la letra de la clave
+C 0x920a letra 0x6A
+C 0x920c letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x9213 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x9216 efecto 9: cursor
+C 0x9218 efecto: Calla el efecto que haya y pone el A
+C 0x9221 orden en 0xBBF6
+C 0x9224 orden_vdp: Manda al VDP la orden de HL
+C 0x9227 espera_vdp: Espera a que el VDP acabe la orden
+C 0x922c clave_sitio: Columna y fila de la letra de la clave
+C 0x9230 letra 0x00
+C 0x9232 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x923a clave_sitio: Columna y fila de la letra de la clave
+C 0x923e letra 0x6A
+C 0x9240 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x9249 0xDCBD letra que se escribe
+C 0x924e clave_sitio_f: Tres filas mas abajo
+C 0x9253 clave_sitio_c: El hueco
+C 0x9261 se guarda todo
+C 0x926a 0xDCCE bits que sobran
+C 0x9270 clave_firma: La suma de los nueve primeros, en los bytes 9 y 10
+C 0x9273 0xDCDE la clave, en trozos de 6 bits
+C 0x927a azar: Un numero al azar en HL, de 0 a HL-1
+C 0x927e +0x0B con que se cifra
+C 0x9281 clave_cifra: Cifra los once primeros con el byte 11
+C 0x9284 clave_tapa_2: Y los doce con la mascara fija
+C 0x9287 0xDCDE la clave, en trozos de 6 bits
+C 0x928b 0xDC99 la clave: 16 letras
+C 0x928f clave_letras: Tres bytes
+C 0x9292 clave_letras: Tres bytes
+C 0x9295 clave_letras: Tres bytes
+C 0x9298 clave_letras: Tres bytes
+C 0x92a1 tabla numero_a_letra
+C 0x92a7 +0x00 byte 0 de la clave
+C 0x92ac +0x00 el siguiente
+C 0x92af +0x00 byte 0 de la clave
+C 0x92b4 hace_clave_1: Una
+C 0x92ba se recupera todo
+C 0x92c3 +0x00 byte 0 de la clave
+C 0x92c6 clave_sobra: Guarda los dos bajos
+C 0x92cd +0x00 el siguiente
+C 0x92d4 clave_letras_1: Los seis altos
+C 0x92d6 0xDCCE bits que sobran
+C 0x92db +0x00 el siguiente
+C 0x92e1 0xDCCE bits que sobran
+C 0x92ec 0xDCCE bits que sobran
+C 0x92f4 0xDCCE bits que sobran
+C 0x9301 0xDCDE la clave, en trozos de 6 bits
+C 0x930d +0x00 byte 0 de la clave
+C 0x9314 clave_firma_1: Uno
+C 0x9319 0xDCDE la clave, en trozos de 6 bits
+C 0x931d +0x09 suma (alta)
+C 0x9320 +0x0A suma (baja)
+C 0x932b 0xDCDE la clave, en trozos de 6 bits
+C 0x932f 0xDCA9 el nombre: 4 letras
+C 0x9333 +0x00 el siguiente
+C 0x9336 +0x00 byte 0 de la clave
+C 0x933d +0x00 el siguiente
+C 0x9340 +0x00 byte 0 de la clave
+C 0x9347 de 0 a 0x0100, sin llegar
+C 0x934e +0x00 byte 0 de la clave
+C 0x9353 +0x00 el siguiente
+C 0x9356 +0x00 byte 0 de la clave
+C 0x935d +0x00 el siguiente
+C 0x9360 +0x00 byte 0 de la clave
+C 0x9365 de 0 a 0x0100, sin llegar
+C 0x936c +0x00 byte 0 de la clave
+C 0x9371 0xD8A7 fase (0 a 5)
+C 0x937b 0xD8C4 nivel de salto
+C 0x9381 +0x00 byte 0 de la clave
+C 0x9390 0xD8C5 nivel de golpe
+C 0x9396 +0x00 byte 0 de la clave
+C 0x939b de 0 a 0x0100, sin llegar
+C 0x93a2 +0x00 byte 0 de la clave
+C 0x93a6 0xDCDE la clave, en trozos de 6 bits
+C 0x93aa +0x0B con que se cifra
+C 0x93af +0x00 byte 0 de la clave
+C 0x93b3 +0x00 byte 0 de la clave
+C 0x93b8 clave_cifra_1: Uno
+C 0x93bb 0xDCDE la clave, en trozos de 6 bits
+C 0x93bf tabla mascara_de_la_clave
+C 0x93c5 +0x00 byte 0 de la clave
+C 0x93c8 +0x00 el siguiente
+C 0x93cc +0x00 byte 0 de la clave
+C 0x93d3 clave_tapa_2_1: Uno
+C 0x93da se guarda todo
+C 0x93de prepara_pantalla: Apaga, borra la VRAM y deja a cero la orden, las cosas y la paleta
+C 0x93e7 tabla mar_de_la_portada
+C 0x93eb pinta_mar: El mar
+C 0x93f5 pinta_mar: El mar
+C 0x93f9 0xC007 de paso: columna, turno del texto o tecla
+C 0x93fc ve_pagina: Ensenia la pagina A
+C 0x93ff linea 16
+C 0x9401 pon_scroll: La pantalla empieza en la linea A
+C 0x9406 funde_a: Sube los colores desde el negro hasta la paleta A, en siete pasos
+C 0x940c tabla mar_de_la_portada
+C 0x9410 pinta_mar: El mar
+C 0x9417 pinta_nombre_juego: El nombre del juego
+C 0x941e pinta_portada_ella: Ella
+C 0x9421 tabla copias_de_la_portada
+C 0x9424 espera_vdp: Espera a que el VDP acabe la orden
+C 0x9427 orden_vdp: Manda al VDP la orden de HL
+C 0x942d espera_vdp: Espera a que el VDP acabe la orden
+C 0x9433 portada_sube: Alterna dos lineas de comienzo
+C 0x9436 0xC007 de paso: columna, turno del texto o tecla
+C 0x9439 es cero?
+C 0x943d pagina 2
+C 0x943f ve_pagina: Ensenia la pagina A
+C 0x9442 un cuadro
+C 0x9446 orden_vdp: Manda al VDP la orden de HL
+C 0x9449 espera_vdp: Espera a que el VDP acabe la orden
+C 0x944c orden en 0xBC8D
+C 0x944f orden_vdp: Manda al VDP la orden de HL
+C 0x9452 espera_vdp: Espera a que el VDP acabe la orden
+C 0x9455 portada_orden: La copia de ella, 48 x 144
+C 0x9458 orden en 0xDD00
+C 0x945b orden_vdp: Manda al VDP la orden de HL
+C 0x945e espera_vdp: Espera a que el VDP acabe la orden
+C 0x9462 ve_pagina: Ensenia la pagina A
+C 0x9466 portada_brillo: Descubre el nombre por lineas de puntos, de ocho en ocho
+C 0x9469 0xC007 de paso: columna, turno del texto o tecla
+C 0x946c es cero?
+C 0x946d portada_fin: Apaga los colores
+C 0x9477 apaga_colores: Baja los colores a negro, en siete pasos
+C 0x947a se recupera todo
+C 0x9485 un cuadro
+C 0x9486 lee_mando: Lee cursores, mando 1, espacio y GRAPH
+C 0x9489 0xD474 el mando: derecha, izquierda, abajo, arriba, B, A (bits 0 a 5)
+C 0x948c es cero?
+C 0x948d portada_e2: Listo
+C 0x9490 portada_e1: Un cuadro
+C 0x9493 mar_casillas: Trae las dos casillas de la fila, del banco 9
+C 0x949b 0xDD11 casilla de paso, o la clave
+C 0x949e pinta_casilla: Los 32 bytes de HL, en la columna D, fila E
+C 0x94a2 0xDD39 la otra casilla, o la clave con blancos
+C 0x94a5 pinta_casilla: Los 32 bytes de HL, en la columna D, fila E
+C 0x94a9 pinta_mar_c: Dos casillas
+C 0x94af mar_casillas: Trae las dos casillas de la fila, del banco 9
+C 0x94b6 pinta_mar_f: Una fila
+C 0x94c1 por 32
+C 0x94ca banco 0x09
+C 0x94cc pon_banco: Banco A en 0xA000, apuntado
+C 0x94cf 0xDD11 casilla de paso, o la clave
+C 0x94d7 banco_casa: Banco 3 en 0xA000, apuntado
+C 0x94e0 por 32
+C 0x94e9 banco 0x09
+C 0x94eb pon_banco: Banco A en 0xA000, apuntado
+C 0x94ee 0xDD39 la otra casilla, o la clave con blancos
+C 0x94f6 banco_casa: Banco 3 en 0xA000, apuntado
+C 0x950a portada_ella_1: La copia del banco 9
+C 0x9510 portada_ella_c: Una casilla
+C 0x9515 portada_ella_f: Una fila
+C 0x9517 banco_casa: Banco 3 en 0xA000, apuntado
+C 0x951e banco 0x0D
+C 0x9520 pon_banco: Banco A en 0xA000, apuntado
+C 0x9528 por 32
+C 0x9531 banco 0x09
+C 0x9533 pon_banco: Banco A en 0xA000, apuntado
+C 0x9536 0xC01F la casilla montada (32 bytes)
+C 0x953f 0xC01F la casilla montada (32 bytes)
+C 0x9542 pinta_casilla: Los 32 bytes de HL, en la columna D, fila E
+C 0x954c 0xDC93 linea en que empieza la pantalla
+C 0x9554 un cuadro
+C 0x9557 0xDC93 linea en que empieza la pantalla
+C 0x955c 0xD473 pide cambiar de pagina
+C 0x955f un cuadro
+C 0x9560 lee_mando: Lee cursores, mando 1, espacio y GRAPH
+C 0x9563 0xD474 el mando: derecha, izquierda, abajo, arriba, B, A (bits 0 a 5)
+C 0x9566 es cero?
+C 0x9567 portada_sube_2: La siguiente
+C 0x956a 0xC007 de paso: columna, turno del texto o tecla
+C 0x9573 portada_sube_1: Un paso
+C 0x9577 0xDD00 orden del VDP de la escena
+C 0x957b +0x00 origen X (R#32)
+C 0x957f +0x01 origen X (R#33)
+C 0x9583 +0x02 origen Y (R#34)
+C 0x9587 +0x03 origen Y (R#35)
+C 0x958b +0x04 destino X (R#36)
+C 0x958f +0x05 destino X (R#37)
+C 0x9593 +0x06 destino Y (R#38)
+C 0x9597 +0x07 destino Y (R#39)
+C 0x959b +0x08 ancho (R#40)
+C 0x959f +0x09 ancho (R#41)
+C 0x95a3 +0x0A alto (R#42)
+C 0x95a7 +0x0B alto (R#43)
+C 0x95ab +0x0C color (R#44)
+C 0x95af +0x0D argumento (R#45)
+C 0x95b3 +0x0E orden (R#46)
+C 0x95b8 0xD064 las cosas: tapa izquierda, o ella en la pelea
+C 0x95bb 0xD065 ella en la pelea: X
+C 0x95c5 0xD064 las cosas: tapa izquierda, o ella en la pelea
+C 0x95cc +0x00 estado: bit 7 existe, bit 6 se ve, 0-5 cuadros parado
+C 0x95d0 +0x05 lista de fotogramas (baja)
+C 0x95d3 +0x06 lista de fotogramas (alta)
+C 0x95e1 +0x01 X en la pantalla
+C 0x95e4 +0x02 Y en la pantalla
+C 0x95ea +0x09 que fotograma
+C 0x95f1 se guarda todo
+C 0x95f5 banco 0x0D
+C 0x95f7 pon_banco: Banco A en 0xA000, apuntado
+C 0x95fa b01 situa_dibujo: El fotograma que le toca
+C 0x95fd banco_casa: Banco 3 en 0xA000, apuntado
+C 0x9600 b01 colores_sprites: Los dibujos de todos los sprites que se ven, a la tabla de patrones de
+C 0x9603 b01 atributos_sprites: Y, X y patron de cada sprite
+C 0x9606 b01 lineas_sprites: Los colores por linea de cada sprite
+C 0x9609 se recupera todo
+C 0x9613 0xD473 pide cambiar de pagina
+C 0x9616 un cuadro
+C 0x9617 sprites_si: Enciende los sprites
+C 0x9622 portada_chispa_1: Un paso
+C 0x9624 portada_chispa_f: Fuera de la pantalla
+C 0x9627 0xD064 las cosas: tapa izquierda, o ella en la pelea
+C 0x962e +0x00 estado: bit 7 existe, bit 6 se ve, 0-5 cuadros parado
+C 0x9632 +0x05 lista de fotogramas (baja)
+C 0x9635 +0x06 lista de fotogramas (alta)
+C 0x963a 0xDC93 linea en que empieza la pantalla
+C 0x963d +0x01 X en la pantalla
+C 0x9641 +0x02 Y en la pantalla
+C 0x9645 +0x09 que fotograma
+C 0x9649 banco 0x0D
+C 0x964b pon_banco: Banco A en 0xA000, apuntado
+C 0x964e b01 situa_dibujo: El fotograma que le toca
+C 0x9651 banco_casa: Banco 3 en 0xA000, apuntado
+C 0x9654 b01 colores_sprites: Los dibujos de todos los sprites que se ven, a la tabla de patrones de
+C 0x9657 b01 atributos_sprites: Y, X y patron de cada sprite
+C 0x965a b01 lineas_sprites: Los colores por linea de cada sprite
+C 0x965f 0xD473 pide cambiar de pagina
+C 0x9662 un cuadro
+C 0x9666 se guarda todo
+C 0x966a 0xDD59 orden del VDP, o las estrellas
+C 0x966d 0xDD59 orden del VDP, o las estrellas
+C 0x9671 +0x00 origen X (R#32)
+C 0x9675 +0x01 origen X (R#33)
+C 0x9679 +0x02 origen Y (R#34)
+C 0x967d +0x03 origen Y (R#35)
+C 0x9681 +0x04 destino X (R#36)
+C 0x9685 +0x05 destino X (R#37)
+C 0x9689 +0x06 destino Y (R#38)
+C 0x968d +0x07 destino Y (R#39)
+C 0x9691 +0x08 ancho (R#40)
+C 0x9695 +0x09 ancho (R#41)
+C 0x9699 +0x0A alto (R#42)
+C 0x969d +0x0B alto (R#43)
+C 0x96a1 +0x0C color (R#44)
+C 0x96a5 +0x0D argumento (R#45)
+C 0x96a9 +0x0E orden (R#46)
+C 0x96b3 brillo_punto: Cuatro trozos de la pantalla a la vez
+C 0x96b8 brillo_punto: Cuatro trozos de la pantalla a la vez
+C 0x96bd brillo_punto: Cuatro trozos de la pantalla a la vez
+C 0x96c2 brillo_punto: Cuatro trozos de la pantalla a la vez
+C 0x96c7 brillo_punto: Cuatro trozos de la pantalla a la vez
+C 0x96cc brillo_punto: Cuatro trozos de la pantalla a la vez
+C 0x96d0 brillo_punto: Cuatro trozos de la pantalla a la vez
+C 0x96d5 brillo_punto: Cuatro trozos de la pantalla a la vez
+C 0x96d9 brillo_ocho: Ocho columnas, en desorden
+C 0x96e0 brillo_fila: 32 veces por linea
+C 0x96e3 se recupera todo
+C 0x96ee +0x00 origen X (R#32)
+C 0x96f1 +0x04 destino X (R#36)
+C 0x96f4 orden_vdp: Manda al VDP la orden de HL
+C 0x96f9 +0x00 origen X (R#32)
+C 0x96fc +0x04 destino X (R#36)
+C 0x96ff orden_vdp: Manda al VDP la orden de HL
+C 0x9704 +0x00 origen X (R#32)
+C 0x9707 +0x04 destino X (R#36)
+C 0x970a orden_vdp: Manda al VDP la orden de HL
+C 0x970f +0x00 origen X (R#32)
+C 0x9712 +0x04 destino X (R#36)
+C 0x9715 orden_vdp: Manda al VDP la orden de HL
+C 0x9718 +0x02 origen Y (R#34)
+C 0x971b +0x06 destino Y (R#38)
+C 0x9723 se guarda todo
+C 0x9727 prepara_pantalla: Apaga, borra la VRAM y deja a cero la orden, las cosas y la paleta
+C 0x972a enciende: Enciende la pantalla
+C 0x972e 0xC008 de paso: hay espejo, Y o letras ya puestas
+C 0x9731 clave_marco: El marco
+C 0x9739 ensenia_clave_2: Los dibujos son cuatro
+C 0x973d columna 0x0C, fila 0x30
+C 0x9740 b01 descomprime: Descomprime el dibujo A en HL
+C 0x9746 clave_cenefa: Las dos cenefas
+C 0x9749 paleta 17
+C 0x974b funde_a: Sube los colores desde el negro hasta la paleta A, en siete pasos
+C 0x974e clave_suelo: Tres filas de adorno
+C 0x9751 hace_clave: Monta la clave de la partida
+C 0x9754 clave_huecos: La clave, con dos blancos cada cuatro letras
+C 0x975e apaga_colores: Baja los colores a negro, en siete pasos
+C 0x9761 se recupera todo
+C 0x9771 clave_marco_h: Once casillas a lo ancho
+C 0x9777 clave_marco_h: Once casillas a lo ancho
+C 0x977d clave_marco_h: Once casillas a lo ancho
+C 0x9780 tabla adornos_de_la_clave
+C 0x9787 clave_marco_h: Once casillas a lo ancho
+C 0x978d clave_marco_h: Once casillas a lo ancho
+C 0x9793 clave_marco_v: Ocho casillas a lo alto
+C 0x9799 clave_marco_v: Ocho casillas a lo alto
+C 0x979e adorno: Una casilla de adorno, del banco 0x0E
+C 0x97a4 clave_marco_h1: Una
+C 0x97a9 adorno: Una casilla de adorno, del banco 0x0E
+C 0x97af clave_marco_v1: Una
+C 0x97b2 clave_cenefa_1: Sus cuatro casillas
+C 0x97b5 0xDD59 orden del VDP, o las estrellas
+C 0x97b8 0xDD59 orden del VDP, o las estrellas
+C 0x97bc cenefa_orden: La copia de 16 x 16
+C 0x97bf clave_cenefa_2: Repetidas a lo ancho
+C 0x97c2 +0x06 destino Y (R#38)
+C 0x97c6 clave_cenefa_2: Repetidas a lo ancho
+C 0x97d0 adorno: Una casilla de adorno, del banco 0x0E
+C 0x97d6 adorno: Una casilla de adorno, del banco 0x0E
+C 0x97de adorno: Una casilla de adorno, del banco 0x0E
+C 0x97e4 adorno: Una casilla de adorno, del banco 0x0E
+C 0x97f0 +0x04 destino X (R#36)
+C 0x97f3 espera_vdp: Espera a que el VDP acabe la orden
+C 0x97f6 orden_vdp: Manda al VDP la orden de HL
+C 0x97f9 clave_cenefa_3: Una copia
+C 0x97fc 0xDD59 orden del VDP, o las estrellas
+C 0x9800 0xDD59 orden del VDP, o las estrellas
+C 0x9803 +0x02 origen Y (R#34)
+C 0x9807 +0x03 origen Y (R#35)
+C 0x980b +0x06 destino Y (R#38)
+C 0x980f +0x08 ancho (R#40)
+C 0x9813 +0x0A alto (R#42)
+C 0x981d +0x04 destino X (R#36)
+C 0x9821 clave_paso: El dibujo que toca y las letras
+C 0x9826 clave_letrero: El letrero de la clave
+C 0x982e clave_anda_1: Un paso de ocho puntos
+C 0x9831 clave_adios: Se para, y sale el bocadillo con el nombre
+C 0x9837 0xDD59 orden del VDP, o las estrellas
+C 0x983b 0xDD59 orden del VDP, o las estrellas
+C 0x983e +0x00 origen X (R#32)
+C 0x9842 espera_vdp: Espera a que el VDP acabe la orden
+C 0x9845 orden_vdp: Manda al VDP la orden de HL
+C 0x9848 columna 0x01, fila 0x0B
+C 0x984b texto en 0xBD1C
+C 0x9852 rotulo: Escribe el texto de IX hasta FFh
+C 0x9855 columna 0x01, fila 0x0C
+C 0x9858 texto en 0xBD37
+C 0x985f rotulo: Escribe el texto de IX hasta FFh
+C 0x9862 columna 0x01, fila 0x0D
+C 0x9865 texto en 0xBD25
+C 0x986c rotulo: Escribe el texto de IX hasta FFh
+C 0x986f columna 0x01, fila 0x0E
+C 0x9872 texto en 0xBD37
+C 0x9879 rotulo: Escribe el texto de IX hasta FFh
+C 0x987c columna 0x01, fila 0x0F
+C 0x987f texto en 0xBD2E
+C 0x9886 rotulo: Escribe el texto de IX hasta FFh
+C 0x988b un cuadro
+C 0x988d clave_letrero_1: Veinte cuadros
+C 0x9898 clave_paso_a: Primero
+C 0x989e clave_paso_b: Tercero
+C 0x98a1 +0x00 origen X (R#32)
+C 0x98a5 clave_paso_c: Diez cuadros por paso
+C 0x98a8 +0x00 origen X (R#32)
+C 0x98ac clave_paso_c: Diez cuadros por paso
+C 0x98af +0x00 origen X (R#32)
+C 0x98b5 un cuadro
+C 0x98b7 clave_paso_e: Uno
+C 0x98ba espera_vdp: Espera a que el VDP acabe la orden
+C 0x98bd orden_vdp: Manda al VDP la orden de HL
+C 0x98c3 clave_suelta: Deja una letra
+C 0x98cc 0xDD39 la otra casilla, o la clave con blancos
+C 0x98d3 0xC008 de paso: hay espejo, Y o letras ya puestas
+C 0x98d7 clave_suelta_3: La pinta
+C 0x98de clave_suelta_1: Donde va
+C 0x98e1 0xC008 de paso: hay espejo, Y o letras ya puestas
+C 0x98e7 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x98f0 +0x00 origen X (R#32)
+C 0x98f4 espera_vdp: Espera a que el VDP acabe la orden
+C 0x98f7 orden_vdp: Manda al VDP la orden de HL
+C 0x98fa columna 0x16, fila 0x09
+C 0x98fd texto en 0xBD40
+C 0x9904 rotulo: Escribe el texto de IX hasta FFh
+C 0x9907 columna 0x16, fila 0x0A
+C 0x990a texto en 0xBD5E
+C 0x9911 rotulo: Escribe el texto de IX hasta FFh
+C 0x9914 columna 0x16, fila 0x0B
+C 0x9917 letra 0x2B
+C 0x9919 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x991d 0xDCA9 el nombre: 4 letras
+C 0x9926 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x992c clave_adios_1: Una letra del nombre
+C 0x992f letra 0x44
+C 0x9931 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x9935 letra 0x66
+C 0x9937 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x993b letra 0x2B
+C 0x993d letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x9940 columna 0x16, fila 0x0C
+C 0x9943 texto en 0xBD5E
+C 0x994a rotulo: Escribe el texto de IX hasta FFh
+C 0x994d columna 0x16, fila 0x0D
+C 0x9950 texto en 0xBD4A
+C 0x9957 rotulo: Escribe el texto de IX hasta FFh
+C 0x995a columna 0x16, fila 0x0E
+C 0x995d texto en 0xBD5E
+C 0x9964 rotulo: Escribe el texto de IX hasta FFh
+C 0x9967 columna 0x16, fila 0x0F
+C 0x996a texto en 0xBD54
+C 0x9971 rotulo: Escribe el texto de IX hasta FFh
+C 0x9976 0xDC99 la clave: 16 letras
+C 0x997a pinta_clave_4: Cuatro letras
+C 0x997d pinta_clave_4: Cuatro letras
+C 0x9983 pinta_clave_4: Cuatro letras
+C 0x9986 pinta_clave_4: Cuatro letras
+C 0x998e letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x9994 pinta_clave_1: Una
+C 0x99a2 por 32
+C 0x99ab banco 0x0E
+C 0x99ad pon_banco: Banco A en 0xA000, apuntado
+C 0x99b0 0xDD11 casilla de paso, o la clave
+C 0x99b8 banco_casa: Banco 3 en 0xA000, apuntado
+C 0x99bc 0xDD11 casilla de paso, o la clave
+C 0x99bf pinta_casilla: Los 32 bytes de HL, en la columna D, fila E
+C 0x99c6 0xDD39 la otra casilla, o la clave con blancos
+C 0x99ca 0xDC99 la clave: 16 letras
+C 0x99ce clave_grupo: Un grupo de cuatro
+C 0x99d1 clave_grupo: Un grupo de cuatro
+C 0x99d4 clave_grupo: Un grupo de cuatro
+C 0x99d7 clave_grupo: Un grupo de cuatro
+C 0x99e2 clave_huecos_1: Cinco blancos al final
+C 0x99f1 clave_grupo_1: Una letra
+C 0x9a00 0xDD59 orden del VDP, o las estrellas
+C 0x9a04 +0x00 origen X (R#32)
+C 0x9a08 +0x01 origen X (R#33)
+C 0x9a0c +0x02 origen Y (R#34)
+C 0x9a10 +0x03 origen Y (R#35)
+C 0x9a14 +0x04 destino X (R#36)
+C 0x9a18 +0x05 destino X (R#37)
+C 0x9a1c +0x06 destino Y (R#38)
+C 0x9a20 +0x07 destino Y (R#39)
+C 0x9a24 +0x08 ancho (R#40)
+C 0x9a28 +0x09 ancho (R#41)
+C 0x9a2c +0x0A alto (R#42)
+C 0x9a30 +0x0B alto (R#43)
+C 0x9a34 +0x0C color (R#44)
+C 0x9a38 +0x0D argumento (R#45)
+C 0x9a3c +0x0E orden (R#46)
+C 0x9a41 +0x00 origen X (R#32)
+C 0x9a45 +0x02 origen Y (R#34)
+C 0x9a49 +0x04 destino X (R#36)
+C 0x9a4d +0x06 destino Y (R#38)
+C 0x9a51 +0x07 destino Y (R#39)
+C 0x9a55 +0x08 ancho (R#40)
+C 0x9a59 +0x0A alto (R#42)
+C 0x9a62 emblema: El dibujo 0xBDB3
+C 0x9a68 tabla emblema
+C 0x9a70 dibujo_suelto: Pinta un dibujo suelto
+C 0x9a76 tabla emblema_vacio
+C 0x9a99 dibujo_por32: Por 32
+C 0x9aa2 pon_banco: Banco A en 0xA000, apuntado
+C 0x9aa5 pinta_casilla: Los 32 bytes de HL, en la columna D, fila E
+C 0x9aa8 banco_casa: Banco 3 en 0xA000, apuntado
+C 0x9aaf dibujo_casilla: Una casilla
+C 0x9ab4 dibujo_fila: Una fila
+C 0x9abb se guarda todo
+C 0x9abf prepara_pantalla: Apaga, borra la VRAM y deja a cero la orden, las cosas y la paleta
+C 0x9ac2 enciende: Enciende la pantalla
+C 0x9acc menu_letras: START y PASSWORD, letra a letra
+C 0x9acf paleta 16
+C 0x9ad1 funde_a: Sube los colores desde el negro hasta la paleta A, en siete pasos
+C 0x9ad4 menu_elige: Arriba y abajo
+C 0x9ad8 0xDD59 orden del VDP, o las estrellas
+C 0x9adb 0xDD5A la orden del VDP
+C 0x9ae4 pide_nombre: Empieza de cero
+C 0x9ae9 pide_clave: PASSWORD
+C 0x9aec se recupera todo
+C 0x9b03 nombre_juego_1: La trae del banco 6
+C 0x9b09 nombre_juego_c: Una casilla
+C 0x9b0e nombre_juego_f: Una fila
+C 0x9b10 banco_casa: Banco 3 en 0xA000, apuntado
+C 0x9b17 banco 0x0D
+C 0x9b19 pon_banco: Banco A en 0xA000, apuntado
+C 0x9b20 nombre_juego_2: La siguiente
+C 0x9b2a banco 0x06
+C 0x9b2c pon_banco: Banco A en 0xA000, apuntado
+C 0x9b2f monta_casilla: Monta en 0xC01F la casilla HL del banco puesto
+C 0x9b32 0xC01F la casilla montada (32 bytes)
+C 0x9b35 pinta_casilla: Los 32 bytes de HL, en la columna D, fila E
+C 0x9b3c columna 0x0D, fila 0x11
+C 0x9b3f letra 0x22
+C 0x9b41 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x9b45 letra 0x23
+C 0x9b47 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x9b4b letra 0x10
+C 0x9b4d letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x9b51 letra 0x21
+C 0x9b53 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x9b57 letra 0x23
+C 0x9b59 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x9b5c columna 0x0D, fila 0x14
+C 0x9b5f letra 0x1F
+C 0x9b61 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x9b65 letra 0x10
+C 0x9b67 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x9b6b letra 0x22
+C 0x9b6d letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x9b71 letra 0x22
+C 0x9b73 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x9b77 letra 0x26
+C 0x9b79 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x9b7d letra 0x1E
+C 0x9b7f letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x9b83 letra 0x21
+C 0x9b85 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x9b89 letra 0x13
+C 0x9b8b letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x9b8e columna 0x0C, fila 0x11
+C 0x9b91 letra 0x01
+C 0x9b93 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x9b9a lee_mando: Lee cursores, mando 1, espacio y GRAPH
+C 0x9b9d 0xD475 recien apretado
+C 0x9ba0 abajo
+C 0x9ba2 menu_abajo: Abajo
+C 0x9ba7 menu_arriba: Arriba
+C 0x9bac menu_ya: Elegido
+C 0x9baf FFh: no hay, o se acaba
+C 0x9bb1 menu_elige_1: Otra vez
+C 0x9bb5 efecto 9: cursor
+C 0x9bb7 efecto: Calla el efecto que haya y pone el A
+C 0x9bbd efecto 9: cursor
+C 0x9bbf efecto: Calla el efecto que haya y pone el A
+C 0x9bc4 letra 0x6A
+C 0x9bc6 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x9bcb letra 0x01
+C 0x9bcd letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x9bd1 efecto 9: cursor
+C 0x9bd3 efecto: Calla el efecto que haya y pone el A
+C 0x9bd8 letra 0x6A
+C 0x9bda letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x9bdf letra 0x01
+C 0x9be1 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x9be5 final_prepara: El mar, los tres dibujos y la paleta
+C 0x9be8 tiembla_mas: La pantalla tiembla cada vez mas
+C 0x9bed escena_copia: Una de las tres copias de 0x9D77
+C 0x9bf0 tiembla: Tiembla ocho lineas, 30 cuadros
+C 0x9bf5 escena_copia: Una de las tres copias de 0x9D77
+C 0x9bf8 tiembla: Tiembla ocho lineas, 30 cuadros
+C 0x9bfb estallido: Cien vueltas con las piezas saltando en todas direcciones
+C 0x9bfe sube_escena: La pantalla sube y va entrando un dibujo por abajo
+C 0x9c01 final_escena: Borra todo y pinta el dibujo de los nombres, 12 x 11 casillas
+C 0x9c04 entran_nombres: La pantalla baja y entra el cielo de los creditos
+C 0x9c07 creditos: Los nombres, uno tras otro
+C 0x9c0a final_quieto: Aqui se queda para siempre
+C 0x9c0d prepara_pantalla: Apaga, borra la VRAM y deja a cero la orden, las cosas y la paleta
+C 0x9c13 tabla mar_de_la_portada
+C 0x9c17 pinta_mar: El mar
+C 0x9c1a final_tres: Los tres dibujos de ella y las seis copias que los reparten
+C 0x9c1e escena_copia: Una de las tres copias de 0x9D77
+C 0x9c21 paleta 19
+C 0x9c23 funde_a: Sube los colores desde el negro hasta la paleta A, en siete pasos
+C 0x9c2b borra_vram: Los 128 KB de VRAM a cero
+C 0x9c2e paleta 18
+C 0x9c30 funde_a: Sube los colores desde el negro hasta la paleta A, en siete pasos
+C 0x9c33 banco 0x0D
+C 0x9c35 pon_banco: Banco A en 0xA000, apuntado
+C 0x9c3c 0xD8E1 ancho del dibujo
+C 0x9c41 0xD8E0 alto del dibujo
+C 0x9c48 0xD8E4 cuenta del final
+C 0x9c4b banco 0x0D
+C 0x9c4d pon_banco: Banco A en 0xA000, apuntado
+C 0x9c5a final_por32: Por 32
+C 0x9c61 banco 0x09
+C 0x9c63 pon_banco: Banco A en 0xA000, apuntado
+C 0x9c67 0xD8E4 cuenta del final
+C 0x9c73 pinta_casilla: Los 32 bytes de HL, en la columna D, fila E
+C 0x9c77 0xD8E5 columna que toca
+C 0x9c7c 0xD8E1 ancho del dibujo
+C 0x9c81 final_casilla: Una casilla
+C 0x9c84 0xD8E5 columna que toca
+C 0x9c87 0xD8E4 cuenta del final
+C 0x9c8c 0xD8E0 alto del dibujo
+C 0x9c91 final_casilla: Una casilla
+C 0x9c93 banco_casa: Banco 3 en 0xA000, apuntado
+C 0x9c97 0xD8E3 columna del siguiente
+C 0x9c9d final_dibujo: Un dibujo del banco 0x0D
+C 0x9ca0 0xD8E2 columna del dibujo
+C 0x9ca3 0xD8E6 sin lector
+C 0x9ca9 final_dibujo: Un dibujo del banco 0x0D
+C 0x9cac 0xD8E2 columna del dibujo
+C 0x9caf 0xD8E7 sin lector
+C 0x9cb5 final_dibujo: Un dibujo del banco 0x0D
+C 0x9cb8 0xD8E2 columna del dibujo
+C 0x9cbb 0xD8E8 sin lector
+C 0x9cbe orden en 0xBDED
+C 0x9cc1 orden_vdp: Manda al VDP la orden de HL
+C 0x9cc4 espera_vdp: Espera a que el VDP acabe la orden
+C 0x9cc7 orden en 0xBDFC
+C 0x9cca orden_vdp: Manda al VDP la orden de HL
+C 0x9ccd espera_vdp: Espera a que el VDP acabe la orden
+C 0x9cd0 orden en 0xBE0B
+C 0x9cd3 orden_vdp: Manda al VDP la orden de HL
+C 0x9cd6 espera_vdp: Espera a que el VDP acabe la orden
+C 0x9cd9 orden en 0xBE1A
+C 0x9cdc orden_vdp: Manda al VDP la orden de HL
+C 0x9cdf espera_vdp: Espera a que el VDP acabe la orden
+C 0x9ce2 orden en 0xBE29
+C 0x9ce5 orden_vdp: Manda al VDP la orden de HL
+C 0x9ce8 espera_vdp: Espera a que el VDP acabe la orden
+C 0x9ceb orden en 0xBE38
+C 0x9cee orden_vdp: Manda al VDP la orden de HL
+C 0x9cf1 espera_vdp: Espera a que el VDP acabe la orden
+C 0x9cf4 banco 0x0D
+C 0x9cf6 pon_banco: Banco A en 0xA000, apuntado
+C 0x9cf9 0xD8E3 columna del siguiente
+C 0x9cfc 0xD8E2 columna del dibujo
+C 0x9d00 0xD8E1 ancho del dibujo
+C 0x9d05 0xD8E0 alto del dibujo
+C 0x9d09 0xD8E2 columna del dibujo
+C 0x9d0c 0xD8E1 ancho del dibujo
+C 0x9d10 0xD8E3 columna del siguiente
+C 0x9d16 0xD8E4 cuenta del final
+C 0x9d19 banco 0x0D
+C 0x9d1b pon_banco: Banco A en 0xA000, apuntado
+C 0x9d28 final_dibujo_3: Por 32
+C 0x9d2f banco 0x09
+C 0x9d31 pon_banco: Banco A en 0xA000, apuntado
+C 0x9d35 0xD8E4 cuenta del final
+C 0x9d3d 0xD8E2 columna del dibujo
+C 0x9d42 pinta_casilla: Los 32 bytes de HL, en la columna D, fila E
+C 0x9d46 0xD8E5 columna que toca
+C 0x9d4b 0xD8E1 ancho del dibujo
+C 0x9d50 final_dibujo_1: Una casilla
+C 0x9d53 0xD8E5 columna que toca
+C 0x9d56 0xD8E4 cuenta del final
+C 0x9d5b 0xD8E0 alto del dibujo
+C 0x9d60 final_dibujo_1: Una casilla
+C 0x9d62 banco_casa: Banco 3 en 0xA000, apuntado
+C 0x9d67 el indice, en 16 bits
+C 0x9d69 tabla copias_de_escena
+C 0x9d6c la entrada que toca
+C 0x9d6d la palabra de la tabla
+C 0x9d71 orden_vdp: Manda al VDP la orden de HL
+C 0x9d74 espera_vdp: Espera a que el VDP acabe la orden
+C 0x9d7d 0xD8E4 cuenta del final
+C 0x9d8f tiembla_mas_2: Mueve la pantalla
+C 0x9d94 pon_scroll: La pantalla empieza en la linea A
+C 0x9d97 un cuadro
+C 0x9d9c tiembla_mas_1: Un cuadro
+C 0x9d9f 0xD8E4 cuenta del final
+C 0x9da9 tiembla_2: Mueve la pantalla
+C 0x9dae pon_scroll: La pantalla empieza en la linea A
+C 0x9db1 un cuadro
+C 0x9db5 tiembla_1: Un cuadro
+C 0x9db8 sprites_si: Enciende los sprites
+C 0x9dbd 0xD479 pagina que se ve
+C 0x9dc5 0xD8E4 cuenta del final
+C 0x9dcb el indice, en 16 bits
+C 0x9dd2 por 8
+C 0x9dd7 0xD0C3 enemigos
+C 0x9de2 +0x01 X en la pantalla
+C 0x9dea 0xD8E4 cuenta del final
+C 0x9df1 el indice, en 16 bits
+C 0x9df3 tabla piezas_del_estallido
+C 0x9df6 la entrada que toca
+C 0x9df7 lo que pone la tabla
+C 0x9df8 +0x05 lista de fotogramas (baja)
+C 0x9dfd +0x06 lista de fotogramas (alta)
+C 0x9e00 0xD8E4 cuenta del final
+C 0x9e0b +0x09 que fotograma
+C 0x9e0e de 0 a 0x0011, sin llegar
+C 0x9e19 +0x0A paso en X
+C 0x9e1c de 0 a 0x0011, sin llegar
+C 0x9e1f azar: Un numero al azar en HL, de 0 a HL-1
+C 0x9e27 +0x0B paso en Y
+C 0x9e2a banco 0x0D
+C 0x9e2c pon_banco: Banco A en 0xA000, apuntado
+C 0x9e2f 0xD064 las cosas: tapa izquierda, o ella en la pelea
+C 0x9e36 b01 mueve_estrella: Suma el paso a la posicion de la pantalla
+C 0x9e3c la siguiente
+C 0x9e3f estallido_2: Una pieza
+C 0x9e41 banco_casa: Banco 3 en 0xA000, apuntado
+C 0x9e44 b01 colores_sprites: Los dibujos de todos los sprites que se ven, a la tabla de patrones de
+C 0x9e47 b01 atributos_sprites: Y, X y patron de cada sprite
+C 0x9e4a b01 lineas_sprites: Los colores por linea de cada sprite
+C 0x9e4d 0xD8E4 cuenta del final
+C 0x9e55 escena_copia: Una de las tres copias de 0x9D77
+C 0x9e58 0xD8E4 cuenta del final
+C 0x9e5e estallido_1: Una vuelta
+C 0x9e63 escena_copia: Una de las tres copias de 0x9D77
+C 0x9e66 6 cuadros
+C 0x9e68 espera_b: Espera B cuadros
+C 0x9e6c escena_copia: Una de las tres copias de 0x9D77
+C 0x9e6f 6 cuadros
+C 0x9e71 espera_b: Espera B cuadros
+C 0x9e74 sprites_no: Apaga los sprites
+C 0x9e79 espera_b: Espera B cuadros
+C 0x9e7d 0xD8E4 cuenta del final
+C 0x9e80 0xD8E4 cuenta del final
+C 0x9e85 sube_escena_2: Mueve la pantalla
+C 0x9e87 orden_a_cero: Los 15 bytes de la orden, a cero
+C 0x9e8a 0xD464 la orden del VDP
+C 0x9e8e +0x02 origen Y (R#34)
+C 0x9e92 +0x03 origen Y (R#35)
+C 0x9e96 0xD8E4 cuenta del final
+C 0x9e9b +0x06 destino Y (R#38)
+C 0x9e9e +0x09 ancho (R#41)
+C 0x9ea2 +0x0A alto (R#42)
+C 0x9ea6 +0x0E orden (R#46)
+C 0x9eaa orden en 0xD464
+C 0x9ead orden_vdp: Manda al VDP la orden de HL
+C 0x9eb0 espera_vdp: Espera a que el VDP acabe la orden
+C 0x9eb3 0xD8E4 cuenta del final
+C 0x9eb7 pon_scroll: La pantalla empieza en la linea A
+C 0x9eba un cuadro
+C 0x9ebe sube_escena_1: Una linea
+C 0x9ec2 0xD8E4 cuenta del final
+C 0x9ec5 0xD8E4 cuenta del final
+C 0x9eca entran_nombres_2: Mueve la pantalla
+C 0x9ecc orden_a_cero: Los 15 bytes de la orden, a cero
+C 0x9ecf 0xD464 la orden del VDP
+C 0x9ed3 0xD8E4 cuenta del final
+C 0x9ed8 +0x02 origen Y (R#34)
+C 0x9edb +0x03 origen Y (R#35)
+C 0x9edf 0xD8E4 cuenta del final
+C 0x9ee4 +0x06 destino Y (R#38)
+C 0x9ee7 +0x09 ancho (R#41)
+C 0x9eeb +0x0A alto (R#42)
+C 0x9eef +0x0E orden (R#46)
+C 0x9ef3 orden en 0xD464
+C 0x9ef6 orden_vdp: Manda al VDP la orden de HL
+C 0x9ef9 espera_vdp: Espera a que el VDP acabe la orden
+C 0x9efc 0xD8E4 cuenta del final
+C 0x9f00 pon_scroll: La pantalla empieza en la linea A
+C 0x9f03 un cuadro
+C 0x9f07 entran_nombres_1: Una linea
+C 0x9f10 0xD464 la orden del VDP
+C 0x9f15 orden_a_cero_1: Uno
+C 0x9f1b color 3
+C 0x9f20 pon_color: Color A de la paleta = HL
+C 0x9f23 tabla creditos_texto
+C 0x9f2d FFh: no hay, o se acaba
+C 0x9f2f creditos_fin: 80h
+C 0x9f31 letra: Pinta la letra A en la columna H, fila L. Los signos de las sonoras va
+C 0x9f35 creditos_letra: Una letra
+C 0x9f3a creditos_linea: Columna y fila
+C 0x9f3e FFh: no hay, o se acaba
+C 0x9f40 aclara: Sube el color 3 de negro a blanco
+C 0x9f43 aclara: Sube el color 3 de negro a blanco
+C 0x9f48 espera_b: Espera B cuadros
+C 0x9f4b oscurece: Lo baja
+C 0x9f50 espera_b: Espera B cuadros
+C 0x9f56 orden_vdp: Manda al VDP la orden de HL
+C 0x9f59 espera_vdp: Espera a que el VDP acabe la orden
+C 0x9f5d creditos_linea: Columna y fila
+C 0x9f65 un cuadro
+C 0x9f66 color 3
+C 0x9f68 pon_color: Color A de la paleta = HL
+C 0x9f6f aclara_1: Un paso
+C 0x9f78 un cuadro
+C 0x9f79 color 3
+C 0x9f7b pon_color: Color A de la paleta = HL
+C 0x9f83 oscurece_1: Un paso
+C 0x9f87 un cuadro
+C 0x9f88 espera_b: Espera B cuadros
+C 0x9f8b b03 cuadrito_orden: La orden
+C 0x9f8f deshace_a: Puntos de la primera columna
+C 0x9f93 deshace_b: Puntos de la segunda. Sigue en el banco 3
+C 0x9f96 deshace_a: Puntos de la primera columna
+C 0x9f9a b03 deshace_c: Puntos de la tercera columna
+C 0x9f9d deshace_b: Puntos de la segunda. Sigue en el banco 3
+C 0x9fa7 b03 deshace_d: Puntos de la cuarta
+C 0x9faa b03 deshace_c: Puntos de la tercera columna
+C 0x9fad deshace_b: Puntos de la segunda. Sigue en el banco 3
+C 0x9fb0 deshace_a: Puntos de la primera columna
+C 0x9fb7 deshace_1: Un turno
+C 0x9fbc b03 deshace_d: Puntos de la cuarta
+C 0x9fbf b03 deshace_c: Puntos de la tercera columna
+C 0x9fc2 deshace_b: Puntos de la segunda. Sigue en el banco 3
+C 0x9fc7 b03 deshace_d: Puntos de la cuarta
+C 0x9fca b03 deshace_c: Puntos de la tercera columna
+C 0x9fcf b03 deshace_d: Puntos de la cuarta
+C 0x9fd8 0xD46A la orden: destino Y
+C 0x9fe2 b03 cuadrito: Pone negro un cuadrito de 2 x 2 en X = HL
+C 0x9feb deshace_a2: 32 cuadritos de 2 x 2
+C 0x9ff0 deshace_a1: Cuatro lineas
+C 0x9ff9 0xD46A la orden: destino Y

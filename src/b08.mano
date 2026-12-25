@@ -1,0 +1,6 @@
+B 0xA000 ===== BANCO 0x08: mas robots y la gente =====
+D 0xA000 0xBC00 casillas_8  448 casillas de 8 x 8 puntos con cuatro colores: mas robots y los retratos de la gente
+F 0xA000 16
+D 0xBC00 0xBF80 colores_8  Los cuatro colores de cada una, en dos bytes
+F 0xBC00 16
+D 0xBF80 0xC000 relleno_8  Ceros

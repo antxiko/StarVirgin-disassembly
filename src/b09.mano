@@ -1,0 +1,4 @@
+B 0xA000 ===== BANCO 0x09: la portada y el final =====
+D 0xA000 0xBBC0 casillas_9  222 casillas de 16 colores: la portada y el final
+F 0xA000 32
+D 0xBBC0 0xC000 relleno_9  Ceros

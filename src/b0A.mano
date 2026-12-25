@@ -1,0 +1,5 @@
+B 0xA000 ===== BANCO 0x0A: los sprites =====
+D 0xA000 0xBFE0 sprites_A  170 sprites de 16 x 16: 32 bytes de dibujo y 16 de color, uno por linea
+F 0xA000 32,16
+D 0xBFE0 0xC000 sprite_partido  El dibujo del sprite 170; sus colores empiezan el banco 0x0B
+F 0xBFE0 32

@@ -1,0 +1,561 @@
+B 0x6000 ===== BANCO 1: siempre en 0x6000. Enemigos, puertas, gente, objetos, la transformacion y la pelea =====
+D 0x7B9F 0x7C71 pasos_de_ella  Como se encadenan sus fotogramas en la pelea: [fotograma, vueltas, 0] y ordenes [FFh-F9h, a donde salta]: siempre, golpe, patada, salto, agachada, quieta, ha andado 8 puntos
+F 0x7B9F 3
+L 0x6000 mueve_4_uno  Sigue de 5FEE: la ficha
+L 0x6013 mueve_4_ve  Solo si se ve
+L 0x6019 mueve_4_otro  El siguiente; el `djnz` salta al banco 0 (5FF7)
+L 0x6020 enemigo_4  Un paso del enemigo 4
+C 0x6023 dieciseis pasos bajando y dieciseis subiendo
+L 0x602E enemigo_4_y  Un punto arriba o abajo
+C 0x6034 192 pasos en total
+L 0x603A enemigo_4_x  96 a la izquierda y 96 a la derecha
+L 0x6045 enemigo_4_pon  Un punto a su lado
+L 0x6051 enemigo_4_mira  Hacia donde mira
+C 0x605B solo bate las alas al subir
+L 0x6066 enemigo_4_fin  Listo
+L 0x6067 mueve_5  Enemigo 5: va y viene deprisa, con saltos
+L 0x6070 mueve_5_uno  Uno
+L 0x608C mueve_5_ve  Solo si se ve
+L 0x6092 mueve_5_otro  El siguiente
+L 0x6099 enemigo_5  Un paso del enemigo 5
+C 0x60A0 48 pasos a cada lado
+L 0x60A5 enemigo_5_x  Dos puntos
+L 0x60B0 enemigo_5_xx  A su lado
+L 0x60BC enemigo_5_y  La mitad del tiempo, sube y baja
+C 0x60C7 ocho pasos arriba y ocho abajo
+L 0x60D0 enemigo_5_yy  Dos puntos
+L 0x60D3 enemigo_5_alas  Bate las alas al subir
+L 0x60E6 enemigo_5_fin  Listo
+L 0x60E7 mueve_6  Enemigo 6: se arrastra, 48 pasos a cada lado
+L 0x60F0 mueve_6_uno  Uno
+L 0x610C mueve_6_ve  Solo si se ve
+L 0x6112 mueve_6_otro  El siguiente
+L 0x6119 enemigo_6  Un paso del enemigo 6
+C 0x611F 96 pasos, ida y vuelta
+L 0x6127 enemigo_6_x  Un punto
+L 0x6132 enemigo_6_xx  A su lado
+L 0x613E enemigo_6_mira  Hacia donde mira, y las patas
+L 0x614D mueve_8  Enemigo 8: anda, 32 pasos a cada lado
+L 0x6156 mueve_8_uno  Uno
+L 0x6172 mueve_8_ve  Solo si se ve
+L 0x6178 mueve_8_otro  El siguiente
+L 0x617F enemigo_8  Un paso del enemigo 8
+L 0x6193 enemigo_8_x  Un punto a su lado
+L 0x61A5 mueve_7  Enemigo 7: baja y sube, 16 pasos
+L 0x61AE mueve_7_uno  Uno
+L 0x61CA mueve_7_ve  Solo si se ve
+L 0x61D0 mueve_7_otro  El siguiente
+L 0x61D7 enemigo_7  Un paso del enemigo 7
+L 0x61E5 enemigo_7_y  Un punto arriba o abajo
+L 0x61F1 situa_cosas  Donde cae cada cosa en la pantalla y que dibujo le toca
+C 0x61F1 los fotogramas estan en el banco 0x0D
+C 0x6202 la tapa izquierda, en X 16
+C 0x6216 las tapas y el arma no estan en el mapa
+L 0x621B situa_fija  Solo el dibujo
+C 0x6237 X de la ventana, menos 16
+C 0x623C 37 cosas
+L 0x6245 situa_una  Una
+L 0x6259 situa  X e Y nuevas y si se ve
+C 0x625D el paso, con signo
+L 0x6265 situa_suma  La suma
+C 0x628A entre -16 y 128
+C 0x629D cerca de un borde, la tapa se pone a su altura
+L 0x62AD situa_derecha  La tapa de la derecha
+L 0x62B7 situa_casilla  En que casilla del mapa esta: con eso se miran los choques
+C 0x62D7 desde 0xC060
+L 0x62DA situa_dibujo  El fotograma que le toca
+C 0x62E6 dos bytes cada uno
+L 0x62F1 mueve_estrella  Suma el paso a la posicion de la pantalla
+L 0x6305 pon_arma  Pone el arma en su mano, y la usa con el boton B
+C 0x6312 lleva una?
+C 0x631B mira a donde ella
+C 0x6326 1 matamoscas, 2 barutan, 3 spray
+C 0x6339 al usarla, otro fotograma
+C 0x634D su sonido
+L 0x6351 colores_sprites  Los dibujos de todos los sprites que se ven, a la tabla de patrones de la pagina de atras
+L 0x635C colores_sprites_2  Prepara la escritura
+C 0x6367 40 cosas
+L 0x6369 dibujos_una  Una
+L 0x637E dibujos  Los dibujos de una cosa: cada pieza son 32 bytes de patron
+C 0x6386 cuantas piezas
+L 0x638E dibujos_pieza  Una pieza
+C 0x6394 impar: en espejo
+L 0x63AD dibujos_copia  La copia y monta su espejo
+L 0x63C9 dibujos_pon  La manda
+L 0x63D7 espejo_sprite  El espejo de un sprite de 16 x 16: gira los bytes y cambia las dos mitades
+L 0x63E7 gira_16  Gira 16 bytes
+L 0x63E9 gira_byte  Uno: del bit 0 al 7
+L 0x6408 atributos_sprites  Y, X y patron de cada sprite
+C 0x640C el arma va con ella
+C 0x6418 patron 0
+C 0x6432 40 cosas
+L 0x6427 atributos_2  Prepara la escritura
+L 0x6434 atributos_una  Una
+C 0x6443 216: ya no hay mas
+L 0x644D atributos  Los de una cosa
+L 0x645D atributos_pieza  Una pieza
+C 0x6472 cuatro patrones por sprite de 16 x 16
+L 0x6485 lineas_sprites  Los colores por linea de cada sprite
+L 0x6490 lineas_2  Prepara la escritura
+L 0x649D lineas_una  Una
+L 0x64B2 lineas_cosa  Los de una cosa
+L 0x64C2 lineas_pieza  Los 16 colores van detras de los 32 bytes de dibujo
+L 0x64DF lineas_pon  Los manda
+L 0x64F2 altura  Caer, escalones, escaleras y salto
+C 0x6507 mira hacia donde anda
+L 0x650D altura_escalon  Un escalon: 8 puntos arriba
+L 0x651B altura_cae  Hay suelo?
+C 0x6525 casilla de debajo, bajo cada pie
+C 0x653A o el final de una escalera
+C 0x6549 no: cae 8 puntos
+L 0x6558 altura_suelo  Hay suelo: se acabo el salto
+L 0x6562 altura_escalera_baja  Esta sobre una escalera
+C 0x6571 abajo: baja 8 puntos
+L 0x6580 altura_escalera  Hay escalera a la altura de su cuerpo?
+L 0x65A3 altura_sube  Arriba: sube 8 puntos
+C 0x65BD si estaba cayendo, otros 8
+L 0x65C8 altura_salta  Arriba, en el suelo y sin escalera: salta
+C 0x65DA los pasos del salto: cuatro de 16 puntos y dos de 8
+L 0x65E5 altura_salto  Sigue el salto?
+L 0x65F0 altura_salto_fin  Se acaba
+L 0x65F8 altura_techo  Si no da con el techo
+L 0x661A altura_dibujo  Que dibujo toca
+C 0x6627 en la escalera, los dos de espaldas
+L 0x6638 altura_aire  En el aire
+L 0x664E altura_anda  Andando: cuatro pasos
+L 0x666A altura_arriba  Se sale por arriba?
+L 0x6674 altura_tope  La deja en 8
+L 0x668B altura_abajo  Por abajo, en 112
+L 0x669A altura_golpe  Recien golpeada, el dibujo de dolor
+L 0x66AB altura_invencible  Cuenta las vueltas sin que le den
+L 0x66B7 altura_ya  Ya le pueden volver a dar
+L 0x66BA altura_fin  Listo
+L 0x66BF es_escalera  Acarreo si en la casilla HL + DE hay escalera (67h)
+L 0x66CB es_escalera_si  Si la hay
+L 0x66CF puertas  Mira si esta en una puerta y ha apretado la tecla que pide
+C 0x66D2 su casilla
+C 0x66DB cada fase, su lista
+C 0x66EC la fase 0 y el mar no tienen
+C 0x66FC nueve bytes cada una
+L 0x66F9 puerta_mira  Una: sala, casilla y tecla
+L 0x6719 puerta_otra  La siguiente
+L 0x671D puerta_fin  Ninguna
+L 0x6724 puerta_entra  Entra: sala, X, Y y mapa de llegada
+C 0x675B 0: a la calle
+L 0x676F puerta_sala  A una sala: que columna de la tira y que capa
+L 0x678A habla  Boton A, en el suelo: habla con quien tenga delante
+L 0x6798 habla_no  Nada
+L 0x679A habla_busca  Que casilla tiene delante
+C 0x67A8 mirando a la derecha
+C 0x67B1 delante, a la altura de la cabeza
+C 0x67BB 73 personas
+L 0x67B0 habla_donde  Y otra, una columna mas alla
+L 0x67C4 habla_con  Es esta?
+C 0x67D4 su casilla: 16 x columna + fila
+L 0x67F5 habla_con_2  Y la otra
+L 0x6801 habla_otra  La siguiente
+L 0x680E habla_texto  La conversacion
+C 0x6811 renglones llenos
+C 0x6821 en la pagina que se ve
+L 0x6823 habla_que  Busca que frase toca
+C 0x682D sus frases, en el banco 0x0E
+C 0x683C las marcas de la fase
+L 0x683F habla_frase  Una frase: vale si su marca esta puesta
+C 0x6842 14h: vale siempre
+L 0x6855 habla_esta  Esta: que marca pone, que da y que se lleva
+L 0x6878 habla_renglon  Empieza un renglon
+L 0x687B habla_letra  Una letra
+C 0x688B boton B: se acabo
+C 0x6890 FFh: final
+C 0x6894 FDh: otro renglon
+C 0x6899 blanco: sin sonido
+C 0x68A2 cinco cuadros por letra
+L 0x68AA habla_letra_2  La siguiente
+L 0x68AE habla_baja  Otro renglon
+C 0x68B3 dos filas mas abajo
+L 0x68C3 habla_lleno  Ventana llena
+L 0x68CF habla_final  Se acabo: se lleva lo suyo y da lo suyo
+L 0x68E8 habla_espera  Espera una tecla
+L 0x68F2 habla_borra  Borra el texto
+C 0x68FB cinco corazones: suena y se enciende el broche del marcador
+L 0x6905 borra_texto  Borra la ventana del texto en las dos paginas
+C 0x6913 32 lineas
+L 0x6916 borra_texto_1  Una linea
+L 0x691C borra_texto_b  Dos puntos
+L 0x6929 borra_texto_2  Una linea de la otra pagina
+L 0x692F borra_texto_c  Dos puntos
+L 0x6942 sube_texto  Cada dos renglones espera al boton; luego sube el texto
+L 0x6954 sube_espera  Espera, y de paso mueve el azar
+L 0x696B sube_ya  Sube 16 lineas
+L 0x6977 sube_copia  Copia
+L 0x698A sube_borra_1  Borra el renglon de abajo
+L 0x6990 sube_borra_b  Dos puntos
+L 0x699D sube_borra_2  Y en la otra pagina
+L 0x69A3 sube_borra_c  Dos puntos
+L 0x69AE sube_fin  Listo
+L 0x69B3 da  Da lo que toque: corazon, fruta, arma u objeto
+C 0x69B6 FEh: nada
+C 0x69BD 80h y mas: arma
+C 0x69C0 4 y mas: objeto
+C 0x69CA 1 platano, 2 uva, 3 melon
+C 0x69D5 su sitio en el marcador
+L 0x69E3 da_corazon  Un corazon mas
+C 0x69F1 su dibujo, la casilla 0xB8
+C 0x6A10 tantos como lleve
+L 0x6A16 da_corazon_1  Uno
+L 0x6A26 da_corazon_2  Uno, en la otra pagina
+L 0x6A2D pinta_corazon  8 x 8 puntos en HL
+L 0x6A39 pinta_corazon_linea  Una linea
+L 0x6A51 da_arma  Arma nueva: sustituye a la que llevara
+L 0x6A65 da_objeto  Objeto: al primer hueco de tres
+L 0x6A6B da_hueco  Este?
+L 0x6A72 da_objeto_pon  Lo apunta y lo dibuja
+L 0x6A81 gasta  Quita el objeto que pide la frase
+L 0x6A8D gasta_busca  Este?
+L 0x6A94 gasta_quita  Lo quita y deja el hueco vacio
+L 0x6A9F icono  Pinta el icono A (2 x 2 casillas) en HL, en las dos paginas
+C 0x6AA9 cuatro casillas por icono, en el banco 0x0D
+L 0x6AC1 icono_fila  Una fila
+L 0x6AC4 icono_casilla  Una casilla
+L 0x6AFA ya_estan  Ya estan los cinco corazones
+C 0x6AFC pone la marca 13h: la gente dice donde esta el robot
+C 0x6B0F dos filas de cuatro casillas
+L 0x6B11 ya_estan_fila  Una fila
+L 0x6B14 ya_estan_casilla  Una casilla del broche
+L 0x6B3D toca  Lo que toca: enemigos, capsulas, armas y el final de la fase
+C 0x6B4E sus dos casillas
+L 0x6B63 toca_fin  Mira si ha llegado
+L 0x6B66 toca_enemigos  Le toca algun enemigo?
+C 0x6B69 recien golpeada, no
+C 0x6B6F 36 enemigos
+L 0x6B71 toca_uno  Uno
+L 0x6B7F toca_casilla  A menos de cuatro casillas de una de las dos
+L 0x6B98 toca_casilla_2  La otra
+L 0x6B9E toca_otro  El siguiente
+L 0x6BA7 le_dan  Le dan: cinco menos de energia y 20 vueltas sin que le den
+C 0x6BC0 se ha quedado sin nada?
+L 0x6BC5 gasta_fruta  Busca una fruta: primero el melon (30), luego la uva (20) y el platano (10)
+L 0x6BCC gasta_fruta_mira  La lleva?
+C 0x6BD5 no lleva ninguna: muerta
+C 0x6BE3 GAME OVER
+L 0x6BE8 gasta_fruta_si  Se la come
+C 0x6BF8 y deja el hueco vacio
+L 0x6C00 toca_mar  Fase 2: coge fruta
+L 0x6C06 toca_mar_uno  Uno
+L 0x6C14 toca_mar_casilla  A menos de cuatro casillas
+L 0x6C2D toca_mar_2  La otra casilla
+L 0x6C33 toca_mar_otro  El siguiente
+L 0x6C3C coge_mar  Un punto mas de energia
+C 0x6C4E hasta 40
+L 0x6C53 coge_mar_tope  No pasa de 40
+L 0x6C59 toca_capsula  Coge la capsula de la sala
+L 0x6C68 toca_capsula_c  A menos de cuatro casillas
+L 0x6C80 toca_capsula_2  La otra casilla
+L 0x6C87 coge_capsula  La coge
+C 0x6C8F apunta la sala para que no vuelva a salir
+L 0x6C91 coge_capsula_h  Busca un hueco
+L 0x6C98 coge_capsula_p  Lo apunta
+C 0x6CA3 0 patada, 1 salto, 2 golpe, 3 espada
+L 0x6CB1 coge_nivel  Un nivel mas
+L 0x6CB9 pinta_niveles  Los niveles, en el marcador
+L 0x6CC8 pinta_nivel_salto  El de salto
+L 0x6CD6 pinta_nivel_golpe  El de golpe
+L 0x6CE4 pinta_espada  La espada
+L 0x6CF2 pinta_niveles_fin  Listo
+L 0x6CF5 usa_arma  Lo que hace el arma
+C 0x6D02 solo si la acaba de usar
+L 0x6D12 matamoscas  Matamoscas: a los que tenga delante
+C 0x6D1B de 16 puntos mas arriba a 24 mas abajo
+C 0x6D32 a su lado
+L 0x6D3A matamoscas_x  Y a menos de 16 puntos
+L 0x6D50 matamoscas_otro  El siguiente
+L 0x6D58 barutan  Barutan: a todos los que se vean, y se gasta
+L 0x6D62 barutan_uno  Uno
+L 0x6D74 barutan_otro  El siguiente
+L 0x6D84 spray  Spray: deja quieto 63 vueltas al que tenga delante
+L 0x6D86 spray_uno  Uno
+L 0x6DAE spray_x  A menos de 16 puntos
+L 0x6DCA spray_otro  El siguiente
+L 0x6DD2 ha_llegado  Ha llegado al final?
+C 0x6DD6 la fase 0 se acaba sola
+L 0x6DDE ha_llegado_2  Hacen falta los cinco corazones, menos en el mar
+L 0x6DE8 ha_llegado_3  La columna del final de cada fase
+L 0x6E00 ha_llegado_4  Si: fase hecha
+L 0x6E09 pinta_energia  La barra de energia, en las dos paginas
+L 0x6E16 pinta_energia_1  Una linea
+L 0x6E29 pinta_energia_2  Una linea
+L 0x6E3F energia_linea  40 puntos: uno por unidad
+L 0x6E44 energia_par  Dos puntos: los dos llenos, medio o vacio
+L 0x6E4D energia_medio  Medio
+L 0x6E57 energia_lleno  Llenos
+L 0x6E5C energia_resta  Uno menos
+L 0x6E5D energia_otro  El siguiente
+L 0x6E60 transforma  La transformacion, antes de cada pelea. La ensenia sin ropa: no se saca imagen
+L 0x6E8F transforma_casillas  Sube sus nueve dibujos
+L 0x6E9B transforma_dibujo  Un dibujo
+L 0x6EA1 transforma_fila  Una fila
+L 0x6EC0 transforma_donde  Columna y fila en que va
+L 0x6ED6 transforma_fila_1  La fila
+L 0x6EDE transforma_cuatro  Cuatro casillas
+L 0x6EE1 transforma_una  Una
+L 0x6EF3 transforma_casilla  Copia una casilla del banco 4
+L 0x6F22 transforma_que  Que casilla toca (banco 0x0D)
+L 0x6F2C transforma_dir  Su direccion: 0xA000 + 32 x casilla
+L 0x6F40 transforma_ini  Los cinco primeros fotogramas, en la otra pagina
+L 0x6F42 transforma_ini_1  Uno
+L 0x6F63 transforma_anima  55 pasos de cinco copias
+L 0x6F65 transforma_paso  Un paso
+L 0x6F73 transforma_copia  Una copia
+L 0x6F9A transforma_c2  A partir de aqui, 32 x 48
+L 0x6FA7 transforma_c3  Ensenia la pagina
+L 0x6FB6 transforma_borra  Borra lo pintado hace dos pasos
+L 0x6FCA transforma_borra_2  La otra pagina
+L 0x6FF1 transforma_linea  Una linea
+L 0x6FF4 transforma_punto  Dos puntos
+L 0x701D transforma_orden  La copia de este fotograma
+L 0x703E transforma_o1  Ocho bytes de la tabla
+L 0x7059 transforma_o2  En la pagina de atras
+L 0x7061 transforma_menor  Apunta el rincon que habra que borrar
+L 0x7072 transforma_menor_y  Su Y
+L 0x7081 transforma_menor_f  Listo
+L 0x7084 transforma_datos  Lo que no cambia de la copia
+L 0x70B1 pon_el_cuadro  Fase 0: su retrato en la escena
+L 0x70CB pon_el_cuadro_f  Una fila
+L 0x7105 cuadro_cuatro  Cuatro casillas
+L 0x7108 cuadro_una  Una
+L 0x711A cuadro_casilla  Copia una casilla del banco 4
+L 0x7145 cuadro_que  Que casilla toca
+L 0x714F cuadro_dir  Su direccion
+L 0x7163 cuadro_orden  La copia de 24 x 32
+L 0x71A4 descomprime  Descomprime el dibujo A en HL: 64 x 64 puntos
+C 0x71A5 cuatro dibujos en el banco 0x0F
+L 0x71C0 descomprime_b  Un byte de orden
+C 0x71CA 0n b: el byte b, n+1 veces
+L 0x71D7 descomprime_tal  Una vez
+L 0x71E9 descomprime_par  n0: la pareja que sigue, n+1 veces
+L 0x720B descomprime_par1  Una vez
+L 0x7223 descomprime_uno  Lo demas: el byte, tal cual
+L 0x7229 descomprime_sigue  Al siguiente
+L 0x722B descomprime_lee  Lee un byte del banco 0x0F
+L 0x723C descomprime_pon  Lo escribe; a los 32, la linea siguiente
+C 0x7270 64 lineas: se acabo, y vuelve al que llamo a 71A4
+L 0x7275 pelea  La pelea con el robot de la fase
+C 0x7275 prepara la sala y el robot
+C 0x7278 cuanto quita cada cosa
+C 0x7280 las nubes
+C 0x7289 el emblema
+L 0x728C pelea_vuelta  Una vuelta
+C 0x7290 manda la copia del robot
+C 0x7293 ella
+C 0x7296 el robot
+C 0x729E las nubes
+L 0x72A4 pelea_espera  Tres interrupciones por vuelta
+C 0x72B4 0: sigue
+C 0x72B7 2: ha ganado
+L 0x72C4 pelea_gana  Quita lo que hubiera lanzado
+C 0x72D1 la pantalla se deshace
+L 0x72D5 pelea_muerta  Sin energia: sigue hasta que caiga
+C 0x72EE tumbada
+L 0x72F9 pelea_muerta_2  Veinte vueltas mas
+L 0x730B pelea_ritmo  Espera tres interrupciones
+L 0x7319 prepara_pelea  Prepara la sala, a ella y al robot
+C 0x732C las cuentas del robot
+C 0x7358 ella, quieta
+C 0x7362 sus fotogramas
+C 0x7368 en el suelo
+C 0x7384 la musica
+C 0x7389 el emblema
+C 0x7392 paletas 8 a 13
+C 0x73A5 la energia del robot
+C 0x73AB cada fruta que quede suma 30, 20 o 10
+L 0x73AF pelea_fruta  Una
+L 0x73BA pelea_fruta_no  La siguiente
+C 0x73C1 las barras
+C 0x73C7 la lista de trozos del robot y del fondo
+L 0x73DA pelea_trozo  Un trozo: donde esta, donde va y donde va su espejo
+C 0x7402 y lo propio de cada robot
+L 0x7408 robot_1  Robot 1: X 256, Y 184
+L 0x7414 robot_2  Robot 2: X 256, Y 184
+L 0x7420 robot_3  Robot 3: X 256, Y 144
+L 0x742C robot_4  Robot 4: X 256, Y 144
+L 0x7438 robot_5  Robot 5: X 256, Y 0
+L 0x7443 pinta_trozo  Pinta un trozo del robot en la VRAM, y su espejo
+C 0x7448 ancho, alto y si lleva espejo
+L 0x7474 trozo_fila  Una fila
+L 0x7485 trozo_casilla  Una casilla: numero de 16 bits
+C 0x7497 0: hueco
+L 0x74BE trozo_otra  La siguiente
+L 0x74DD prepara_barras  Los siete primeros sprites son las dos barras
+L 0x7505 barras_atributos  Siete sprites, uno al lado de otro
+L 0x7514 barras_uno  Uno
+L 0x7532 barras_colores  Sus colores
+L 0x7538 barras_color  Uno
+L 0x7544 pinta_pelea  Atributos, colores, dibujos y suelo
+L 0x7551 mueve_cuerpos  Mueve a ella y a lo que haya en el aire
+L 0x755E mueve_cuerpo_1  Uno
+L 0x756F mueve_ella  Suma sus velocidades: 8 bits de fraccion
+L 0x75A6 mueve_cuerpo  Suma las velocidades de un cuerpo y lo quita si se sale
+L 0x75BF mueve_cuerpo_i  Hacia la izquierda
+L 0x75C3 mueve_cuerpo_2  Donde queda en la pantalla
+L 0x75F9 quita_cuerpo  Se ha salido: fuera
+L 0x75FE mueve_cuerpo_y  Hacia arriba
+L 0x7608 atributos_pelea  Y, X y patron de todos los sprites de la pelea
+L 0x7617 atributos_p2  Prepara la escritura
+L 0x7620 atributos_p3  Las barras
+L 0x7646 atributos_p4  Un cuerpo
+L 0x7665 atributos_cuerpo  Los de un cuerpo
+C 0x7667 su fotograma: numero de piezas, caja y piezas
+L 0x76A2 atributos_c2  Una pieza
+C 0x76A7 ella, recien golpeada, parpadea
+C 0x76B0 64 lineas mas arriba: no se ve
+L 0x76B9 atributos_c3  Y
+L 0x76C1 atributos_c4  X y patron
+L 0x76DE lineas_pelea  Los colores por linea de los sprites de la pelea
+L 0x76E9 lineas_p2  Prepara la escritura
+L 0x76F6 lineas_p3  Un cuerpo
+L 0x770D lineas_cuerpo  Los de un cuerpo
+L 0x7721 lineas_c2  Una pieza
+L 0x773E lineas_c3  Los manda
+L 0x774E dibujos_pelea  Los dibujos: las dos barras y los cuerpos
+L 0x7759 dibujos_p2  Prepara la escritura
+C 0x7760 catorce tramos de ocho
+L 0x7764 barra_tramo  Un tramo: ella arriba, el robot abajo
+L 0x7770 barra_a  Siete lineas
+L 0x7782 barra_b  Siete lineas
+L 0x7792 barra_resto  El ultimo tramo, a medias
+L 0x779D barra_resto_1  Un punto menos
+L 0x77A3 barra_vacia  Vacio
+L 0x77A6 dibujos_p3  Los cuerpos
+L 0x77AC dibujos_p4  Un cuerpo
+L 0x77C3 dibujos_cuerpo  Los de un cuerpo
+L 0x77D7 dibujos_c2  Una pieza
+L 0x77F6 dibujos_c3  La copia y monta su espejo
+L 0x7812 dibujos_c4  La manda
+L 0x781D espejo_sprite_2  El espejo, como 63D7
+L 0x782D gira_16_2  Gira 16 bytes
+L 0x782F gira_byte_2  Uno
+L 0x784E pinta_suelo  El suelo de la pelea, corrido segun la X de la sala
+C 0x7851 uno por robot
+C 0x7860 de dos en dos puntos
+L 0x7874 suelo_pon  Ocho lineas
+L 0x787E suelo_linea  Una
+L 0x7881 suelo_trozo  16 veces los mismos 16 puntos
+L 0x7896 ella_golpeada  Sale despedida
+C 0x78A3 a un lado
+L 0x78AB golpeada_x  O al otro
+L 0x78C9 golpeada_y  Y hacia arriba
+L 0x78CF golpeada_ya  Ya ha salido
+L 0x78D8 golpeada_vuela  Cae
+L 0x78FB golpeada_suelo  Toca el suelo?
+C 0x7905 y se levanta: 20 vueltas sin que le den
+L 0x790B turno_de_ella  Lo que hace ella en una vuelta de la pelea
+L 0x791A ella_libre  Si no la han golpeado
+L 0x7923 ella_mueve  Se mueve y se pinta
+L 0x7930 ella_mando  Izquierda, derecha, salto y frenada
+C 0x7934 agachada no anda
+L 0x794B ella_salta  Arriba: salta
+L 0x7957 ella_no_salta  Ya no: el salto no sube mas
+L 0x7965 ella_en_aire  Si tiene velocidad en Y esta en el aire
+L 0x7975 ella_frena  Si no aprieta nada, frena
+L 0x7988 ella_frena_2  Un poco menos cada vuelta
+L 0x7999 ella_frena_3  Resta
+L 0x79A8 ella_frena_4  Casi parada?
+L 0x79AF ella_frena_5  Parada
+L 0x79BC ella_pesa  La gravedad: 1,875 puntos mas por vuelta
+C 0x79CE hasta 11,7
+L 0x79DF ella_pesa_f  Listo
+L 0x79E0 ella_derecha  Acelera a la derecha; en el aire, la mitad
+L 0x79F2 ella_derecha_2  Si iba al reves, el doble
+L 0x79FF ella_derecha_3  Hasta 3,9 puntos por vuelta
+L 0x7A18 ella_derecha_f  Listo
+L 0x7A19 ella_izquierda  Acelera a la izquierda
+L 0x7A2B ella_izquierda_2  Si iba al reves, el doble
+L 0x7A38 ella_izquierda_3  Hasta 3,9 puntos por vuelta
+L 0x7A51 ella_izquierda_f  Listo
+L 0x7A52 ella_arriba  Salta: la velocidad depende del nivel de salto
+L 0x7A78 ella_arriba_2  Mientras se aprieta sube mas, hasta 20 vueltas
+L 0x7A9A ella_arriba_f  Listo
+L 0x7A9B anima_ella  El fotograma de ella
+C 0x7AA8 golpeada: 3Ch o 3Dh
+L 0x7AB0 anima_golpe  Lo pone
+L 0x7AB4 anima_mira  Bit 1, con la espada; bit 0, mira a la izquierda
+L 0x7AC4 anima_mira_2  Hacia donde va
+L 0x7AE0 anima_mira_3  Lo junta
+C 0x7AF2 agachada
+C 0x7AFA le quedan vueltas a este?
+L 0x7B02 anima_sigue  El siguiente de la lista
+L 0x7B0C anima_mira_4  Que dice la lista
+C 0x7B10 FFh: salta
+C 0x7B15 FEh: si se acaba de apretar A
+C 0x7B1B FDh: B
+C 0x7B1F FCh: en el aire
+C 0x7B23 FBh: agachada
+C 0x7B27 FAh: quieta
+C 0x7B2B F9h: ha andado ocho puntos
+C 0x7B2F si no, un fotograma
+L 0x7B41 anima_salta  Va a donde dice
+L 0x7B4C anima_golpea  Golpe, o tajo con la espada
+L 0x7B5E anima_golpea_2  Cada uno, con su sonido
+L 0x7B63 anima_patada  Patada
+L 0x7B71 anima_aire  En el aire?
+L 0x7B79 anima_agachada  Agachada?
+L 0x7B81 anima_quieta  Quieta?
+L 0x7B8C anima_anda  Ha andado?
+L 0x7C71 topes  El suelo, los bordes y el corrimiento de la sala
+C 0x7C75 el suelo: linea 0xB7
+L 0x7C8E topes_i  A menos de 8 del borde izquierdo: corre la sala
+L 0x7CA3 topes_i2  Hasta 0
+L 0x7CAC topes_d  A mas de 176: corre la sala
+L 0x7CC2 topes_d2  Hasta 255
+L 0x7CC9 topes_y  Si salta por encima de la linea 64, sube la pantalla
+L 0x7CD2 topes_y2  La linea en que empieza la pantalla
+C 0x7CD9 su X en la sala
+L 0x7CEC topes_216  Ninguna Y puede ser 216: apagaria los sprites que siguen
+L 0x7CF7 topes_216b  Ni 217
+L 0x7CFF topes_otro  El siguiente
+L 0x7D04 golpes  Quien da a quien
+L 0x7D10 golpes_cosas  Lo que lanza el robot, contra ella
+L 0x7D1A golpes_cosa  Uno
+L 0x7D2B golpe_cosa  Se tocan las dos cajas?
+C 0x7D3F arriba y abajo
+C 0x7D60 izquierda y derecha
+C 0x7D75 de que lado viene
+L 0x7D7C golpe_cosa_da  Le da
+L 0x7D82 golpe_suyo  El golpe de ella, contra el robot
+C 0x7D89 la chispa dura dos vueltas
+L 0x7D91 golpe_chispa_f  Fuera la chispa
+L 0x7D95 golpe_suyo_2  La caja del robot, segun su pose
+C 0x7DBF 0: en esa pose no se le puede dar
+C 0x7DCD la caja del golpe, segun el fotograma
+C 0x7DF0 0: ese fotograma no pega
+C 0x7E20 se tocan a lo ancho?
+C 0x7E47 y a lo alto?
+L 0x7E61 golpe_robot  El cuerpo del robot, contra ella
+L 0x7E6C golpe_robot_2  Si se le puede dar
+C 0x7E7A la caja de ella
+C 0x7EA4 a lo ancho
+C 0x7EC9 a lo alto
+C 0x7EDC de que lado queda
+L 0x7F05 golpe_robot_da  Le da
+L 0x7F08 le_dan_pelea  Le quita la energia que quite este robot
+L 0x7F18 le_dan_pelea_2  Se ha quedado sin nada?
+L 0x7F23 da_al_robot  Le da: chispa y energia
+C 0x7F45 la chispa, entre los dos
+L 0x7F4B chispa_x  Su X
+L 0x7F5E chispa_y  Su Y
+C 0x7F67 que fotograma pega
+C 0x7F68 de pie, agachada o en el aire: con el punio o la espada
+C 0x7F76 o con el pie
+L 0x7F80 pega_punio  Lo que quita el golpe
+L 0x7F85 pega_pie  Lo que quita la patada
+L 0x7F88 pega  Se lo resta
+L 0x7F91 robot_muere  Sin energia: ha ganado
+L 0x7F97 robot_sigue  La guarda
+L 0x7FA0 turno_del_robot  El robot: que hace, que dibujo y donde
+L 0x7FAD robot_piensa  La rutina del robot de esta fase
+L 0x7FBD robot_1_piensa  El bicho de la fase 0: anda hacia ella y golpea
+C 0x7FC1 aturdido: retrocede
+L 0x7FDC robot_1_atras  Hacia el otro lado
+L 0x7FE5 robot_1_golpe  Esta golpeando?
+C 0x7FEF le acaban de dar?
+C 0x7FF3 si: 66 vueltas huyendo
